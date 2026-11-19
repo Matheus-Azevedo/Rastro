@@ -13,5 +13,7 @@ As decisões estão em `docs/CONVENCOES-APP.md`. Este arquivo não as repete.
 ## Como trabalhar
 
 - Sem change ativa em `openspec/changes/`, não implementar comportamento de produto.
-- Formato da change e `code-spec.md`: secção Specs de `docs/CONVENCOES-APP.md`.
+- Formato da change, `code-spec.md` e issue no GitHub: secção Specs de `docs/CONVENCOES-APP.md`.
+- Comandos: `/opsx-propose`, `/opsx-explore`, `/opsx-apply`, `/opsx-update`, `/opsx-sync`, `/opsx-archive`, `/opsx-issues`.
+- Propose, apply, update e archive já chamam `/opsx-issues`. Não criar issue por outro caminho.
 - Ainda não há `server/` nem `web/`.

@@ -36,7 +36,19 @@ Pasta da change: `openspec/changes/<nome>/`
 
 Ao arquivar, a spec viva vai para `openspec/specs/<capacidade>/spec.md`. A change arquivada fica como histórico.
 
-O GitHub acompanha com uma issue por change, no repositório privado `Matheus-Azevedo/Rastro`. A issue não substitui o cenário. O checklist da issue é o `tasks.md`. Trabalho sem change (caderno, decisão) não vira spec.
+O GitHub acompanha com uma issue por change, no repositório privado `Matheus-Azevedo/Rastro`. A issue não substitui o cenário. O checklist da issue é o `tasks.md`.
+
+O comando é `/opsx-issues` (`.cursor/commands/opsx-issues.md`, skill `opsx-issues`). A fonte é o `tasks.md`. A ponte fica na primeira linha: `<!-- github-issue: Matheus-Azevedo/Rastro#N -->`.
+
+| Comando | Efeito na issue |
+| --- | --- |
+| `/opsx-propose` | cria ou atualiza, depois de gravar `tasks.md` |
+| `/opsx-apply` | atualiza ao pausar ou terminar |
+| `/opsx-update` | atualiza se `tasks.md` mudou |
+| `/opsx-archive` | atualiza e fecha, antes de mover a pasta |
+| `/opsx-issues pull` | traz `[x]` da issue para o `tasks.md`, sem desmarcar |
+
+Falha do `gh` não bloqueia o comando. Trabalho sem change (caderno, decisão) não vira spec e não passa por `/opsx-issues`. Pode ter issue avulsa, aberta à mão.
 
 ## Código
 

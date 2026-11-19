@@ -72,6 +72,8 @@ Implement tasks from an OpenSpec change.
    - Mark task complete in the tasks file: `- [ ]` → `- [x]`
    - Continue to next task
 
+   **GitHub Issue:** ao pausar ou terminar, seguir `.cursor/commands/opsx-issues.md` com **sync**. Não bloquear o apply se `gh` falhar.
+
    **Pause if:**
    - Task is unclear → ask for clarification
    - Implementation reveals a design issue → suggest updating artifacts

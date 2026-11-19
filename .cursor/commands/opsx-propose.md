@@ -101,6 +101,8 @@ After completing all artifacts, summarize:
   - Do NOT copy `<context>`, `<rules>`, `<project_context>` blocks into the artifact
   - These guide what you write, but should never appear in the output
 
+**GitHub Issue:** depois que `tasks.md` existir, seguir `.cursor/commands/opsx-issues.md` com **sync**. Não bloquear a proposta se `gh` falhar.
+
 **Guardrails**
 - Create ALL artifacts needed for implementation (as defined by schema's `apply.requires`)
 - Always read dependency artifacts before creating a new one
