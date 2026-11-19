@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Início — Rastro</title>
+<link rel="stylesheet" href="base.css">
+</head>
+<body>
+<main class="sheet">
+  <nav class="mocknav" aria-label="Telas">
+    <a href="index.html">Índice</a><a class="on" href="inicio.html">Início</a><a href="projeto.html">Projeto</a><a href="progresso.html">Progresso</a><a href="pasta.html">Pasta</a><a href="geral.html">Geral</a><a href="comparacao.html">Comparação</a><a href="graficos.html">Gráficos</a>
+  </nav>
+  <h1>Início</h1>
+  <p class="lead">Lista dos projetos desta máquina e criação de projeto com nome e a primeira pasta. Dados fictícios.</p>
+
+  <!-- ===== A ===== -->
+  <section class="variant" id="a">
+    <header class="vhead"><span class="tag">A</span><div><h2>Lista em tabela</h2><p>Densa. Cabe bem quando os projetos se acumulam.</p></div></header>
+    <div class="screen">
+      <div class="topbar"><a class="brand" href="#"><span class="logo"></span>Rastro</a><nav class="crumb"><b>Projetos</b></nav><span class="spacer"></span><span class="local" data-tip="O Rastro roda só neste computador. Nada é enviado para a internet" tabindex="0">127.0.0.1:8787</span></div>
+      <div class="page"><div class="explain" role="note"><span class="info">i</span><div>Cada projeto reúne pastas de código. O Rastro lê essas pastas neste computador e mostra o que o código usa de terceiros (bibliotecas, automações) e que pode trazer risco de segurança.</div></div>
+        <div class="row between wrap">
+          <div><h1 class="title">Projetos</h1><p class="sub">3 projetos nesta máquina</p></div>
+          <button class="btn btn-primary" data-tip="Cria um projeto: um nome e a primeira pasta de código" tabindex="0"><i class="ic i-plus"></i>Novo projeto</button>
+        </div>
+        <div class="card flush scroll mt">
+          <table class="tbl">
+            <thead><tr><th data-tip="Nome do projeto" tabindex="0">Projeto</th><th data-tip="Quantidade de pastas de código" tabindex="0">Pastas</th><th data-tip="Data da última análise que terminou" tabindex="0">Última análise</th><th data-tip="Itens que ainda precisam de atenção" tabindex="0">Abertos</th><th></th></tr></thead>
+            <tbody>
+              <tr><td><span class="strong">Loja Online</span><div class="sub">loja-api, loja-pagamentos, loja-web, loja-ui</div></td><td>4</td><td>19 nov, 14:32</td><td><span class="badge b-aberto" data-tip="Aberto: ainda não foi tratado" tabindex="0">23 abertos</span></td><td class="num"><i class="ic i-chev"></i></td></tr>
+              <tr><td><span class="strong">Painel Interno</span><div class="sub">painel-back, painel-front</div></td><td>2</td><td>18 nov, 09:10</td><td><span class="badge b-aberto" data-tip="Aberto: ainda não foi tratado" tabindex="0">9 abertos</span></td><td class="num"><i class="ic i-chev"></i></td></tr>
+              <tr><td><span class="strong">Blog Pessoal</span><div class="sub">blog</div></td><td>1</td><td>02 nov, 21:45</td><td><span class="badge b-aberto" data-tip="Aberto: ainda não foi tratado" tabindex="0">3 abertos</span></td><td class="num"><i class="ic i-chev"></i></td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== B ===== -->
+  <section class="variant" id="b">
+    <header class="vhead"><span class="tag">B</span><div><h2>Cards com o diálogo de novo projeto</h2><p>O estado dos itens já aparece no card. O diálogo mostra a criação com nome e a primeira pasta.</p></div></header>
+    <div class="screen" style="min-height:520px">
+      <div class="topbar"><a class="brand" href="#"><span class="logo"></span>Rastro</a><nav class="crumb"><b>Projetos</b></nav><span class="spacer"></span><span class="local" data-tip="O Rastro roda só neste computador. Nada é enviado para a internet" tabindex="0">127.0.0.1:8787</span></div>
+      <div class="page"><div class="explain" role="note"><span class="info">i</span><div>Cada projeto reúne pastas de código. O Rastro lê essas pastas neste computador e mostra o que o código usa de terceiros e que pode trazer risco de segurança.</div></div>
+        <div class="row between wrap">
+          <div><h1 class="title">Projetos</h1><p class="sub">3 projetos nesta máquina</p></div>
+          <button class="btn btn-primary" data-tip="Cria um projeto: um nome e a primeira pasta de código" tabindex="0"><i class="ic i-plus"></i>Novo projeto</button>
+        </div>
+        <div class="grid g3 mt">
+          <article class="card col">
+            <div class="row between"><h3>Loja Online</h3><span class="eco" data-tip="Quantidade de pastas de código do projeto" tabindex="0">4 pastas</span></div>
+            <div class="seg" role="img" data-tip="23 abertos, 3 aceitos, 7 fechados" tabindex="0" aria-label="23 abertos, 3 aceitos, 7 fechados"><i class="s-aberto" style="flex:23"></i><i class="s-aceito" style="flex:3"></i><i class="s-fechado" style="flex:7"></i></div>
+            <div class="legend" style="margin:0"><span data-tip="Aberto: ainda não foi tratado" tabindex="0"><i class="l-aberto"></i>23 abertos</span><span data-tip="Aceito: a equipe decidiu manter" tabindex="0"><i class="l-aceito"></i>3 aceitos</span><span data-tip="Fechado: já foi resolvido" tabindex="0"><i class="l-fechado"></i>7 fechados</span></div>
+            <p class="sub"><i class="ic i-clock" style="vertical-align:-3px"></i> 19 nov, 14:32</p>
+          </article>
+          <article class="card col">
+            <div class="row between"><h3>Painel Interno</h3><span class="eco" data-tip="Quantidade de pastas de código do projeto" tabindex="0">2 pastas</span></div>
+            <div class="seg" role="img" data-tip="9 abertos, 1 aceito, 4 fechados" tabindex="0" aria-label="9 abertos, 1 aceito, 4 fechados"><i class="s-aberto" style="flex:9"></i><i class="s-aceito" style="flex:1"></i><i class="s-fechado" style="flex:4"></i></div>
+            <div class="legend" style="margin:0"><span data-tip="Aberto: ainda não foi tratado" tabindex="0"><i class="l-aberto"></i>9 abertos</span><span data-tip="Aceito: a equipe decidiu manter" tabindex="0"><i class="l-aceito"></i>1 aceito</span><span data-tip="Fechado: já foi resolvido" tabindex="0"><i class="l-fechado"></i>4 fechados</span></div>
+            <p class="sub"><i class="ic i-clock" style="vertical-align:-3px"></i> 18 nov, 09:10</p>
+          </article>
+          <article class="card col">
+            <div class="row between"><h3>Blog Pessoal</h3><span class="eco" data-tip="Quantidade de pastas de código do projeto" tabindex="0">1 pasta</span></div>
+            <div class="seg" role="img" data-tip="3 abertos, 0 aceitos, 2 fechados" tabindex="0" aria-label="3 abertos, 0 aceitos, 2 fechados"><i class="s-aberto" style="flex:3"></i><i class="s-fechado" style="flex:2"></i></div>
+            <div class="legend" style="margin:0"><span data-tip="Aberto: ainda não foi tratado" tabindex="0"><i class="l-aberto"></i>3 abertos</span><span data-tip="Fechado: já foi resolvido" tabindex="0"><i class="l-fechado"></i>2 fechados</span></div>
+            <p class="sub"><i class="ic i-clock" style="vertical-align:-3px"></i> 02 nov, 21:45</p>
+          </article>
+        </div>
+      </div>
+      <div class="scrim">
+        <form class="dialog col" style="gap:14px" aria-label="Novo projeto">
+          <div><h3>Novo projeto</h3><p class="sub">Um nome e a primeira pasta. Outras pastas entram depois.</p></div>
+          <div class="field"><label for="b-nome">Nome do projeto</label><input id="b-nome" class="input" value="Checkout Mobile"><div class="help">Único nesta máquina.</div></div>
+          <div class="field"><label for="b-pasta">Primeira pasta</label><input id="b-pasta" class="input mono" value="/home/matheus/dev/checkout-app"><div class="help">Caminho de uma pasta que já está aqui. O Rastro não clona repositório.</div></div>
+          <div class="row" style="justify-content:flex-end"><button type="button" class="btn" data-tip="Fecha sem criar o projeto" tabindex="0">Cancelar</button><button type="button" class="btn btn-primary" data-tip="Salva o projeto e abre a tela dele" tabindex="0">Criar projeto</button></div>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== C ===== -->
+  <section class="variant" id="c">
+    <header class="vhead"><span class="tag">C</span><div><h2>Primeiro uso, com validação do caminho</h2><p>Sem projetos. O formulário já abre na tela. O erro ocupa um espaço reservado e não empurra o layout.</p></div></header>
+    <div class="screen">
+      <div class="topbar"><a class="brand" href="#"><span class="logo"></span>Rastro</a><nav class="crumb"><b>Projetos</b></nav><span class="spacer"></span><span class="local" data-tip="O Rastro roda só neste computador. Nada é enviado para a internet" tabindex="0">127.0.0.1:8787</span></div>
+      <div class="page"><div class="explain" role="note"><span class="info">i</span><div>Comece com o nome do projeto e uma pasta de código que já esteja neste computador. Outras pastas podem ser acrescentadas depois.</div></div>
+        <div class="grid g2">
+          <div class="col" style="gap:8px">
+            <h1 class="title">Crie o primeiro projeto</h1>
+            <p class="sub" style="max-width:48ch">O Rastro lê pastas que já estão nesta máquina. Nada sai daqui.</p>
+            <ol class="col" style="gap:10px; padding:0; margin:16px 0 0; list-style:none">
+              <li class="row start"><span class="tag" style="width:22px;height:22px;font-size:12px">1</span><div><span class="strong">Dê um nome e aponte a primeira pasta</span></div></li>
+              <li class="row start"><span class="tag" style="width:22px;height:22px;font-size:12px;background:#a1a1aa">2</span><div class="muted">Escolha o relatório</div></li>
+              <li class="row start"><span class="tag" style="width:22px;height:22px;font-size:12px;background:#a1a1aa">3</span><div class="muted">Veja o raio de explosão</div></li>
+            </ol>
+          </div>
+          <form class="card col" style="gap:14px" aria-label="Novo projeto">
+            <div class="field"><label for="c-nome">Nome do projeto</label><input id="c-nome" class="input" value="Loja Online"><div class="help">Único nesta máquina.</div></div>
+            <div class="field"><label for="c-pasta">Primeira pasta</label><input id="c-pasta" class="input mono err" value="/home/matheus/dev/loja-apii"><div class="help err">Não encontrei essa pasta nesta máquina.</div></div>
+            <div class="row" style="justify-content:flex-end"><button type="button" class="btn btn-primary" disabled data-tip="Preencha o nome e uma pasta válida para poder criar" tabindex="0">Criar projeto</button></div>
+          </form>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+</body>
+</html>
