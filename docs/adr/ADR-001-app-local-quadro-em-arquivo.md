@@ -20,6 +20,7 @@ O Rastro lê a pasta de qualquer projeto e monta o raio de explosão da cadeia d
 - Duas máquinas não compartilham o quadro. Cada uma guarda o seu.
 - Trocar de computador exige copiar o arquivo do quadro à parte, se a pessoa quiser o histórico.
 - Um quadro compartilhado entre máquinas pede outro ADR.
+- Como o arquivo grava execução, identidade e migração: [ADR-003](ADR-003-sqlite-uma-transacao-por-execucao.md).
 
 ## Referências
 
