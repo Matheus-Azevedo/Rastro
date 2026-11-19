@@ -93,5 +93,10 @@ Falha do `gh` não bloqueia o comando. Trabalho sem change (caderno, decisão) n
 - Copy em português. Sem código de requisito na tela.
 - Mobile first: classe base é o telemóvel. `sm:` / `md:` / `lg:` só para ecrã maior.
 - Ação (gravar, varrer, aceitar, fechar): aviso breve e botão em progresso. O indicador substitui o texto e não muda o tamanho do botão.
-- Botão primário para a ação principal. Outline para voltar e cancelar. Destrutivo só para remover.
-- Um único sistema de aviso na tela.
+- Botão primário para a ação principal. Outline para voltar e fechar diálogo. Destrutivo só para retirar pasta e cancelar análise (ações que descartam algo).
+- Um único sistema de aviso na tela. O aviso tem faixa própria no rodapé e não cobre conteúdo.
+- Quem lê pode não ser da área. Termo técnico ganha tooltip, e toda tela abre com uma frase que diz o que ela mostra.
+- O botão que leva o item ao estado fechado se chama "Marcar como resolvido". "Fechar" fica só para fechar janela ou gaveta.
+- Em ligação entre pastas, a tela diz "versão usada" e "versão atual", nunca "declara" e "publica".
+- Gráficos do mesmo bloco têm a mesma altura. Eixos e unidades sempre rotulados.
+- Os mockups em [design/](design/README.md) são a referência visual.

@@ -14,3 +14,4 @@ Ordem de leitura:
 8. [ADR-002 — dashboard web local](adr/ADR-002-dashboard-web-local.md)
 9. [ADR-003 — SQLite e uma transação por execução](adr/ADR-003-sqlite-uma-transacao-por-execucao.md)
 10. [ADR-004 — camadas, testes e review](adr/ADR-004-camadas-testes-e-review.md)
+11. [Telas (mockups A, B e C)](design/README.md)
