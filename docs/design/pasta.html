@@ -85,7 +85,7 @@
           </table>
         </div>
         <aside class="drawer col" aria-label="Item selecionado">
-          <div class="row between"><div><h3 style="font-size:19px">log4j-core</h3><span class="eco" data-tip="Maven: bibliotecas Java (arquivo pom.xml)" tabindex="0">maven</span></div><button class="btn btn-sm" aria-label="Fechar gaveta" data-tip="Fecha a gaveta e volta para a lista" tabindex="0"><i class="ic i-x"></i></button></div>
+          <div class="row between"><div><h3 style="font-size:21px">log4j-core</h3><span class="eco" data-tip="Maven: bibliotecas Java (arquivo pom.xml)" tabindex="0">maven</span></div><button class="btn btn-sm" aria-label="Fechar gaveta" data-tip="Fecha a gaveta e volta para a lista" tabindex="0"><i class="ic i-x"></i></button></div>
           <dl class="dl">
             <dt>Pacote</dt><dd class="mono">org.apache.logging.log4j:log4j-core</dd>
             <dt>Versão</dt><dd class="mono">2.19.0</dd>
@@ -93,16 +93,16 @@
             <dt>Estado</dt><dd><span class="badge b-aberto" data-tip="Aberto: ainda não foi tratado" tabindex="0">Aberto</span></dd>
           </dl>
           <div class="field"><label for="dono">Dono</label><div class="row"><input id="dono" class="input" value="Ana" aria-label="Dono do item"><button class="btn btn-sm" data-tip="Salva a pessoa responsável por este item" tabindex="0">Gravar</button></div></div>
-          <div class="row wrap"><button class="btn btn-primary" data-tip="Marca como resolvido. O item passa para o estado Fechado" tabindex="0"><i class="ic i-check"></i>Marcar como resolvido</button><button class="btn" data-tip="Marca como risco aceito: a equipe conhece e decidiu manter" tabindex="0">Aceitar</button></div>
+          <div class="col"><button class="btn btn-primary btn-block" data-tip="Marca como resolvido. O item passa para o estado Fechado" tabindex="0"><i class="ic i-check"></i>Marcar como resolvido</button><button class="btn btn-block" data-tip="Marca como risco aceito: a equipe conhece e decidiu manter" tabindex="0">Aceitar</button></div>
           <div>
-            <h3 style="font-size:17px">Quem alcança<span class="info" data-tip="O que depende deste item e seria afetado por ele" tabindex="0">i</span></h3>
+            <h3 style="font-size:19px">Quem alcança<span class="info" data-tip="O que depende deste item e seria afetado por ele" tabindex="0">i</span></h3>
             <ul class="col" style="list-style:none;padding:0;margin:8px 0 0;gap:6px">
               <li class="row between"><span>módulo <span class="strong">api-core</span></span><span class="mono muted">api-core/pom.xml:31</span></li>
               <li class="row between"><span>módulo <span class="strong">api-web</span></span><span class="mono muted">api-web/pom.xml:27</span></li>
               <li class="row between"><span>job <span class="strong">build</span></span><span class="mono muted">build.yml:22</span></li>
               <li class="row between"><span>config <span class="strong">docker-compose.yml</span></span><span class="mono muted">:9</span></li>
             </ul>
-            <button class="btn btn-sm mt" data-tip="Mostra o caminho deste item até os arquivos onde ele chega" tabindex="0"><i class="ic i-network"></i>Ver o grafo</button>
+            <button class="btn btn-block mt" data-tip="Mostra o caminho deste item até os arquivos onde ele chega" tabindex="0"><i class="ic i-network"></i>Ver o grafo</button>
           </div>
         </aside>
         </div>
@@ -110,5 +110,6 @@
     </div>
   </section>
 </main>
+<script src="charts.js"></script>
 </body>
 </html>
