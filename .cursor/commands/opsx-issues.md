@@ -49,9 +49,13 @@ Inferir do argumento ou do contexto. Se ambíguo: `openspec list --json` e pergu
 
 ### 3. Título e label
 
-Título: o nome da change, com hífens trocados por espaço.
+Se a issue já existe, não mudar o título. Os títulos `01 — fundacao`, `02 — projeto-pastas` e os seguintes ficam como estão.
 
-Label: `openspec`. Criar se faltar: `gh -R Matheus-Azevedo/Rastro label create openspec --force`. Só neste repositório.
+Se for criar, o título é `NN — <slug> — <resumo>`, com o slug da change no meio, para a busca por nome continuar achando a issue.
+
+Label da change em execução: `openspec`. Criar se faltar: `gh -R Matheus-Azevedo/Rastro label create openspec --force`. Só neste repositório. Não remover a label `planejada` enquanto a spec não existir. Quando o `tasks.md` passar a ser o corpo, trocar `planejada` por `openspec`.
+
+Comentário na issue não entra no corpo. O corpo é só o `tasks.md`. Anotação de mudança durante a construção é comentário, feito pelo `/opsx-fluxo`.
 
 ### 4. Corpo da Issue
 

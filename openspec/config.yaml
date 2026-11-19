@@ -37,6 +37,8 @@ context: |
   Issue no GitHub: uma por change, em Matheus-Azevedo/Rastro. Checklist = tasks.md.
   Comando: /opsx-issues (.cursor/commands/opsx-issues.md).
   /opsx-propose, /opsx-apply, /opsx-update e /opsx-archive chamam esse comando.
+  Fluxo completo: /opsx-fluxo. Review: /opsx-review. Code spec: /opsx-code-spec.
+  testar abre o Chrome. prosseguir commita código e arquiva. Push de server/ e web/ não.
   Falha do gh não bloqueia. A issue não substitui o cenário.
   Trabalho sem change não vira spec e não passa por /opsx-issues.
 

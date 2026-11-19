@@ -14,6 +14,7 @@ As decisões estão em `docs/CONVENCOES-APP.md`. Este arquivo não as repete.
 
 - Sem change ativa em `openspec/changes/`, não implementar comportamento de produto.
 - Formato da change, `code-spec.md` e issue no GitHub: secção Specs de `docs/CONVENCOES-APP.md`.
-- Comandos: `/opsx-propose`, `/opsx-explore`, `/opsx-apply`, `/opsx-update`, `/opsx-sync`, `/opsx-archive`, `/opsx-issues`.
-- Propose, apply, update e archive já chamam `/opsx-issues`. Não criar issue por outro caminho.
+- Comandos: `/opsx-propose`, `/opsx-explore`, `/opsx-apply`, `/opsx-update`, `/opsx-sync`, `/opsx-archive`, `/opsx-issues`, `/opsx-code-spec`, `/opsx-review`, `/opsx-fluxo`.
+- Uma change completa segue `/opsx-fluxo`. Propose, apply, update e archive já chamam `/opsx-issues`. Não criar issue por outro caminho.
+- `testar` abre o Chrome DevTools. `prosseguir` commita o código e arquiva. Outra frase não autoriza esses passos.
 - Ainda não há `server/` nem `web/`.

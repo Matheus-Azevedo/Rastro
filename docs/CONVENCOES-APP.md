@@ -47,6 +47,7 @@ O comando é `/opsx-issues` (`.cursor/commands/opsx-issues.md`, skill `opsx-issu
 | `/opsx-update` | atualiza se `tasks.md` mudou |
 | `/opsx-archive` | atualiza e fecha, antes de mover a pasta |
 | `/opsx-issues pull` | traz `[x]` da issue para o `tasks.md`, sem desmarcar |
+| `/opsx-fluxo` | ao propor e a cada anotação, envia `docs/` e `openspec/` |
 
 Falha do `gh` não bloqueia o comando. Trabalho sem change (caderno, decisão) não vira spec e não passa por `/opsx-issues`. Pode ter issue avulsa, aberta à mão.
 
@@ -68,11 +69,14 @@ Falha do `gh` não bloqueia o comando. Trabalho sem change (caderno, decisão) n
 - Cada cenário WHEN/THEN da spec tem um teste nomeado no `code-spec.md`. Sem percentual mínimo de cobertura.
 - Sem teste de ponta a ponta no primeiro corte.
 
-## Review
+## Review e fluxo
 
-- Depois do apply, uma passagem lê a change e não edita código. Confere cenário, teste, camada e biblioteca nova.
-- `/opsx-archive` espera essa passagem, a menos que a pessoa dispense.
-- O comando de review ainda não existe. Entra antes da primeira change de código.
+- O fluxo de uma change é `/opsx-fluxo` (`.cursor/commands/opsx-fluxo.md`).
+- `/opsx-code-spec` grava o `code-spec.md` depois do propose e antes do apply.
+- `/opsx-review` lê a change e não edita. A tabela usa ✅ Completo, ⚠️ Parcial, ❌ Incompleto. A linha do Chrome fica ⏸️ até a palavra `testar`.
+- `❌` na documentação impede `testar`. A palavra `prosseguir` commita o código e arquiva. O push do código não faz parte do fluxo.
+- Documentação (`docs/`, `openspec/`, `alteracoes.md`) é commitada e enviada ao GitHub quando é escrita. Mudança durante a construção entra em `alteracoes.md`, no `docs/` se a decisão mudou, e num comentário na issue.
+- `/opsx-archive` espera o review, a menos que a pessoa dispense.
 
 ## Log e banco
 
