@@ -1,24 +1,50 @@
 # Telas do Rastro
 
-Mockups estáticos das 7 telas, com três opções (A, B e C) por tela. Servem para escolher a direção antes de existir `web/`. Todos os dados são fictícios e o mesmo projeto, Loja Online, aparece em todas.
+Mockups estáticos das 7 telas, já na versão escolhida. Cada arquivo mostra uma tela. Onde há mais de um bloco, os seguintes são estados da mesma tela, não alternativas. Todos os dados são fictícios e o mesmo projeto, Loja Online, aparece em todas.
 
 Como ver: abra [`index.html`](index.html) no navegador. Não precisa de servidor nem de build.
 
-| Tela | Arquivo | A | B | C |
-| --- | --- | --- | --- | --- |
-| Início | [inicio.html](inicio.html) | Lista em tabela | Cards e diálogo de novo projeto | Primeiro uso com validação do caminho |
-| Projeto | [projeto.html](projeto.html) | Pastas e relatório lado a lado | Abas Pastas, Relatórios, Execuções | Resumo e pastas com estado |
-| Progresso | [progresso.html](progresso.html) | Uma linha por pasta com etapas | Etapas da pasta atual e registro | Compacto, recusa e confirmação de cancelar |
-| Pasta | [pasta.html](pasta.html) | Painel e gráficos, depois a lista | Tabela com gaveta do item | Lista agrupada por estado |
-| Geral | [geral.html](geral.html) | Grafo entre pastas | Tabela de ligações e quadro por pasta | Matriz e série do projeto |
-| Comparação | [comparacao.html](comparacao.html) | Três colunas | Tabela única com filtro | Acordeão por pasta e geral |
-| Gráficos | [graficos.html](graficos.html) | Série e composição | Grafo em camadas da cadeia | Árvore recolhível |
+| Tela | Arquivo | O que mostra |
+| --- | --- | --- |
+| Início | [inicio.html](inicio.html) | Lista em tabela, o diálogo de novo projeto e a tela vazia |
+| Projeto | [projeto.html](projeto.html) | Resumo e pastas com estado |
+| Progresso | [progresso.html](progresso.html) | Uma linha por pasta, a confirmação de cancelar e o aviso de análise já em andamento |
+| Pasta | [pasta.html](pasta.html) | Painel, gráficos e a lista |
+| Geral | [geral.html](geral.html) | Grafo, série do projeto e a tabela de cada ligação |
+| Comparação | [comparacao.html](comparacao.html) | Acordeão por pasta e geral |
+| Gráficos | [graficos.html](graficos.html) | Série e composição na página; cadeia em camadas a partir do item |
 
-A opção escolhida por tela ainda não foi decidida. Quando for, ela entra aqui e vira referência da change de `web/`.
+## Escolha dos gráficos
+
+Decidida em 19 nov 2026. O desenho de cada tela está na tabela acima.
+
+| Tela | Escolha | Por quê |
+| --- | --- | --- |
+| Pasta | Opção A | A linha responde se o risco da pasta está caindo. As duas colunas mostram de onde ele vem. O eixo começa em zero. |
+| Geral | [Versão escolhida](geral.html#escolha) | O grafo da opção A e a série da opção C na mesma tela, os dois na mesma largura. A série vai de 38 a 23, com eixo de 0 a 40. |
+| Gráficos | Opção A na página; opção B a partir do item | A página mostra a tendência e a composição. A cadeia em camadas abre pelo botão "Ver o grafo" do item. |
+| Início, Projeto, Progresso, Comparação | Sem bloco de gráfico | O número fica na lista, ao lado do item. A comparação explica a linha: o que fechou, voltou ou permanece. |
+
+A matriz da opção C em Geral fica de reserva para quando houver muitas ligações e as setas se cruzarem. A árvore da opção C em Gráficos fica de reserva para cadeia funda ou tela estreita.
+
+## Escolha da tela
+
+Decidida em 19 nov 2026. O HTML mostra só esta versão. As opções que ficaram de fora estão no histórico do Git.
+
+| Tela | Opção | O que vem junto |
+| --- | --- | --- |
+| Início | A, lista em tabela | O diálogo de novo projeto (B) e a tela vazia com validação do caminho (C) são estados desta mesma tela. |
+| Projeto | C, resumo e pastas com estado | Retirar e reativar pasta continuam disponíveis, como a opção A mostra. |
+| Progresso | A, uma linha por pasta | O aviso de análise já em andamento e a confirmação de cancelar (C) são estados desta tela. |
+| Comparação | C, acordeão por pasta e geral | O que fechou e o que voltou aparece aberto. O que permanece fica recolhido. |
+| Pasta | A | Já escolhida pelos gráficos. |
+| Geral | [Versão escolhida](geral.html#escolha) | Grafo e série. A tabela da opção B continua sendo o detalhe de cada ligação. |
+| Gráficos | A na página; B a partir do item | Já escolhida. |
 
 ## Regras aplicadas
 
 - Flat: sem gradiente e sem sombra. Mobile first, com ajustes em 640px e 768px.
+- Texto base de 18px. Rótulo, legenda e eixo ficam em 16px ou mais.
 - Cores de estado: aberto em âmbar, aceito em cinza, fechado em verde, falha em vermelho, ligação entre pastas em azul. A cor nunca é o único sinal: toda etiqueta tem texto.
 - Gráficos do mesmo bloco têm a mesma altura e o mesmo estilo de eixo. Eixos e unidades sempre rotulados.
 - Tooltip em tudo que não se explica sozinho: etiquetas, filtros, botões, cabeçalhos, números-resumo, legendas e título de gráfico (ícone "i"). Aparece com mouse, teclado e toque.

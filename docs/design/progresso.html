@@ -12,11 +12,11 @@
     <a href="index.html">Índice</a><a href="inicio.html">Início</a><a href="projeto.html">Projeto</a><a class="on" href="progresso.html">Progresso</a><a href="pasta.html">Pasta</a><a href="geral.html">Geral</a><a href="comparacao.html">Comparação</a><a href="graficos.html">Gráficos</a>
   </nav>
   <h1>Progresso</h1>
-  <p class="lead">A análise lê uma pasta por vez, em etapas. Cancelar descarta o que já foi lido. O geral só é calculado quando todas as pastas terminam. Dados fictícios.</p>
+  <p class="lead">A análise lê uma pasta por vez. Cancelar descarta o que já foi lido, e só uma análise roda por vez. Dados fictícios.</p>
 
   <!-- ===== A ===== -->
-  <section class="variant" id="a">
-    <header class="vhead"><span class="tag">A</span><div><h2>Uma linha por pasta, com as etapas</h2><p>Mostra tudo de relance. Uma pasta com arquivo ilegível aparece com aviso, e a análise segue.</p></div></header>
+  <section class="variant">
+    <header class="vhead"><div><h2>Analisando</h2><p>Uma linha por pasta, com a etapa em que a leitura está.</p></div></header>
     <div class="screen">
       <div class="topbar"><a class="brand" href="#"><span class="logo"></span>Rastro</a><nav class="crumb"><span>Projetos</span><i class="ic i-chev"></i><span>Loja Online</span><i class="ic i-chev"></i><b>Analisando</b></nav><span class="spacer"></span><span class="local" data-tip="O Rastro roda só neste computador. Nada é enviado para a internet" tabindex="0">127.0.0.1:8787</span></div>
       <div class="page"><div class="explain" role="note"><span class="info">i</span><div>A análise lê uma pasta por vez e pode levar alguns minutos. Se você cancelar, nada do que foi lido é guardado.</div></div>
@@ -26,7 +26,7 @@
           <div class="list-row" style="grid-template-columns:1fr">
             <div class="row between wrap"><span class="strong"><i class="ic i-folder" style="vertical-align:-3px"></i> loja-api</span><span class="badge b-fechado" data-tip="Esta pasta já foi lida por completo" tabindex="0">Concluída</span></div>
             <div class="steps"><span class="step ok" data-tip="Lê as bibliotecas Java (pom.xml)" tabindex="0"><i class="ic i-check" style="width:12px;height:12px"></i>Maven</span><span class="step skip" data-tip="Esta pasta não tem arquivos deste tipo. A etapa foi pulada" tabindex="0">Gradle · sem arquivo</span><span class="step skip" data-tip="Esta pasta não tem arquivos deste tipo. A etapa foi pulada" tabindex="0">npm · sem arquivo</span><span class="step ok" data-tip="Lê as automações de build e teste (por exemplo .github/workflows)" tabindex="0"><i class="ic i-check" style="width:12px;height:12px"></i>CI</span><span class="step ok" data-tip="Lê arquivos de configuração, como docker-compose" tabindex="0"><i class="ic i-check" style="width:12px;height:12px"></i>Configuração</span></div>
-            <div class="row" style="gap:6px;color:var(--aberto);font-size:13px"><i class="ic i-alert" style="width:14px;height:14px"></i>1 arquivo não pôde ser lido: <span class="mono">legacy/pom.xml</span></div>
+            <div class="row" style="gap:6px;color:var(--aberto);font-size:18px"><i class="ic i-alert" style="width:14px;height:14px"></i>1 arquivo não pôde ser lido: <span class="mono">legacy/pom.xml</span></div>
           </div>
           <div class="list-row" style="grid-template-columns:1fr">
             <div class="row between wrap"><span class="strong"><i class="ic i-folder" style="vertical-align:-3px"></i> loja-pagamentos</span><span class="badge b-accent" data-tip="Esta pasta está sendo lida agora" tabindex="0">Lendo</span></div>
@@ -40,37 +40,39 @@
     </div>
   </section>
 
-  <!-- ===== B ===== -->
-  <section class="variant" id="b">
-    <header class="vhead"><span class="tag">B</span><div><h2>Etapas da pasta atual e registro ao lado</h2><p>Foco na pasta em leitura. O registro mostra etapa, pasta e caminho, sem conteúdo de arquivo.</p></div></header>
-    <div class="screen">
+  <section class="variant">
+    <header class="vhead"><div><h2>Cancelar</h2><p>A confirmação aparece sobre a análise. Cancelar descarta o que já foi lido.</p></div></header>
+    <div class="screen" style="min-height:640px">
       <div class="topbar"><a class="brand" href="#"><span class="logo"></span>Rastro</a><nav class="crumb"><span>Projetos</span><i class="ic i-chev"></i><span>Loja Online</span><i class="ic i-chev"></i><b>Analisando</b></nav><span class="spacer"></span><span class="local" data-tip="O Rastro roda só neste computador. Nada é enviado para a internet" tabindex="0">127.0.0.1:8787</span></div>
-      <div class="page"><div class="explain" role="note"><span class="info">i</span><div>A análise lê uma pasta por vez e pode levar alguns minutos. O registro mostra só nomes de arquivos, nunca o conteúdo deles.</div></div>
-        <div class="row between wrap"><div><h1 class="title">Lendo loja-pagamentos</h1><p class="sub mono">/home/matheus/dev/loja-pagamentos</p></div><button class="btn btn-danger" data-tip="Para a análise e descarta o que já foi lido" tabindex="0"><i class="ic i-x"></i>Cancelar análise</button></div>
-        <div class="grid g32 mt">
-          <section class="card">
-            <div class="row between"><h3>Etapas<span class="info" data-tip="Leitura dos arquivos de cada tipo, na ordem" tabindex="0">i</span></h3><span class="sub">Pasta 2 de 4</span></div>
-            <div style="margin-top:16px">
-              <div class="vstep"><span class="vdot ok"><i class="ic i-check"></i></span><div><div class="strong">Maven</div><div class="sub">9 declarações em 2 arquivos</div></div></div>
-              <div class="vstep"><span class="vdot"><i class="ic i-x"></i></span><div><div class="muted">Gradle</div><div class="sub">Sem arquivo nesta pasta</div></div></div>
-              <div class="vstep"><span class="vdot"><i class="ic i-x"></i></span><div><div class="muted">npm</div><div class="sub">Sem arquivo nesta pasta</div></div></div>
-              <div class="vstep"><span class="vdot run"><i class="ic i-spin"></i></span><div><div class="strong">CI</div><div class="sub">Lendo .github/workflows/release.yml</div></div></div>
-              <div class="vstep"><span class="vdot"></span><div><div class="muted">Configuração</div><div class="sub">Aguardando</div></div></div>
-            </div>
-            <div class="mt2"><div class="row between sub"><span>Projeto</span><span>1 de 4 pastas concluídas</span></div><div class="bar" style="margin-top:6px" role="progressbar"  data-tip="Pastas concluídas: 25%" tabindex="0"aria-valuenow="25" aria-valuemin="0" aria-valuemax="100" aria-label="Pastas concluídas"><i style="width:25%"></i></div></div>
-          </section>
-          <section class="col">
-            <h3 style="font-size:14px">Registro<span class="info" data-tip="Passos da leitura. Mostra só nomes de arquivos, nunca o conteúdo" tabindex="0">i</span></h3>
-            <div class="log" style="flex:1" role="log" aria-label="Registro da análise"><b>run 7c2e</b> iniciou · 4 pastas<br>loja-api · Maven · pom.xml · 12 declarações<br>loja-api · Maven · <span style="color:#fbbf24">legacy/pom.xml · não pôde ser lido · XML malformado</span><br>loja-api · CI · .github/workflows/build.yml · 4 declarações<br>loja-api · Configuração · docker-compose.yml · 1 declaração<br><b>loja-api concluída</b><br>loja-pagamentos · Maven · pom.xml · 9 declarações<br>loja-pagamentos · CI · .github/workflows/release.yml …</div>
-          </section>
+      <div class="page"><div class="explain" role="note"><span class="info">i</span><div>A análise lê uma pasta por vez e pode levar alguns minutos. Se você cancelar, nada do que foi lido é guardado.</div></div>
+        <div class="row between wrap"><div><h1 class="title">Raio de explosão<span class="info" data-tip="Tudo o que é afetado se um componente tiver um problema de segurança" tabindex="0">i</span></h1><p class="sub">Pasta 2 de 4 · 31 declarações lidas</p></div><button class="btn btn-danger" data-tip="Para a análise e descarta o que já foi lido" tabindex="0"><i class="ic i-x"></i>Cancelar análise</button></div>
+        <div class="bar mt" role="progressbar" aria-valuenow="45" aria-valuemin="0" aria-valuemax="100" aria-label="Progresso da análise"><i style="width:45%"></i></div>
+        <div class="card flush mt">
+          <div class="list-row" style="grid-template-columns:1fr">
+            <div class="row between wrap"><span class="strong"><i class="ic i-folder" style="vertical-align:-3px"></i> loja-api</span><span class="badge b-fechado" data-tip="Esta pasta já foi lida por completo" tabindex="0">Concluída</span></div>
+            <div class="steps"><span class="step ok" data-tip="Lê as bibliotecas Java (pom.xml)" tabindex="0"><i class="ic i-check" style="width:12px;height:12px"></i>Maven</span><span class="step skip" data-tip="Esta pasta não tem arquivos deste tipo. A etapa foi pulada" tabindex="0">Gradle · sem arquivo</span><span class="step skip" data-tip="Esta pasta não tem arquivos deste tipo. A etapa foi pulada" tabindex="0">npm · sem arquivo</span><span class="step ok" data-tip="Lê as automações de build e teste (por exemplo .github/workflows)" tabindex="0"><i class="ic i-check" style="width:12px;height:12px"></i>CI</span><span class="step ok" data-tip="Lê arquivos de configuração, como docker-compose" tabindex="0"><i class="ic i-check" style="width:12px;height:12px"></i>Configuração</span></div>
+            <div class="row" style="gap:6px;color:var(--aberto);font-size:18px"><i class="ic i-alert" style="width:14px;height:14px"></i>1 arquivo não pôde ser lido: <span class="mono">legacy/pom.xml</span></div>
+          </div>
+          <div class="list-row" style="grid-template-columns:1fr">
+            <div class="row between wrap"><span class="strong"><i class="ic i-folder" style="vertical-align:-3px"></i> loja-pagamentos</span><span class="badge b-accent" data-tip="Esta pasta está sendo lida agora" tabindex="0">Lendo</span></div>
+            <div class="steps"><span class="step ok" data-tip="Lê as bibliotecas Java (pom.xml)" tabindex="0"><i class="ic i-check" style="width:12px;height:12px"></i>Maven</span><span class="step skip" data-tip="Esta pasta não tem arquivos deste tipo. A etapa foi pulada" tabindex="0">Gradle · sem arquivo</span><span class="step skip" data-tip="Esta pasta não tem arquivos deste tipo. A etapa foi pulada" tabindex="0">npm · sem arquivo</span><span class="step run" data-tip="Lê as automações de build e teste (por exemplo .github/workflows)" tabindex="0"><i class="ic i-spin" style="width:12px;height:12px"></i>CI</span><span class="step" data-tip="Lê arquivos de configuração, como docker-compose" tabindex="0">Configuração</span></div>
+          </div>
+          <div class="list-row" style="grid-template-columns:1fr"><div class="row between wrap"><span class="strong muted"><i class="ic i-folder" style="vertical-align:-3px"></i> loja-web</span><span class="badge">Aguardando</span></div></div>
+          <div class="list-row" style="grid-template-columns:1fr"><div class="row between wrap"><span class="strong muted"><i class="ic i-folder" style="vertical-align:-3px"></i> loja-ui</span><span class="badge">Aguardando</span></div></div>
+        </div>
+        <p class="sub mt">O geral começa quando as 4 pastas terminarem.</p>
+      </div>
+    <div class="scrim">
+        <div class="dialog col" style="gap:14px" role="alertdialog" aria-label="Cancelar análise">
+          <div><h3>Cancelar a análise?</h3><p class="sub" style="margin-top:4px">O que já foi lido será descartado. O histórico só guarda análises que terminaram.</p></div>
+          <div class="row" style="justify-content:flex-end"><button class="btn" data-tip="Volta para a análise em andamento" tabindex="0">Continuar analisando</button><button class="btn btn-danger" data-tip="Para a análise e descarta o que já foi lido" tabindex="0">Cancelar análise</button></div>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- ===== C ===== -->
-  <section class="variant" id="c">
-    <header class="vhead"><span class="tag">C</span><div><h2>Compacto, com o segundo clique recusado e o cancelar confirmado</h2><p>Uma análise por vez. Mostra o aviso de recusa e a confirmação antes de descartar o que foi lido.</p></div></header>
+  <section class="variant">
+    <header class="vhead"><div><h2>Já existe análise</h2><p>Tentar analisar outro projeto enquanto este roda mostra o aviso e deixa o botão desativado.</p></div></header>
     <div class="screen" style="min-height:480px">
       <div class="topbar"><a class="brand" href="#"><span class="logo"></span>Rastro</a><nav class="crumb"><span>Projetos</span><i class="ic i-chev"></i><b>Painel Interno</b></nav><span class="spacer"></span><span class="local" data-tip="O Rastro roda só neste computador. Nada é enviado para a internet" tabindex="0">127.0.0.1:8787</span></div>
       <div class="page"><div class="explain" role="note"><span class="info">i</span><div>Só uma análise roda por vez. Para começar outra, espere esta terminar ou cancele. Cancelar descarta o que já foi lido.</div></div>
@@ -78,15 +80,9 @@
         <div class="banner mt" role="status"><i class="ic i-alert"></i><div>Já existe uma análise em andamento, em <strong>Loja Online</strong>. Termine ou cancele antes de iniciar outra.</div></div>
         <section class="card mt col">
           <div class="row between wrap"><div><h3>Loja Online · Raio de explosão</h3><p class="cap">Lendo loja-pagamentos · etapa CI</p></div><button class="btn btn-sm btn-danger" data-tip="Para a análise e descarta o que já foi lido" tabindex="0"><i class="ic i-x"></i>Cancelar</button></div>
-          <div class="bar" role="progressbar"  data-tip="Progresso da análise: 45%" tabindex="0"aria-valuenow="45" aria-valuemin="0" aria-valuemax="100" aria-label="Progresso da análise"><i style="width:45%"></i></div>
+          <div class="bar" role="progressbar"  data-tip="Progresso da análise: 45%" tabindex="0" aria-valuenow="45" aria-valuemin="0" aria-valuemax="100" aria-label="Progresso da análise"><i style="width:45%"></i></div>
           <div class="row wrap" style="gap:6px"><span class="chip on" data-tip="Situação da leitura desta pasta" tabindex="0"><i class="ic i-check" style="width:12px;height:12px"></i>loja-api</span><span class="chip" style="border-color:var(--accent);color:var(--accent)" data-tip="Situação da leitura desta pasta" tabindex="0"><i class="ic i-spin" style="width:12px;height:12px"></i>loja-pagamentos</span><span class="chip" data-tip="Situação da leitura desta pasta" tabindex="0">loja-web</span><span class="chip" data-tip="Situação da leitura desta pasta" tabindex="0">loja-ui</span></div>
         </section>
-      </div>
-      <div class="scrim">
-        <div class="dialog col" style="gap:14px" role="alertdialog" aria-label="Cancelar análise">
-          <div><h3>Cancelar a análise?</h3><p class="sub" style="margin-top:4px">O que já foi lido será descartado. O histórico só guarda análises que terminaram.</p></div>
-          <div class="row" style="justify-content:flex-end"><button class="btn" data-tip="Volta para a análise em andamento" tabindex="0">Continuar analisando</button><button class="btn btn-danger" data-tip="Para a análise e descarta o que já foi lido" tabindex="0">Cancelar análise</button></div>
-        </div>
       </div>
     </div>
   </section>

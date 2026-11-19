@@ -12,11 +12,11 @@
     <a href="index.html">Índice</a><a href="inicio.html">Início</a><a href="projeto.html">Projeto</a><a href="progresso.html">Progresso</a><a href="pasta.html">Pasta</a><a href="geral.html">Geral</a><a href="comparacao.html">Comparação</a><a class="on" href="graficos.html">Gráficos</a>
   </nav>
   <h1>Gráficos</h1>
-  <p class="lead">Risco residual no tempo, composição e a cadeia do raio de explosão até arquivo e linha. Dados fictícios de loja-api.</p>
+  <p class="lead">A página mostra a tendência e a composição. A cadeia abre a partir de um item. Dados fictícios.</p>
 
   <!-- ===== A ===== -->
   <section class="variant" id="a">
-    <header class="vhead"><span class="tag">A</span><div><h2>Série no tempo e composição</h2><p>Mostra se o risco cai. Abaixo, de que ele é feito: ecossistema e estado.</p></div></header>
+    <header class="vhead"><div><h2>Tendência e composição</h2><p>A série mostra se o risco cai. As colunas mostram de onde ele vem.</p></div></header>
     <div class="screen">
       <div class="topbar"><a class="brand" href="#"><span class="logo"></span>Rastro</a><nav class="crumb"><span>Projetos</span><i class="ic i-chev"></i><span>Loja Online</span><i class="ic i-chev"></i><span>loja-api</span><i class="ic i-chev"></i><b>Gráficos</b></nav><span class="spacer"></span><span class="local" data-tip="O Rastro roda só neste computador. Nada é enviado para a internet" tabindex="0">127.0.0.1:8787</span></div>
       <div class="page"><div class="explain" role="note"><span class="info">i</span><div>Mostra se o risco está caindo ao longo das análises e de que ele é feito. Linha descendo significa menos itens abertos.</div></div>
@@ -64,9 +64,8 @@
     </div>
   </section>
 
-  <!-- ===== B ===== -->
-  <section class="variant" id="b">
-    <header class="vhead"><span class="tag">B</span><div><h2>Grafo em camadas da cadeia</h2><p>Da declaração direta até o arquivo e a linha. Esquerda para direita: o item, quem o carrega, onde acaba.</p></div></header>
+  <section class="variant" id="cadeia">
+    <header class="vhead"><div><h2>Até onde um item chega</h2><p>Abre pelo botão Ver o grafo do item. Da esquerda para a direita: o componente, quem o carrega e onde acaba.</p></div></header>
     <div class="screen">
       <div class="topbar"><a class="brand" href="#"><span class="logo"></span>Rastro</a><nav class="crumb"><span>Projetos</span><i class="ic i-chev"></i><span>Loja Online</span><i class="ic i-chev"></i><span>loja-api</span><i class="ic i-chev"></i><b>Cadeia</b></nav><span class="spacer"></span><span class="local" data-tip="O Rastro roda só neste computador. Nada é enviado para a internet" tabindex="0">127.0.0.1:8787</span></div>
       <div class="page"><div class="explain" role="note"><span class="info">i</span><div>Mostra o caminho de um componente até os arquivos onde ele chega. Quanto mais lugares ele alcança, maior o estrago se tiver um problema de segurança.</div></div>
@@ -87,36 +86,6 @@
           </svg>
           <p class="sub" style="margin-top:12px">Alcança 2 módulos, 1 job de CI e 1 arquivo de configuração.</p>
         </section>
-      </div>
-    </div>
-  </section>
-
-  <!-- ===== C ===== -->
-  <section class="variant" id="c">
-    <header class="vhead"><span class="tag">C</span><div><h2>Árvore recolhível</h2><p>A mesma cadeia como lista. Cada nível abre e mostra o arquivo e a linha. Funciona bem no celular.</p></div></header>
-    <div class="screen">
-      <div class="topbar"><a class="brand" href="#"><span class="logo"></span>Rastro</a><nav class="crumb"><span>Projetos</span><i class="ic i-chev"></i><span>loja-api</span><i class="ic i-chev"></i><b>Cadeia</b></nav><span class="spacer"></span><span class="local" data-tip="O Rastro roda só neste computador. Nada é enviado para a internet" tabindex="0">127.0.0.1:8787</span></div>
-      <div class="page"><div class="explain" role="note"><span class="info">i</span><div>O mesmo caminho do componente, em formato de lista. Toque em cada nível para abrir ou recolher.</div></div>
-        <div><h1 class="title">Cadeia de log4j-core</h1><p class="sub">Toque num nível para abrir ou recolher</p></div>
-        <div class="card mt">
-          <ul class="tree">
-            <li><div class="row"><i class="ic i-down"></i><i class="ic i-package"></i><span class="strong">log4j-core 2.19.0</span><span class="mono muted">pom.xml:42</span><span class="badge b-aberto" data-tip="Aberto: ainda não foi tratado" tabindex="0">Aberto</span></div>
-              <ul>
-                <li><div class="row"><i class="ic i-down"></i><i class="ic i-file"></i><span class="strong">api-core</span><span class="mono muted">api-core/pom.xml:31</span></div>
-                  <ul>
-                    <li><div class="row"><i class="ic i-down"></i><i class="ic i-file"></i><span class="strong">pom raiz</span><span class="mono muted">pom.xml:12</span></div>
-                      <ul>
-                        <li><div class="row"><i class="ic i-play"></i><span>job <span class="strong">build</span></span><span class="mono muted">.github/workflows/build.yml:22</span></div></li>
-                        <li><div class="row"><i class="ic i-file"></i><span>config <span class="strong">docker-compose</span></span><span class="mono muted">docker-compose.yml:9</span></div></li>
-                      </ul>
-                    </li>
-                  </ul>
-                </li>
-                <li><div class="row"><i class="ic i-chev"></i><i class="ic i-file"></i><span class="strong">api-web</span><span class="mono muted">api-web/pom.xml:27</span></div></li>
-              </ul>
-            </li>
-          </ul>
-        </div>
       </div>
     </div>
   </section>

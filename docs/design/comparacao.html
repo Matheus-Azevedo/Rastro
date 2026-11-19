@@ -12,70 +12,11 @@
     <a href="index.html">Índice</a><a href="inicio.html">Início</a><a href="projeto.html">Projeto</a><a href="progresso.html">Progresso</a><a href="pasta.html">Pasta</a><a href="geral.html">Geral</a><a class="on" href="comparacao.html">Comparação</a><a href="graficos.html">Gráficos</a>
   </nav>
   <h1>Comparação</h1>
-  <p class="lead">Compara as duas últimas execuções terminadas: o que fechou, o que voltou e o que permanece. Dados fictícios: 18 nov contra 19 nov.</p>
+  <p class="lead">Compara as duas últimas análises terminadas, pasta por pasta. Dados fictícios.</p>
 
   <!-- ===== A ===== -->
-  <section class="variant" id="a">
-    <header class="vhead"><span class="tag">A</span><div><h2>Três colunas</h2><p>Leitura rápida: o que melhorou, o que piorou e o que ficou.</p></div></header>
-    <div class="screen">
-      <div class="topbar"><a class="brand" href="#"><span class="logo"></span>Rastro</a><nav class="crumb"><span>Projetos</span><i class="ic i-chev"></i><span>Loja Online</span><i class="ic i-chev"></i><span>loja-api</span><i class="ic i-chev"></i><b>Comparação</b></nav><span class="spacer"></span><span class="local" data-tip="O Rastro roda só neste computador. Nada é enviado para a internet" tabindex="0">127.0.0.1:8787</span></div>
-      <div class="page"><div class="explain" role="note"><span class="info">i</span><div>Compara a última análise com a anterior: o que foi resolvido (fechou), o que apareceu de novo (voltou) e o que continua igual (permanece).</div></div>
-        <div class="row between wrap"><div><h1 class="title">loja-api · 18 nov contra 19 nov</h1><p class="sub">6 permanecem · 2 fecharam · 1 voltou</p></div><div class="tabs" style="border:0"><span class="tab on" data-tip="Compara só esta pasta" tabindex="0">Pasta</span><span class="tab" data-tip="Compara todas as pastas do projeto" tabindex="0">Projeto</span></div></div>
-        <div class="grid g3 mt">
-          <section class="card flush">
-            <div class="row between" style="padding:12px 16px;border-bottom:1px solid var(--line)"><span class="badge b-fechado" data-tip="Fechou: estava aberto na análise anterior e foi resolvido" tabindex="0">Fechou</span><span class="strong">2</span></div>
-            <div class="list-row" style="grid-template-columns:1fr"><div><span class="strong">actions/checkout</span> <span class="eco" data-tip="CI: automação que monta e testa o código, por exemplo GitHub Actions" tabindex="0">ci</span><div class="mono muted">v3 · build.yml:14</div></div></div>
-            <div class="list-row" style="grid-template-columns:1fr"><div><span class="strong">commons-collections</span> <span class="eco" data-tip="Maven: bibliotecas Java (arquivo pom.xml)" tabindex="0">maven</span><div class="mono muted">3.2.1 · pom.xml:70</div></div></div>
-          </section>
-          <section class="card flush">
-            <div class="row between" style="padding:12px 16px;border-bottom:1px solid var(--line)"><span class="badge b-falha" data-tip="Voltou: estava fechado numa análise anterior e apareceu de novo" tabindex="0">Voltou</span><span class="strong">1</span></div>
-            <div class="list-row" style="grid-template-columns:1fr"><div><span class="strong">jackson-databind</span> <span class="eco" data-tip="Maven: bibliotecas Java (arquivo pom.xml)" tabindex="0">maven</span><div class="mono muted">2.15.3 · pom.xml:51</div><div class="sub">Estava fechado em 15 nov e reapareceu.</div></div></div>
-          </section>
-          <section class="card flush">
-            <div class="row between" style="padding:12px 16px;border-bottom:1px solid var(--line)"><span class="badge b-aberto" data-tip="Permanece: continua igual desde a análise anterior" tabindex="0">Permanece</span><span class="strong">6</span></div>
-            <div class="list-row" style="grid-template-columns:1fr"><div><span class="strong">log4j-core</span> <span class="eco" data-tip="Maven: bibliotecas Java (arquivo pom.xml)" tabindex="0">maven</span><div class="mono muted">2.19.0 · pom.xml:42</div></div></div>
-            <div class="list-row" style="grid-template-columns:1fr"><div><span class="strong">pagamentos-client</span> <span class="eco" data-tip="Maven: bibliotecas Java (arquivo pom.xml)" tabindex="0">maven</span><div class="mono muted">1.7.2 · pom.xml:63</div></div></div>
-            <div class="list-row" style="grid-template-columns:1fr"><div><span class="strong">spring-boot-starter-parent</span> <span class="eco" data-tip="Maven: bibliotecas Java (arquivo pom.xml)" tabindex="0">maven</span><div class="mono muted">3.2.4 · pom.xml:8</div></div></div>
-            <div class="list-row" style="grid-template-columns:1fr"><div><span class="strong">actions/setup-java</span> <span class="eco" data-tip="CI: automação que monta e testa o código, por exemplo GitHub Actions" tabindex="0">ci</span><div class="mono muted">v4 · build.yml:17</div></div></div>
-            <div class="list-row" style="grid-template-columns:1fr"><div class="muted">+ 2 itens</div></div>
-          </section>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- ===== B ===== -->
-  <section class="variant" id="b">
-    <header class="vhead"><span class="tag">B</span><div><h2>Tabela única com filtro por grupo</h2><p>Boa para listas grandes. O filtro troca o grupo sem mudar a tela.</p></div></header>
-    <div class="screen">
-      <div class="topbar"><a class="brand" href="#"><span class="logo"></span>Rastro</a><nav class="crumb"><span>Projetos</span><i class="ic i-chev"></i><span>Loja Online</span><i class="ic i-chev"></i><b>Comparação</b></nav><span class="spacer"></span><span class="local" data-tip="O Rastro roda só neste computador. Nada é enviado para a internet" tabindex="0">127.0.0.1:8787</span></div>
-      <div class="page"><div class="explain" role="note"><span class="info">i</span><div>Compara a última análise com a anterior: o que foi resolvido (fechou), o que apareceu de novo (voltou) e o que continua igual (permanece).</div></div>
-        <div><h1 class="title">Loja Online · 18 nov contra 19 nov</h1><p class="sub">4 fecharam · 2 voltaram · 21 permanecem</p></div>
-        <div class="row wrap mt"><span class="chip on" data-tip="Mostra todos, sem filtro" tabindex="0">Todos <span class="n">27</span></span><span class="chip" data-tip="Mostra só o que foi resolvido desde a análise anterior" tabindex="0">Fecharam <span class="n">4</span></span><span class="chip" data-tip="Mostra só o que reapareceu depois de resolvido" tabindex="0">Voltaram <span class="n">2</span></span><span class="chip" data-tip="Mostra só o que continua igual" tabindex="0">Permanecem <span class="n">21</span></span></div>
-        <div class="card flush scroll mt">
-          <table class="tbl compact">
-            <thead><tr><th data-tip="Se o item foi resolvido, reapareceu ou continua igual" tabindex="0">Grupo</th><th data-tip="Biblioteca, automação ou configuração que o código usa de terceiros" tabindex="0">Item</th><th data-tip="Pasta de código" tabindex="0">Pasta</th><th data-tip="Arquivo e linha onde o item é usado" tabindex="0">Onde está (arquivo:linha)</th><th data-tip="Estado do item na análise de 18 nov" tabindex="0">18 nov</th><th data-tip="Estado do item na análise de 19 nov" tabindex="0">19 nov</th></tr></thead>
-            <tbody>
-              <tr><td><span class="badge b-falha" data-tip="Voltou: estava fechado numa análise anterior e apareceu de novo" tabindex="0">Voltou</span></td><td class="name strong">jackson-databind 2.15.3</td><td>loja-api</td><td class="mono">pom.xml:51</td><td>Fechado</td><td>Aberto</td></tr>
-              <tr><td><span class="badge b-falha" data-tip="Voltou: estava fechado numa análise anterior e apareceu de novo" tabindex="0">Voltou</span></td><td class="name strong">lodash 4.17.20</td><td>loja-web</td><td class="mono">package.json:24</td><td>Fechado</td><td>Aberto</td></tr>
-              <tr><td><span class="badge b-fechado" data-tip="Fechou: estava aberto na análise anterior e foi resolvido" tabindex="0">Fechou</span></td><td class="name strong">actions/checkout v3</td><td>loja-api</td><td class="mono">build.yml:14</td><td>Aberto</td><td>Fechado</td></tr>
-              <tr><td><span class="badge b-fechado" data-tip="Fechou: estava aberto na análise anterior e foi resolvido" tabindex="0">Fechou</span></td><td class="name strong">commons-collections 3.2.1</td><td>loja-api</td><td class="mono">pom.xml:70</td><td>Aberto</td><td>Fechado</td></tr>
-              <tr><td><span class="badge b-fechado" data-tip="Fechou: estava aberto na análise anterior e foi resolvido" tabindex="0">Fechou</span></td><td class="name strong">axios 0.21.1</td><td>loja-web</td><td class="mono">package.json:12</td><td>Aberto</td><td>Fechado</td></tr>
-              <tr><td><span class="badge b-fechado" data-tip="Fechou: estava aberto na análise anterior e foi resolvido" tabindex="0">Fechou</span></td><td class="name strong">pagamentos-utils 0.9.0</td><td>loja-pagamentos</td><td class="mono">pom.xml:38</td><td>Aberto</td><td>Fechado</td></tr>
-              <tr><td><span class="badge b-aberto" data-tip="Permanece: continua igual desde a análise anterior" tabindex="0">Permanece</span></td><td class="name strong">log4j-core 2.19.0</td><td>loja-api</td><td class="mono">pom.xml:42</td><td>Aberto</td><td>Aberto</td></tr>
-              <tr><td><span class="badge b-aberto" data-tip="Permanece: continua igual desde a análise anterior" tabindex="0">Permanece</span></td><td class="name strong">pagamentos-client 1.7.2</td><td>loja-api</td><td class="mono">pom.xml:63</td><td>Aberto</td><td>Aberto</td></tr>
-              <tr><td><span class="badge b-aberto" data-tip="Permanece: continua igual desde a análise anterior" tabindex="0">Permanece</span></td><td class="name strong">@loja/ui ^2.3.0</td><td>loja-web</td><td class="mono">package.json:18</td><td>Aberto</td><td>Aberto</td></tr>
-            </tbody>
-          </table>
-          <div class="sub" style="padding:10px 12px;border-top:1px solid var(--line)">Mostrando 9 de 27</div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- ===== C ===== -->
-  <section class="variant" id="c">
-    <header class="vhead"><span class="tag">C</span><div><h2>Acordeão por pasta, com o geral</h2><p>Uma seção por pasta e uma para as ligações entre pastas, cada uma com os três números.</p></div></header>
+  <section class="variant">
+    <header class="vhead"><div><h2>18 nov contra 19 nov</h2><p>Uma seção por pasta e uma para as ligações. O que fechou e o que voltou fica aberto. O que permanece fica recolhido.</p></div></header>
     <div class="screen">
       <div class="topbar"><a class="brand" href="#"><span class="logo"></span>Rastro</a><nav class="crumb"><span>Projetos</span><i class="ic i-chev"></i><span>Loja Online</span><i class="ic i-chev"></i><b>Comparação</b></nav><span class="spacer"></span><span class="local" data-tip="O Rastro roda só neste computador. Nada é enviado para a internet" tabindex="0">127.0.0.1:8787</span></div>
       <div class="page"><div class="explain" role="note"><span class="info">i</span><div>Compara a última análise com a anterior, pasta por pasta. Fechou: resolvido. Voltou: reapareceu depois de resolvido. Permanece: continua igual.</div></div>

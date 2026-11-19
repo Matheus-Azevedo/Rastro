@@ -12,67 +12,11 @@
     <a href="index.html">Índice</a><a href="inicio.html">Início</a><a class="on" href="projeto.html">Projeto</a><a href="progresso.html">Progresso</a><a href="pasta.html">Pasta</a><a href="geral.html">Geral</a><a href="comparacao.html">Comparação</a><a href="graficos.html">Gráficos</a>
   </nav>
   <h1>Projeto</h1>
-  <p class="lead">Pastas cadastradas e a lista de relatórios. No primeiro corte, o relatório é um só: o raio de explosão. Dados fictícios.</p>
+  <p class="lead">Pastas do projeto e o relatório. Cada pasta mostra quantos itens estão abertos, aceitos e fechados. Dados fictícios.</p>
 
   <!-- ===== A ===== -->
-  <section class="variant" id="a">
-    <header class="vhead"><span class="tag">A</span><div><h2>Pastas e relatório lado a lado</h2><p>Tudo numa vista. As pastas retiradas ficam à parte, com o histórico preservado.</p></div></header>
-    <div class="screen">
-      <div class="topbar"><a class="brand" href="#"><span class="logo"></span>Rastro</a><nav class="crumb"><span>Projetos</span><i class="ic i-chev"></i><b>Loja Online</b></nav><span class="spacer"></span><span class="local" data-tip="O Rastro roda só neste computador. Nada é enviado para a internet" tabindex="0">127.0.0.1:8787</span></div>
-      <div class="page"><div class="explain" role="note"><span class="info">i</span><div>Aqui estão as pastas deste projeto. Clique em Analisar projeto para ver o que o código usa de terceiros e o que seria afetado se um desses componentes tivesse um problema de segurança.</div></div>
-        <div><h1 class="title">Loja Online</h1><p class="sub">4 pastas ativas · última análise em 19 nov, 14:32</p></div>
-        <div class="grid g21 mt">
-          <section class="card flush">
-            <div class="row between" style="padding:14px 16px;border-bottom:1px solid var(--line)"><h3>Pastas<span class="info" data-tip="Pastas de código deste projeto" tabindex="0">i</span></h3><button class="btn btn-sm" data-tip="Inclui mais uma pasta de código neste projeto" tabindex="0"><i class="ic i-plus"></i>Acrescentar pasta</button></div>
-            <div class="list-row"><div><span class="strong"><i class="ic i-folder" style="vertical-align:-3px"></i> loja-api</span><div class="mono muted">/home/matheus/dev/loja-api</div><div class="row wrap" style="gap:6px;margin-top:6px"><span class="eco" data-tip="Maven: bibliotecas Java (arquivo pom.xml)" tabindex="0">maven</span><span class="eco" data-tip="CI: automação que monta e testa o código, por exemplo GitHub Actions" tabindex="0">ci</span><span class="eco" data-tip="Config: arquivos de configuração, como docker-compose" tabindex="0">config</span></div></div><div class="row" style="align-self:start"><button class="btn btn-sm btn-danger" data-tip="Tira a pasta das próximas análises. O histórico fica guardado" tabindex="0">Retirar</button></div></div>
-            <div class="list-row"><div><span class="strong"><i class="ic i-folder" style="vertical-align:-3px"></i> loja-pagamentos</span><div class="mono muted">/home/matheus/dev/loja-pagamentos</div><div class="row wrap" style="gap:6px;margin-top:6px"><span class="eco" data-tip="Maven: bibliotecas Java (arquivo pom.xml)" tabindex="0">maven</span><span class="eco" data-tip="CI: automação que monta e testa o código, por exemplo GitHub Actions" tabindex="0">ci</span></div></div><div class="row" style="align-self:start"><button class="btn btn-sm btn-danger" data-tip="Tira a pasta das próximas análises. O histórico fica guardado" tabindex="0">Retirar</button></div></div>
-            <div class="list-row"><div><span class="strong"><i class="ic i-folder" style="vertical-align:-3px"></i> loja-web</span><div class="mono muted">/home/matheus/dev/loja-web</div><div class="row wrap" style="gap:6px;margin-top:6px"><span class="eco" data-tip="npm: bibliotecas JavaScript (arquivo package.json)" tabindex="0">npm</span><span class="eco" data-tip="CI: automação que monta e testa o código, por exemplo GitHub Actions" tabindex="0">ci</span></div></div><div class="row" style="align-self:start"><button class="btn btn-sm btn-danger" data-tip="Tira a pasta das próximas análises. O histórico fica guardado" tabindex="0">Retirar</button></div></div>
-            <div class="list-row"><div><span class="strong"><i class="ic i-folder" style="vertical-align:-3px"></i> loja-ui</span><div class="mono muted">/home/matheus/dev/loja-ui</div><div class="row wrap" style="gap:6px;margin-top:6px"><span class="eco" data-tip="npm: bibliotecas JavaScript (arquivo package.json)" tabindex="0">npm</span></div></div><div class="row" style="align-self:start"><button class="btn btn-sm btn-danger" data-tip="Tira a pasta das próximas análises. O histórico fica guardado" tabindex="0">Retirar</button></div></div>
-            <div class="group-h muted">Retiradas · 1</div>
-            <div class="list-row"><div><span class="strong muted"><i class="ic i-folder" style="vertical-align:-3px"></i> loja-legacy</span><div class="mono muted">/home/matheus/dev/loja-legacy</div><div class="sub">Fora das próximas análises. O histórico continua abrível.</div></div><div class="row" style="align-self:start"><button class="btn btn-sm" data-tip="Volta a incluir a pasta nas análises" tabindex="0">Reativar</button></div></div>
-          </section>
-          <section class="card col">
-            <div><h3>Relatórios<span class="info" data-tip="Cada relatório é um tipo de análise" tabindex="0">i</span></h3><p class="cap">Escolha o que analisar</p></div>
-            <div style="border:1px solid var(--line);border-radius:8px;padding:14px" class="col">
-              <div class="row"><i class="ic i-network"></i><span class="strong" data-tip="Raio de explosão: tudo o que é afetado se um componente tiver um problema de segurança" tabindex="0">Raio de explosão</span></div>
-              <p class="sub">Mostra o que cada componente de terceiros alcança no código e o estrago possível se ele tiver um problema de segurança.</p>
-              <button class="btn btn-primary" data-tip="Lê todas as pastas ativas e mostra o que o código usa de terceiros" tabindex="0"><i class="ic i-play"></i>Analisar projeto</button>
-              <p class="sub">Lê as 4 pastas num clique.</p>
-            </div>
-          </section>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- ===== B ===== -->
-  <section class="variant" id="b">
-    <header class="vhead"><span class="tag">B</span><div><h2>Abas: Pastas, Relatórios e Execuções</h2><p>Uma coisa por vez. Cresce bem quando houver outros relatórios.</p></div></header>
-    <div class="screen">
-      <div class="topbar"><a class="brand" href="#"><span class="logo"></span>Rastro</a><nav class="crumb"><span>Projetos</span><i class="ic i-chev"></i><b>Loja Online</b></nav><span class="spacer"></span><span class="local" data-tip="O Rastro roda só neste computador. Nada é enviado para a internet" tabindex="0">127.0.0.1:8787</span></div>
-      <div class="page"><div class="explain" role="note"><span class="info">i</span><div>Aqui estão as pastas deste projeto. Clique em Analisar projeto para ver o que o código usa de terceiros e o que seria afetado se um desses componentes tivesse um problema de segurança.</div></div>
-        <div class="row between wrap"><div><h1 class="title">Loja Online</h1><p class="sub">4 pastas ativas</p></div><button class="btn btn-primary" data-tip="Lê todas as pastas ativas e mostra o que o código usa de terceiros" tabindex="0"><i class="ic i-play"></i>Analisar projeto</button></div>
-        <div class="tabs mt" role="tablist"><span class="tab on" role="tab" aria-selected="true" data-tip="Pastas deste projeto" tabindex="0">Pastas</span><span class="tab" role="tab" data-tip="Tipos de análise disponíveis" tabindex="0">Relatórios</span><span class="tab" role="tab" data-tip="Histórico das análises já feitas" tabindex="0">Execuções</span></div>
-        <div class="card flush scroll" style="border-top-left-radius:0;border-top-right-radius:0;border-top:0">
-          <table class="tbl">
-            <thead><tr><th data-tip="Pasta de código" tabindex="0">Pasta</th><th data-tip="Onde a pasta está neste computador" tabindex="0">Caminho</th><th data-tip="Tipos de arquivo lidos: Maven, npm, CI, configuração" tabindex="0">Ecossistemas</th><th data-tip="Quando a pasta foi lida pela última vez" tabindex="0">Última leitura</th><th></th></tr></thead>
-            <tbody>
-              <tr><td class="strong">loja-api</td><td class="mono">/home/matheus/dev/loja-api</td><td><span class="eco" data-tip="Maven: bibliotecas Java (arquivo pom.xml)" tabindex="0">maven</span> <span class="eco" data-tip="CI: automação que monta e testa o código, por exemplo GitHub Actions" tabindex="0">ci</span> <span class="eco" data-tip="Config: arquivos de configuração, como docker-compose" tabindex="0">config</span></td><td>19 nov, 14:32</td><td class="num"><button class="btn btn-sm btn-danger" data-tip="Tira a pasta das próximas análises. O histórico fica guardado" tabindex="0">Retirar</button></td></tr>
-              <tr><td class="strong">loja-pagamentos</td><td class="mono">/home/matheus/dev/loja-pagamentos</td><td><span class="eco" data-tip="Maven: bibliotecas Java (arquivo pom.xml)" tabindex="0">maven</span> <span class="eco" data-tip="CI: automação que monta e testa o código, por exemplo GitHub Actions" tabindex="0">ci</span></td><td>19 nov, 14:32</td><td class="num"><button class="btn btn-sm btn-danger" data-tip="Tira a pasta das próximas análises. O histórico fica guardado" tabindex="0">Retirar</button></td></tr>
-              <tr><td class="strong">loja-web</td><td class="mono">/home/matheus/dev/loja-web</td><td><span class="eco" data-tip="npm: bibliotecas JavaScript (arquivo package.json)" tabindex="0">npm</span> <span class="eco" data-tip="CI: automação que monta e testa o código, por exemplo GitHub Actions" tabindex="0">ci</span></td><td>19 nov, 14:32</td><td class="num"><button class="btn btn-sm btn-danger" data-tip="Tira a pasta das próximas análises. O histórico fica guardado" tabindex="0">Retirar</button></td></tr>
-              <tr><td class="strong">loja-ui</td><td class="mono">/home/matheus/dev/loja-ui</td><td><span class="eco" data-tip="npm: bibliotecas JavaScript (arquivo package.json)" tabindex="0">npm</span></td><td>19 nov, 14:32</td><td class="num"><button class="btn btn-sm btn-danger" data-tip="Tira a pasta das próximas análises. O histórico fica guardado" tabindex="0">Retirar</button></td></tr>
-            </tbody>
-          </table>
-          <div class="row" style="padding:12px;border-top:1px solid var(--line)"><input class="input mono" style="max-width:420px" placeholder="/caminho/da/nova/pasta" aria-label="Caminho da nova pasta"><button class="btn" data-tip="Inclui mais uma pasta de código neste projeto" tabindex="0"><i class="ic i-plus"></i>Acrescentar</button></div>
-        </div>
-      </div>
-      <div class="toast" role="status">Pasta loja-ui acrescentada</div>
-    </div>
-  </section>
-
-  <!-- ===== C ===== -->
-  <section class="variant" id="c">
-    <header class="vhead"><span class="tag">C</span><div><h2>Resumo primeiro, pastas com estado</h2><p>Abre mostrando como o projeto está. Cada pasta leva ao próprio dashboard.</p></div></header>
+  <section class="variant">
+    <header class="vhead"><div><h2>Loja Online</h2><p>Abre pelo resumo. Cada pasta mostra o próprio estado, com o número escrito ao lado, e leva ao dashboard.</p></div></header>
     <div class="screen">
       <div class="topbar"><a class="brand" href="#"><span class="logo"></span>Rastro</a><nav class="crumb"><span>Projetos</span><i class="ic i-chev"></i><b>Loja Online</b></nav><span class="spacer"></span><span class="local" data-tip="O Rastro roda só neste computador. Nada é enviado para a internet" tabindex="0">127.0.0.1:8787</span></div>
       <div class="page"><div class="explain" role="note"><span class="info">i</span><div>Resumo da situação do projeto: quantos itens ainda precisam de atenção (abertos), foram aceitos ou já foram resolvidos (fechados). Abra uma pasta para ver os detalhes.</div></div>
@@ -82,7 +26,7 @@
           <div class="card kpi" data-tip="Itens que ainda precisam de atenção" tabindex="0"><div class="n">23</div><div class="l">Abertos</div></div>
           <div class="card kpi" data-tip="Itens que a equipe decidiu manter, conhecendo o risco" tabindex="0"><div class="n">3</div><div class="l">Aceitos</div></div>
           <div class="card kpi" data-tip="Itens já resolvidos" tabindex="0"><div class="n">7</div><div class="l">Fechados</div></div>
-          <div class="card kpi" data-tip="Data e hora da última análise que terminou" tabindex="0"><div class="n" style="font-size:16px;line-height:28px">19 nov, 14:32</div><div class="l">Última análise</div></div>
+          <div class="card kpi" data-tip="Data e hora da última análise que terminou" tabindex="0"><div class="n" style="font-size:22px;line-height:32px">19 nov, 14:32</div><div class="l">Última análise</div></div>
         </div>
         <div class="card flush mt">
           <div class="row between" style="padding:14px 16px;border-bottom:1px solid var(--line)"><h3>Pastas<span class="info" data-tip="Pastas de código deste projeto" tabindex="0">i</span></h3><button class="btn btn-sm" data-tip="Inclui mais uma pasta de código neste projeto" tabindex="0"><i class="ic i-plus"></i>Acrescentar pasta</button></div>
