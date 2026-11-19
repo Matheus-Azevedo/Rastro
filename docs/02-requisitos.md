@@ -118,3 +118,7 @@ Cada linha de log leva o id da execução. O arquivo fica ao lado do SQLite, gir
 ### RNF-009 — Identificadores
 
 Cada linha do banco tem um UUID gerado na máquina. A identidade de negócio do item é a do RF-012 e é única. O UUID não a substitui.
+
+### RNF-010 — Janela do aplicativo
+
+Ao abrir o Rastro, a tela aparece numa janela só dele, sem barra de endereço e sem abas. O conteúdo continua sendo a aplicação web em `127.0.0.1`.

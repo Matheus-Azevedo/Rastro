@@ -11,13 +11,13 @@ O quadro precisa de uma tela interativa: lista, filtros, comparação entre varr
 
 1. A interface é uma aplicação web (Vite, React, TypeScript, Tailwind, shadcn/ui).
 2. O Spring Boot entrega a tela e a API, ambas em `127.0.0.1`.
-3. Quem abre o Rastro usa o navegador nessa origem local.
+3. Ao abrir o Rastro, o processo sobe e mostra a tela numa janela só dele, sem barra de endereço e sem abas. O motor é o navegador já instalado nesta máquina, em modo aplicativo, na origem `127.0.0.1`.
 4. Os gráficos leem o quadro. Não há um segundo armazenamento para a tela.
 
 ## Consequências
 
-- A experiência é a de um app de desktop: um comando abre o processo e a tela.
-- JavaFX não entra no primeiro corte. Uma tela nativa, se um dia for necessária, pede outro ADR.
+- Um comando abre o processo e a janela. A pessoa vê o Rastro, não um site numa aba.
+- O modo aplicativo é o do Chromium (Edge ou Chrome), com a janela `--app`. Firefox não oferece essa janela. JavaFX continua fora: a janela sem moldura não é tela nativa. Uma tela nativa, se um dia for necessária, pede outro ADR.
 - A tela não acessa o disco do projeto analisado. Quem lê a pasta é o processo Java.
 
 ## Referências

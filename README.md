@@ -2,7 +2,7 @@
 
 App local que lê a pasta de um projeto e mostra o raio de explosão da cadeia de suprimentos: se um pacote, plugin ou fornecedor for comprometido, quais módulos, jobs de build e arquivos de configuração são alcançados.
 
-O código analisado fica na máquina de quem roda a varredura. O dashboard abre em `localhost`.
+O código analisado fica na máquina de quem roda a varredura. O dashboard abre numa janela só do Rastro, em `127.0.0.1`, sem barra de endereço e sem abas.
 
 Este repositório está privado. O caderno de produto fica em [`docs/`](docs/README.md). Quem for implementar com IA começa por [`AGENTS.md`](AGENTS.md). O código da aplicação entra depois.
 

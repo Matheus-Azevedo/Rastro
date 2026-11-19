@@ -91,7 +91,7 @@ Falha do `gh` não bloqueia o comando. Trabalho sem change (caderno, decisão) n
 ## Interface
 
 - Copy em português. Sem código de requisito na tela.
-- A tela é usada no navegador deste computador. Uma janela estreita empilha os blocos. O celular não é um lugar de uso: o processo só escuta em `127.0.0.1`.
+- Ao abrir, a tela entra numa janela só do Rastro, sem barra de endereço e sem abas. Por baixo é o navegador deste computador, em modo aplicativo ([ADR-002](adr/ADR-002-dashboard-web-local.md)). Uma janela estreita empilha os blocos. O celular não é um lugar de uso: o processo só escuta em `127.0.0.1`.
 - Ação (gravar, varrer, aceitar, fechar): aviso breve e botão em progresso. O indicador substitui o texto e não muda o tamanho do botão.
 - Botão primário para a ação principal. Outline para voltar e fechar diálogo. Destrutivo só para retirar pasta e cancelar análise (ações que descartam algo).
 - Um único sistema de aviso na tela. O aviso tem faixa própria no rodapé e não cobre conteúdo.

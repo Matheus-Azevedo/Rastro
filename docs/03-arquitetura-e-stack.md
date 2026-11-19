@@ -25,7 +25,7 @@ API local (Spring Boot, 127.0.0.1)
 dashboard (Vite, React, TypeScript)
 ```
 
-O navegador não lê a pasta. Quem lê é o processo Java. A API só responde na própria máquina. Uma análise corre por vez.
+O navegador não lê a pasta. Quem lê é o processo Java. A API só responde na própria máquina. Uma análise corre por vez. Ao abrir, a tela aparece numa janela sem barra de endereço e sem abas. O motor continua sendo o navegador, em modo aplicativo.
 
 ## Camadas do servidor
 
