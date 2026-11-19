@@ -98,5 +98,7 @@ Falha do `gh` não bloqueia o comando. Trabalho sem change (caderno, decisão) n
 - Quem lê pode não ser da área. Termo técnico ganha tooltip, e toda tela abre com uma frase que diz o que ela mostra.
 - O botão que leva o item ao estado fechado se chama "Marcar como resolvido". "Fechar" fica só para fechar janela ou gaveta.
 - Em ligação entre pastas, a tela diz "versão usada" e "versão atual", nunca "declara" e "publica".
-- Gráficos do mesmo bloco têm a mesma altura. Eixos e unidades sempre rotulados.
+- Texto base de 20px. Rótulo, legenda e eixo ficam em 18px ou mais. A página usa a largura da janela.
+- Gráficos do mesmo bloco têm a mesma altura. Eixos e unidades sempre rotulados. A letra do gráfico fica no tamanho do resto da tela.
+- Na gaveta do item, aceitar, marcar como resolvido e ver o grafo têm a mesma largura.
 - Os mockups em [design/](design/README.md) são a referência visual.

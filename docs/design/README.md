@@ -37,16 +37,16 @@ Decidida em 19 nov 2026. O HTML mostra só esta versão. As opções que ficaram
 | Projeto | C, resumo e pastas com estado | Retirar e reativar pasta continuam no produto. Esta tela não desenha esses botões. |
 | Progresso | A, uma linha por pasta | O aviso de análise já em andamento e a confirmação de cancelar (C) são estados desta tela. |
 | Comparação | C, acordeão por pasta e geral | O que fechou e o que voltou aparece aberto. O que permanece fica recolhido. |
-| Pasta | A, painel e lista | A gaveta do item, na mesma altura da lista, traz o dono, aceitar, marcar como resolvido e ver o grafo. |
+| Pasta | A, painel e lista | A gaveta do item, na mesma altura da lista, traz o dono, aceitar, marcar como resolvido e ver o grafo. Esses três botões têm a mesma largura. |
 | Geral | [Versão escolhida](geral.html#escolha) | Grafo e série. A tabela da opção B continua sendo o detalhe de cada ligação. |
 | Gráficos | A na página; B a partir do item | Já escolhida. |
 
 ## Regras aplicadas
 
 - Flat: sem gradiente e sem sombra. Abaixo de 768px os blocos empilham. O celular não é alvo. A janela do produto não tem barra de endereço nem abas. Estes mockups, sim, se abrem no navegador.
-- Texto base de 18px. Rótulo, legenda e eixo ficam em 16px ou mais.
+- Texto base de 20px. Rótulo, legenda e eixo ficam em 18px ou mais. A página usa a largura da janela.
 - Cores de estado: aberto em âmbar, aceito em cinza, fechado em verde, falha em vermelho, ligação entre pastas em azul. A cor nunca é o único sinal: toda etiqueta tem texto.
-- Gráficos do mesmo bloco têm a mesma altura e o mesmo estilo de eixo. Eixos e unidades sempre rotulados.
+- Gráficos do mesmo bloco têm a mesma altura e o mesmo estilo de eixo. Eixos e unidades sempre rotulados. O desenho estica com a janela. A letra do gráfico fica no tamanho do resto da tela.
 - Tooltip em tudo que não se explica sozinho: etiquetas, filtros, botões, cabeçalhos, números-resumo, legendas e título de gráfico (ícone "i"). Aparece com mouse, teclado e toque.
 - Cada tela abre com uma frase que diz o que ela mostra, para quem não é da área.
 - O aviso breve tem faixa própria no rodapé e não cobre conteúdo.

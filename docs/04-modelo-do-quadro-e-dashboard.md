@@ -91,7 +91,7 @@ Pasta atual e etapa. Cancelar descarta a execução. Um segundo início, em qual
 
 ### Pasta
 
-Painel com a série e a composição, depois a lista. Clicar na linha abre a gaveta do item, na mesma altura da lista. Nela ficam o dono, aceitar, marcar como resolvido e o caminho até o grafo. Filtro por estado, dono e ecossistema.
+Painel com a série e a composição, depois a lista. Clicar na linha abre a gaveta do item, na mesma altura da lista. Nela ficam o dono, aceitar, marcar como resolvido e o caminho até o grafo. Esses três botões têm a mesma largura. Filtro por estado, dono e ecossistema.
 
 ### Geral
 
