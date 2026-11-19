@@ -1,8 +1,9 @@
 schema: spec-driven
 
 context: |
-  Projeto: Rastro. App local que lê a pasta de um projeto e mostra o raio de
-  explosão da cadeia de suprimentos. O repositório analisado não sai da máquina.
+  Projeto: Rastro. App local. Um projeto tem nome único e uma ou mais pastas.
+  O primeiro relatório é o raio de explosão. Uma análise por vez. A execução
+  que termina grava uma transação. O repositório analisado não sai da máquina.
 
   Repositório único e privado. Caderno em docs/. Código futuro em server/ (Java)
   e web/ (tela). Ainda não há código de aplicação.
@@ -12,6 +13,8 @@ context: |
     - docs/CONVENCOES-APP.md
     - docs/adr/ADR-001-app-local-quadro-em-arquivo.md
     - docs/adr/ADR-002-dashboard-web-local.md
+    - docs/adr/ADR-003-sqlite-uma-transacao-por-execucao.md
+    - docs/adr/ADR-004-camadas-testes-e-review.md
     - docs/01-visao-e-escopo.md, 02-requisitos.md, 03-arquitetura-e-stack.md,
       04-modelo-do-quadro-e-dashboard.md
 
@@ -45,14 +48,16 @@ rules:
     - Um requisito por comportamento, com SHALL
     - Cada requisito tem cenário WHEN/THEN que dá para virar teste
     - Frase que não vira teste ainda está ambígua e não entra
-    - Item sem arquivo e linha não entra no quadro
+    - Item sem arquivo não entra. Linha vazia só na falha do arquivo inteiro
   code-spec:
     - Preencher docs/TEMPLATE-CODE-SPEC.md antes do apply
     - Só citar caminho lido nesta sessão. Sem evidência, TBD
     - Apply não começa enquanto houver TBD que bloqueie arquivo ou teste
+    - Cada cenário WHEN/THEN tem um teste nomeado aqui
   design:
-    - Respeitar ADR-001 e ADR-002. Desvio pede outro ADR
-    - Raio em Java puro, no server/, não na tela
+    - Respeitar ADR-001, ADR-002, ADR-003 e ADR-004. Desvio pede outro ADR
+    - Domínio sem arquivo, sem SQL e sem HTTP. Parser só extrai coordenada
   tasks:
     - Tarefas pequenas e em sequência
     - Mudança em código inclui teste
+    - Archive espera o review, a menos que a pessoa dispense

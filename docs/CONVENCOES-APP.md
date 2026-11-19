@@ -52,9 +52,37 @@ Falha do `gh` não bloqueia o comando. Trabalho sem change (caderno, decisão) n
 
 ## Código
 
-- A regra do raio mora em Java puro, não no componente de tela.
-- Teste de quadro usa base em memória. Sem serviço externo obrigatório.
+- Servidor em três camadas: domínio, aplicação, adaptadores. Detalhe no [ADR-004](adr/ADR-004-camadas-testes-e-review.md).
+- O domínio não lê arquivo, não grava SQL e não atende HTTP.
+- Um caso de uso por ação: criar projeto, varrer, aceitar, fechar, cancelar.
+- O parser só extrai coordenada. Não decide estado nem risco.
+- Cada ecossistema implementa o mesmo contrato de parser. Sem pacote de utilitários soltos.
+- Identificadores de código em inglês. Texto da tela, docs e commits em português.
 - Mudança em código da app inclui teste.
+
+## Testes
+
+- Domínio e parser: JUnit 5, pasta fixture, sem banco.
+- Integração: o caso de uso com SQLite temporário e pasta fixture. Sem porta e sem navegador.
+- Tela: Vitest e Testing Library. Vazio, progresso, erro, dashboard.
+- Cada cenário WHEN/THEN da spec tem um teste nomeado no `code-spec.md`. Sem percentual mínimo de cobertura.
+- Sem teste de ponta a ponta no primeiro corte.
+
+## Review
+
+- Depois do apply, uma passagem lê a change e não edita código. Confere cenário, teste, camada e biblioteca nova.
+- `/opsx-archive` espera essa passagem, a menos que a pessoa dispense.
+- O comando de review ainda não existe. Entra antes da primeira change de código.
+
+## Log e banco
+
+- Log ao lado do SQLite, com o id da execução, sem conteúdo do arquivo analisado, fora do git. [RNF-008](02-requisitos.md).
+- Uma transação por execução terminada. Uma análise por vez. Migração em ordem. [ADR-003](adr/ADR-003-sqlite-uma-transacao-por-execucao.md).
+
+## Formato
+
+- Um formatador Java e outro na tela entram na change que criar `server/` e `web/`. Rodam com os testes.
+- Checkstyle, SpotBugs e analisador extra ficam fora do primeiro corte.
 
 ## Interface
 
