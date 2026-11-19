@@ -1,0 +1,37 @@
+# Convenções da app
+
+**Data:** 2026-11-19  
+**Estado:** aceite
+
+Decisões já tomadas. Não reinventar no meio de uma tarefa. Mudança de fundo atualiza este arquivo e, se alterar stack ou canal, um ADR em `docs/adr/`.
+
+Fonte de produto: [visão](01-visao-e-escopo.md), [requisitos](02-requisitos.md), [arquitetura](03-arquitetura-e-stack.md).
+
+## Repositório
+
+- Este repositório é o projeto Rastro e está privado.
+- `docs/` é o caderno. Spec nova entra aqui, não espalhada em comentário de código.
+- O código da app, quando existir, fica em `server/` (Java) e `web/` (tela).
+- Nunca commitar `.env`, `.env.local`, o arquivo SQLite do quadro, nem a pasta do projeto analisado.
+- Commit em `main` é permitido. Push só se for pedido.
+- Mensagens em português, Conventional Commits (`feat`, `fix`, `docs`, `chore`, `test`, `refactor`).
+
+## Stack
+
+- Java 21, Spring Boot em `127.0.0.1`, SQLite, JUnit 5.
+- Vite, React, TypeScript, Tailwind, shadcn/ui, Vitest.
+- Não instalar biblioteca por se.
+
+## Código
+
+- A regra do raio mora em Java puro, não no componente de tela.
+- Teste de quadro usa base em memória. Sem serviço externo obrigatório.
+- Mudança em código da app inclui teste.
+
+## Interface
+
+- Copy em português. Sem código de requisito na tela.
+- Mobile first: classe base é o telemóvel. `sm:` / `md:` / `lg:` só para ecrã maior.
+- Ação (gravar, varrer, aceitar, fechar): aviso breve e botão em progresso. O indicador substitui o texto e não muda o tamanho do botão.
+- Botão primário para a ação principal. Outline para voltar e cancelar. Destrutivo só para remover.
+- Um único sistema de aviso na tela.

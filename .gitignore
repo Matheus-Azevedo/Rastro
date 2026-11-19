@@ -1,0 +1,14 @@
+.env
+.env.local
+*.db
+*.sqlite
+*.sqlite3
+data/
+
+server/target/
+web/node_modules/
+web/dist/
+
+.idea/
+*.iml
+.DS_Store
