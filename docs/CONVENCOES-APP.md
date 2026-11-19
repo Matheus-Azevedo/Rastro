@@ -91,7 +91,7 @@ Falha do `gh` não bloqueia o comando. Trabalho sem change (caderno, decisão) n
 ## Interface
 
 - Copy em português. Sem código de requisito na tela.
-- Mobile first: classe base é o telemóvel. `sm:` / `md:` / `lg:` só para ecrã maior.
+- A tela é usada no navegador deste computador. Uma janela estreita empilha os blocos. O celular não é um lugar de uso: o processo só escuta em `127.0.0.1`.
 - Ação (gravar, varrer, aceitar, fechar): aviso breve e botão em progresso. O indicador substitui o texto e não muda o tamanho do botão.
 - Botão primário para a ação principal. Outline para voltar e fechar diálogo. Destrutivo só para retirar pasta e cancelar análise (ações que descartam algo).
 - Um único sistema de aviso na tela. O aviso tem faixa própria no rodapé e não cobre conteúdo.

@@ -43,7 +43,7 @@ Decidida em 19 nov 2026. O HTML mostra só esta versão. As opções que ficaram
 
 ## Regras aplicadas
 
-- Flat: sem gradiente e sem sombra. Mobile first, com ajustes em 640px e 768px.
+- Flat: sem gradiente e sem sombra. Abaixo de 768px os blocos empilham. O celular não é alvo: a tela abre no navegador deste computador.
 - Texto base de 18px. Rótulo, legenda e eixo ficam em 16px ou mais.
 - Cores de estado: aberto em âmbar, aceito em cinza, fechado em verde, falha em vermelho, ligação entre pastas em azul. A cor nunca é o único sinal: toda etiqueta tem texto.
 - Gráficos do mesmo bloco têm a mesma altura e o mesmo estilo de eixo. Eixos e unidades sempre rotulados.
