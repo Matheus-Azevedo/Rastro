@@ -4,7 +4,7 @@ App local que lê a pasta de um projeto e mostra o raio de explosão da cadeia d
 
 O código analisado fica na máquina de quem roda a varredura. O dashboard abre em `localhost`.
 
-Este repositório está privado. O caderno de produto fica em [`docs/`](docs/README.md). O código da aplicação entra depois.
+Este repositório está privado. O caderno de produto fica em [`docs/`](docs/README.md). Quem for implementar com IA começa por [`AGENTS.md`](AGENTS.md). O código da aplicação entra depois.
 
 ## Documentos
 

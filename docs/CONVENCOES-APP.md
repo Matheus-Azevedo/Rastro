@@ -10,7 +10,7 @@ Fonte de produto: [visão](01-visao-e-escopo.md), [requisitos](02-requisitos.md)
 ## Repositório
 
 - Este repositório é o projeto Rastro e está privado.
-- `docs/` é o caderno. Spec nova entra aqui, não espalhada em comentário de código.
+- `docs/` é o caderno de produto. Spec de comportamento fica no OpenSpec, não espalhada em comentário de código.
 - O código da app, quando existir, fica em `server/` (Java) e `web/` (tela).
 - Nunca commitar `.env`, `.env.local`, o arquivo SQLite do quadro, nem a pasta do projeto analisado.
 - Commit em `main` é permitido. Push só se for pedido.
@@ -21,6 +21,22 @@ Fonte de produto: [visão](01-visao-e-escopo.md), [requisitos](02-requisitos.md)
 - Java 21, Spring Boot em `127.0.0.1`, SQLite, JUnit 5.
 - Vite, React, TypeScript, Tailwind, shadcn/ui, Vitest.
 - Não instalar biblioteca por se.
+
+## Specs
+
+Formato decidido em 2026-11-19, no mesmo desenho da Justiça. Uma change por vez.
+
+Pasta da change: `openspec/changes/<nome>/`
+
+- `proposal.md` — o que entra e o que fica de fora.
+- `design.md` — como, com pasta e módulo.
+- `specs/<capacidade>/spec.md` — um requisito por comportamento, com SHALL e cenário WHEN/THEN. Frase que não vira teste ainda está ambígua.
+- `tasks.md` — passos em ordem. Cada tarefa cita o requisito que cobre.
+- `code-spec.md` — antes de implementar. Modelo em [TEMPLATE-CODE-SPEC.md](TEMPLATE-CODE-SPEC.md). Sem caminho lido no repositório, o campo fica `TBD` e a implementação não começa.
+
+Ao arquivar, a spec viva vai para `openspec/specs/<capacidade>/spec.md`. A change arquivada fica como histórico.
+
+O GitHub acompanha com uma issue por change, no repositório privado `Matheus-Azevedo/Rastro`. A issue não substitui o cenário. O checklist da issue é o `tasks.md`. Trabalho sem change (caderno, decisão) não vira spec.
 
 ## Código
 
