@@ -31,6 +31,11 @@ context: |
     openspec/changes/<nome>/tasks.md
     openspec/changes/<nome>/code-spec.md antes de implementar
   Spec viva depois do archive: openspec/specs/<capacidade>/spec.md
+  Issue no GitHub: uma por change, em Matheus-Azevedo/Rastro. Checklist = tasks.md.
+  Comando: /opsx-issues (.cursor/commands/opsx-issues.md).
+  /opsx-propose, /opsx-apply, /opsx-update e /opsx-archive chamam esse comando.
+  Falha do gh não bloqueia. A issue não substitui o cenário.
+  Trabalho sem change não vira spec e não passa por /opsx-issues.
 
 rules:
   proposal:
