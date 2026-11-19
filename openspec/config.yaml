@@ -1,0 +1,53 @@
+schema: spec-driven
+
+context: |
+  Projeto: Rastro. App local que lê a pasta de um projeto e mostra o raio de
+  explosão da cadeia de suprimentos. O repositório analisado não sai da máquina.
+
+  Repositório único e privado. Caderno em docs/. Código futuro em server/ (Java)
+  e web/ (tela). Ainda não há código de aplicação.
+
+  Fonte da verdade, nesta ordem:
+    - AGENTS.md
+    - docs/CONVENCOES-APP.md
+    - docs/adr/ADR-001-app-local-quadro-em-arquivo.md
+    - docs/adr/ADR-002-dashboard-web-local.md
+    - docs/01-visao-e-escopo.md, 02-requisitos.md, 03-arquitetura-e-stack.md,
+      04-modelo-do-quadro-e-dashboard.md
+
+  Stack: Java 21, Spring Boot só em 127.0.0.1, SQLite, JUnit 5.
+  Tela: Vite, React, TypeScript, Tailwind, shadcn/ui, Vitest.
+  A regra do raio mora em Java puro, não no componente de tela.
+  Quadro de teste em memória. O arquivo SQLite do quadro não entra no git.
+  Idioma dos artifacts e da UI: português.
+  Commits: Conventional Commits, em português. Push só se o usuário pedir.
+  Uma change por vez. Não abrir o produto inteiro numa única change.
+  Não instalar biblioteca por se.
+
+  Forma da spec (docs/CONVENCOES-APP.md, secção Specs):
+    openspec/changes/<nome>/proposal.md
+    openspec/changes/<nome>/design.md
+    openspec/changes/<nome>/specs/<capacidade>/spec.md
+    openspec/changes/<nome>/tasks.md
+    openspec/changes/<nome>/code-spec.md antes de implementar
+  Spec viva depois do archive: openspec/specs/<capacidade>/spec.md
+
+rules:
+  proposal:
+    - Manter a proposta curta e incluir Non-goals
+    - Citar RF/RNF de docs/02-requisitos.md quando houver rastreio
+  specs:
+    - Um requisito por comportamento, com SHALL
+    - Cada requisito tem cenário WHEN/THEN que dá para virar teste
+    - Frase que não vira teste ainda está ambígua e não entra
+    - Item sem arquivo e linha não entra no quadro
+  code-spec:
+    - Preencher docs/TEMPLATE-CODE-SPEC.md antes do apply
+    - Só citar caminho lido nesta sessão. Sem evidência, TBD
+    - Apply não começa enquanto houver TBD que bloqueie arquivo ou teste
+  design:
+    - Respeitar ADR-001 e ADR-002. Desvio pede outro ADR
+    - Raio em Java puro, no server/, não na tela
+  tasks:
+    - Tarefas pequenas e em sequência
+    - Mudança em código inclui teste
