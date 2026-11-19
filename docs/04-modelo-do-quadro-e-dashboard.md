@@ -3,55 +3,75 @@
 **Data:** 2026-11-19  
 **Estado:** primeiro corte
 
-## Quadro
+O quadro é um arquivo SQLite na máquina. Não vai para o git. Há um arquivo por máquina, com todos os projetos.
 
-O quadro é um arquivo SQLite na máquina. Não vai para o git.
+Cada linha tem um UUID. A identidade de negócio do item é outra coluna única: pasta + ecossistema + nome + arquivo + linha.
 
-### Projeto
+## Projeto
 
 | Campo | Notas |
 | --- | --- |
-| id | Identificador local |
-| nome | Nome da pasta, editável |
+| id | UUID |
+| nome | Único nesta máquina |
+| criado em | UTC |
+
+O projeto só existe com pelo menos uma pasta.
+
+## Pasta
+
+| Campo | Notas |
+| --- | --- |
+| id | UUID |
+| projeto | Projeto dono |
 | caminho | Caminho absoluto na máquina |
+| ativa | Sai das próximas execuções quando retirada. O histórico permanece |
 
-### Varredura
+O mesmo caminho pode existir em outro projeto.
+
+## Execução
 
 | Campo | Notas |
 | --- | --- |
-| id | Identificador local |
+| id | UUID. Também vai em cada linha de log dessa execução |
 | projeto | Projeto varrido |
-| instante | Quando a leitura terminou |
+| relatório | No primeiro corte, `raio` |
+| instante | UTC, quando terminou |
+| estado | `terminada`. Execução cancelada ou interrompida não é gravada |
 
-### Item
+Uma execução terminada grava itens e arestas numa transação.
+
+## Item
 
 | Campo | Notas |
 | --- | --- |
-| id | Estável entre varreduras: ecossistema + nome + arquivo + linha |
+| id | UUID |
+| identidade | Pasta + ecossistema + nome + arquivo + linha |
 | ecossistema | `maven`, `gradle`, `npm`, `ci`, `config` |
-| nome | Nome do pacote, plugin, job ou chave |
-| versão | Versão vista na última varredura. Pode mudar sem criar outro item |
-| arquivo | Caminho relativo à pasta do projeto |
-| linha | Linha no arquivo |
+| nome | Pacote, plugin, job, imagem ou chave |
+| versão | Vista na última execução. Pode mudar sem criar outro item |
+| arquivo | Caminho relativo à pasta |
+| linha | Vazia só quando o arquivo inteiro não pôde ser lido |
+| motivo | Preenchido no item de falha |
 | dono | Texto livre. Vazio até alguém assumir |
 | estado | `aberto`, `aceito` ou `fechado` |
 
-### Elo
+O estado mora aqui. Aceitar ou fechar atualiza este registro.
 
-| Campo | Notas |
-| --- | --- |
-| origem | Item de que se parte |
-| destino | Item alcançado |
-| arquivo | Onde a ligação foi declarada |
-| linha | Linha dessa declaração |
+## Declaração e aresta
 
-Um elo sem arquivo e linha não entra.
+A declaração direta guarda arquivo e linha na pasta que a escreveu. A aresta do raio liga uma coordenada à que ela alcança, dentro da pasta ou até a identidade publicada por outra pasta do mesmo projeto.
+
+Identidade publicada: `name` do `package.json`, ou `groupId:artifactId` do módulo Maven ou Gradle. CI não publica identidade.
+
+A aresta entre pastas existe mesmo com versões diferentes. A diferença fica registrada na aresta.
+
+Uma aresta sem arquivo e linha não entra. O geral não cria um segundo item nem um segundo estado.
 
 ## Estados
 
-- **Aberto.** Apareceu e ninguém aceitou nem fechou.
+- **Aberto.** Apareceu e ninguém aceitou nem fechou. Inclui o item de falha.
 - **Aceito.** Permanece de propósito. Visível. Fora da contagem de risco residual.
-- **Fechado.** A varredura seguinte não encontrou a mesma identidade, ou a pessoa marcou fechado.
+- **Fechado.** A execução seguinte não encontrou a mesma identidade, ou a pessoa marcou fechado.
 
 Se a identidade volta depois de fechada, o item reabre e a comparação o lista em "voltou".
 
@@ -59,28 +79,37 @@ Se a identidade volta depois de fechada, o item reabre e a comparação o lista 
 
 ### Início
 
-Caminho da pasta, botão de varrer e o resumo da última varredura: abertos, aceitos, fechados nesta comparação.
+Lista dos projetos. Criar projeto pede nome e a primeira pasta.
 
-### Quadro
+### Projeto
 
-Lista dos itens. Filtro por estado, dono e ecossistema. Cada linha abre o item.
+Pastas cadastradas e a lista de relatórios. No primeiro corte, o raio.
 
-### Item
+### Progresso
 
-Nome, versão, arquivo, linha, dono, estado e a lista de elos. Ações: aceitar, fechar, gravar dono.
+Pasta atual e etapa. Cancelar descarta a execução. Um segundo início, em qualquer projeto, é recusado enquanto esta análise não termina.
+
+### Pasta
+
+Nome, versão, arquivo, linha, dono, estado e arestas daquela pasta. Ações: aceitar, fechar, gravar dono. Filtro por estado, dono e ecossistema.
+
+### Geral
+
+Só quando o projeto tem duas ou mais pastas. Ligações entre pastas e a soma dos estados. Sem o grafo inteiro de cada pasta.
 
 ### Comparação
 
-Três grupos da varredura atual contra a anterior: fechou, voltou, permanece aberto.
+As duas últimas execuções terminadas do mesmo projeto e do mesmo relatório. Por pasta, e no geral: fechou, voltou, permanece.
 
 ### Gráficos
 
-Leem o quadro. Não têm contagem própria.
+Leem o quadro da tela em que estão.
 
-- Risco residual: itens abertos a cada varredura.
+- Risco residual da pasta: itens abertos a cada execução.
 - Composição do que está aberto, por ecossistema.
 - Estado: aberto, aceito, fechado.
-- Grafo de um item: quem ele alcança, clicável até o arquivo e a linha.
+- Grafo da pasta: a cadeia a partir de um item, até o arquivo e a linha.
+- No geral: ligações entre pastas e o total de abertos do projeto.
 
 ## O que não aparece
 
