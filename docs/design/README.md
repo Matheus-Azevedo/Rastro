@@ -9,7 +9,7 @@ Como ver: abra [`index.html`](index.html) no navegador. Não precisa de servidor
 | Início | [inicio.html](inicio.html) | Lista em tabela, o diálogo de novo projeto e a tela vazia |
 | Projeto | [projeto.html](projeto.html) | Resumo, pastas com estado e a lista de análises |
 | Progresso | [progresso.html](progresso.html) | Uma linha por pasta, a confirmação de cancelar e o aviso de análise já em andamento |
-| Pasta | [pasta.html](pasta.html) | Painel, gráficos e a lista |
+| Pasta | [pasta.html](pasta.html) | Painel, gráficos, lista e a gaveta do item |
 | Geral | [geral.html](geral.html) | Grafo, série do projeto e a tabela de cada ligação |
 | Comparação | [comparacao.html](comparacao.html) | Acordeão por pasta e geral |
 | Gráficos | [graficos.html](graficos.html) | Série e composição na página; cadeia em camadas a partir do item |
@@ -37,7 +37,7 @@ Decidida em 19 nov 2026. O HTML mostra só esta versão. As opções que ficaram
 | Projeto | C, resumo e pastas com estado | Retirar e reativar pasta continuam disponíveis, como a opção A mostra. |
 | Progresso | A, uma linha por pasta | O aviso de análise já em andamento e a confirmação de cancelar (C) são estados desta tela. |
 | Comparação | C, acordeão por pasta e geral | O que fechou e o que voltou aparece aberto. O que permanece fica recolhido. |
-| Pasta | A | Já escolhida pelos gráficos. |
+| Pasta | A, painel e lista | A gaveta do item, na mesma altura da lista, traz o dono, aceitar, marcar como resolvido e ver o grafo. |
 | Geral | [Versão escolhida](geral.html#escolha) | Grafo e série. A tabela da opção B continua sendo o detalhe de cada ligação. |
 | Gráficos | A na página; B a partir do item | Já escolhida. |
 
