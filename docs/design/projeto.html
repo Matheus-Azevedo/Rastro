@@ -12,16 +12,16 @@
     <a href="index.html">Índice</a><a href="inicio.html">Início</a><a class="on" href="projeto.html">Projeto</a><a href="progresso.html">Progresso</a><a href="pasta.html">Pasta</a><a href="geral.html">Geral</a><a href="comparacao.html">Comparação</a><a href="graficos.html">Gráficos</a>
   </nav>
   <h1>Projeto</h1>
-  <p class="lead">Pastas do projeto e o relatório. Cada pasta mostra quantos itens estão abertos, aceitos e fechados. Dados fictícios.</p>
+  <p class="lead">Pastas do projeto e a lista de análises. Hoje existe o raio de explosão. Uma análise nova entra como mais um cartão nesta lista. Dados fictícios.</p>
 
   <!-- ===== A ===== -->
   <section class="variant">
-    <header class="vhead"><div><h2>Loja Online</h2><p>Abre pelo resumo. Cada pasta mostra o próprio estado, com o número escrito ao lado, e leva ao dashboard.</p></div></header>
+    <header class="vhead"><div><h2>Loja Online</h2><p>As pastas ficam em cima. Embaixo, cada análise é um cartão com o que ela responde, o último resultado e o botão para rodar de novo.</p></div></header>
     <div class="screen">
       <div class="topbar"><a class="brand" href="#"><span class="logo"></span>Rastro</a><nav class="crumb"><span>Projetos</span><i class="ic i-chev"></i><b>Loja Online</b></nav><span class="spacer"></span><span class="local" data-tip="O Rastro roda só neste computador. Nada é enviado para a internet" tabindex="0">127.0.0.1:8787</span></div>
-      <div class="page"><div class="explain" role="note"><span class="info">i</span><div>Resumo da situação do projeto: quantos itens ainda precisam de atenção (abertos), foram aceitos ou já foram resolvidos (fechados). Abra uma pasta para ver os detalhes.</div></div>
-        <div class="row between wrap"><h1 class="title">Loja Online</h1>
-          <div class="row wrap"><button class="btn" data-tip="Abre a visão que une todas as pastas do projeto" tabindex="0"><i class="ic i-network"></i>Abrir geral</button><button class="btn btn-primary" data-tip="Lê todas as pastas ativas e mostra o que o código usa de terceiros" tabindex="0"><i class="ic i-play"></i>Analisar projeto</button></div></div>
+      <div class="page"><div class="explain" role="note"><span class="info">i</span><div>Escolha a análise nesta lista. Cada uma lê as pastas do seu jeito e abre o próprio resultado. Hoje a lista tem o raio de explosão. Só uma análise roda por vez.</div></div>
+        <div class="row between wrap"><h1 class="title">Loja Online</h1></div>
+        <h3 class="mt" style="font-size:17px">Último resultado · Raio de explosão</h3>
         <div class="grid g4 k mt">
           <div class="card kpi" data-tip="Itens que ainda precisam de atenção" tabindex="0"><div class="n">23</div><div class="l">Abertos</div></div>
           <div class="card kpi" data-tip="Itens que a equipe decidiu manter, conhecendo o risco" tabindex="0"><div class="n">3</div><div class="l">Aceitos</div></div>
@@ -35,6 +35,20 @@
           <div class="list-row"><div><span class="strong">loja-web</span> <span class="eco" data-tip="npm: bibliotecas JavaScript (arquivo package.json)" tabindex="0">npm</span> <span class="eco" data-tip="CI: automação que monta e testa o código, por exemplo GitHub Actions" tabindex="0">ci</span><div class="seg" style="margin-top:8px;max-width:360px"><i class="s-aberto" style="flex:11"></i><i class="s-aceito" style="flex:2"></i><i class="s-fechado" style="flex:3"></i></div><div class="sub" style="margin-top:4px">11 abertos · 2 aceitos · 3 fechados</div></div><button class="btn btn-sm" style="align-self:center" data-tip="Abre o painel desta pasta" tabindex="0">Abrir<i class="ic i-chev"></i></button></div>
           <div class="list-row"><div><span class="strong">loja-ui</span> <span class="eco" data-tip="npm: bibliotecas JavaScript (arquivo package.json)" tabindex="0">npm</span><div class="seg" style="margin-top:8px;max-width:360px"><i class="s-aberto" style="flex:2"></i><i class="s-fechado" style="flex:1"></i></div><div class="sub" style="margin-top:4px">2 abertos · 0 aceitos · 1 fechado</div></div><button class="btn btn-sm" style="align-self:center" data-tip="Abre o painel desta pasta" tabindex="0">Abrir<i class="ic i-chev"></i></button></div>
         </div>
+        <section class="card flush mt">
+          <div class="row between" style="padding:14px 16px;border-bottom:1px solid var(--line)"><h3>Análises<span class="info" data-tip="Cada cartão é um tipo de análise. Uma nova entra aqui, com a própria leitura e o próprio resultado" tabindex="0">i</span></h3></div>
+          <div class="list-row" style="grid-template-columns:1fr auto;align-items:center">
+            <div>
+              <span class="strong" data-tip="Tudo o que é afetado se um componente tiver um problema de segurança" tabindex="0">Raio de explosão</span>
+              <div class="sub" style="max-width:62ch;margin-top:4px">Mostra o que cada componente de terceiros alcança no código e o estrago possível se ele tiver um problema de segurança.</div>
+              <div class="sub" style="margin-top:6px">Última vez: 19 nov, 14:32 · 23 abertos</div>
+            </div>
+            <div class="row wrap" style="justify-content:flex-end">
+              <button class="btn btn-sm" data-tip="Abre o resultado desta análise, juntando as pastas do projeto" tabindex="0"><i class="ic i-network"></i>Ver resultado</button>
+              <button class="btn btn-sm btn-primary" data-tip="Lê as pastas ativas de novo e atualiza o resultado desta análise" tabindex="0"><i class="ic i-play"></i>Analisar</button>
+            </div>
+          </div>
+        </section>
       </div>
     </div>
   </section>
