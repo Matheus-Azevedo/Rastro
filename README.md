@@ -14,6 +14,7 @@ Este repositório está privado. O caderno de produto fica em [`docs/`](docs/REA
 | [Requisitos](docs/02-requisitos.md) | O que a primeira versão faz |
 | [Arquitetura e stack](docs/03-arquitetura-e-stack.md) | Como as partes se ligam e com o quê são feitas |
 | [Quadro e dashboard](docs/04-modelo-do-quadro-e-dashboard.md) | Itens, estados e o que a tela mostra |
+| [Plataforma de agents](docs/05-plataforma-de-agents.md) | Capacidades, o que sai da máquina, LLM, ADK e ferramentas |
 | [Convenções](docs/CONVENCOES-APP.md) | Regras já tomadas para quando o código começar |
 | [ADR-001](docs/adr/ADR-001-app-local-quadro-em-arquivo.md) | App na máquina e quadro em arquivo |
 | [ADR-002](docs/adr/ADR-002-dashboard-web-local.md) | Dashboard web servido pelo Java |
