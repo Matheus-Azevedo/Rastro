@@ -45,29 +45,25 @@ O relatório declara o que lê. Arquivo ausente não é erro. A execução segue
 
 ### RF-010 — Dashboard geral
 
-Com uma pasta, a análise abre o dashboard dela. Com duas ou mais, cada pasta tem o seu e existe um dashboard geral.
+Com uma pasta, a análise abre os achados dela. Com duas ou mais, cada pasta tem o seu e existe um dashboard geral.
 
-O geral soma os estados dos itens das pastas. Não cria um segundo item nem um segundo estado.
+O geral mostra a direção da auditoria (qual dos seis olhar primeiro) e os achados do projeto. Não cria um segundo item.
 
 ### RF-011 — Item
 
-Cada item guarda a pasta cadastrada, o ecossistema, o nome, a versão, o arquivo e a linha. A identidade é pasta + ecossistema + nome + arquivo + linha. Duas pastas com o mesmo arquivo e o mesmo pacote são dois itens.
+Cada item guarda a pasta, qual dos seis relatórios do bloco, a regra que quebrou, o risco (alto, médio ou baixo), o arquivo e a linha. A identidade é pasta + relatório do bloco + arquivo + linha. O risco pode mudar sem criar outro item.
 
-Quando o arquivo inteiro não pode ser lido, o item guarda o caminho e o motivo. A linha fica vazia só nesse caso. A execução continua nas outras pastas. O item de falha usa os mesmos estados.
+Quando o arquivo inteiro não pode ser lido, o item guarda o caminho e o motivo. A linha fica vazia só nesse caso. A execução continua nas outras pastas.
 
-Um item sem arquivo não entra. Um item sem linha só entra no caso da falha do arquivo inteiro.
+Um item sem arquivo não entra. Um item sem linha só entra no caso da falha do arquivo inteiro. "Não verificado" é nota da execução, com o motivo, e não vira item.
 
-### RF-012 — Dono e estado
+### RF-012 — Comparação
 
-Cada item da pasta tem um dono (texto livre) e um estado: `aberto`, `aceito` ou `fechado`. Aceitar ou fechar acontece no dashboard da pasta. O estado sobrevive à execução seguinte. O geral não tem um segundo estado.
+A comparação é entre as duas últimas execuções terminadas da auditoria conjunta no mesmo projeto. Cada pasta compara com a execução anterior dela: entrou, saiu, permanece. O geral compara os mesmos três grupos.
 
-### RF-013 — Comparação
+Entrou: a identidade não estava na execução anterior. Saiu: estava e não está. Permanece: a mesma identidade, e o risco novo fica registrado se mudou.
 
-A comparação é entre as duas últimas execuções terminadas do mesmo projeto e do mesmo relatório. Cada pasta compara com a execução anterior dela: fechou, voltou, permanece. O geral compara os estados somados nos mesmos três grupos.
-
-Mudou a versão no mesmo arquivo e linha: o item continua e a versão nova fica registrada na execução.
-
-### RF-014 — Tela inicial
+### RF-013 — Tela inicial
 
 A tela inicial lista os projetos. Abrir um projeto mostra as pastas e a lista de relatórios.
 
@@ -91,11 +87,11 @@ Texto da interface em português. Código interno de requisito não aparece na t
 
 ### RNF-005 — Ação visível
 
-Gravar, varrer, aceitar, fechar e cancelar confirmam com aviso breve. O botão em progresso não muda de tamanho.
+Gravar, varrer e cancelar confirmam com aviso breve. O botão em progresso não muda de tamanho.
 
 ### RNF-006 — Uma transação por execução
 
-Os itens de uma execução entram no banco juntos, quando ela termina. Queda do processo ou cancelamento não deixa essa execução no banco. Varrer de novo não duplica o item. Atualiza o mesmo item pela identidade e preserva o estado.
+Os itens de uma execução entram no banco juntos, quando ela termina. Queda do processo ou cancelamento não deixa essa execução no banco. Varrer de novo não duplica o item. Atualiza o mesmo item pela identidade e registra o risco novo.
 
 ### RNF-007 — Migração
 

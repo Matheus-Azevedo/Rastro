@@ -1,6 +1,6 @@
 # Instruções do projeto (Rastro)
 
-Plataforma local de relatórios. Lê pastas de um projeto na máquina de quem analisa. Um relatório só entra na lista quando tiver critério e dashboard próprios.
+Plataforma local de relatórios. Lê pastas de um projeto na máquina de quem analisa. O primeiro bloco é a revisão de código: sete relatórios na lista, e só a auditoria conjunta executa. Detalhe em `docs/06-relatorios-revisao-de-codigo.md`.
 
 As decisões estão em `docs/CONVENCOES-APP.md`. Este arquivo não as repete.
 

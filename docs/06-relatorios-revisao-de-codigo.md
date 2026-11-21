@@ -75,7 +75,7 @@ Piloto. É o único que roda. A pergunta dele é uma só: qual é a saúde deste
 
 O agent percorre as regras dos outros seis, nesta ordem: teste de integração, nunca confie no cliente, race condition, idempotência, separação de responsabilidades, padrão de código. Ao fim de cada um, grava os achados antes de passar ao próximo. Não espera que esses seis tenham sido executados sozinhos.
 
-Cada achado leva a regra que quebrou, o risco (alto, médio ou baixo), a pasta, o arquivo e a linha, e a qual dos seis pertence. No topo, os de maior risco e qual relatório do bloco olhar primeiro. O que não deu para verificar fica como "não verificado", com o motivo, sem chute.
+Cada achado leva a regra que quebrou, o risco (alto, médio ou baixo), a pasta, o arquivo e a linha, e a qual dos seis pertence. No topo, os de maior risco e qual relatório do bloco olhar primeiro. O que não deu para verificar fica como nota da execução, "não verificado", com o motivo, sem chute e sem virar item.
 
 Os seis continuam na lista para a leitura funda de um tipo só. Essa leitura funda não entra agora.
 

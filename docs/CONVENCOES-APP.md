@@ -55,9 +55,9 @@ Falha do `gh` não bloqueia o comando. Trabalho sem change (caderno, decisão) n
 
 - Servidor em três camadas: domínio, aplicação, adaptadores. Detalhe no [ADR-004](adr/ADR-004-camadas-testes-e-review.md).
 - O domínio não lê arquivo, não grava SQL e não atende HTTP.
-- Um caso de uso por ação: criar projeto, varrer, aceitar, fechar, cancelar.
-- O parser só extrai o achado: ecossistema, nome, versão, arquivo e linha. Não decide estado nem risco.
-- Cada ecossistema implementa o mesmo contrato de parser. Sem pacote de utilitários soltos.
+- Um caso de uso por ação: criar projeto, varrer, cancelar.
+- O agent aplica as regras do relatório e grava o achado: relatório do bloco, regra, risco, arquivo e linha.
+- Os seis relatórios do bloco reusam o mesmo quadro. Sem pacote de utilitários soltos.
 - Identificadores de código em inglês. Texto da tela, docs e commits em português.
 - Mudança em código da app inclui teste.
 
@@ -92,12 +92,12 @@ Falha do `gh` não bloqueia o comando. Trabalho sem change (caderno, decisão) n
 
 - Copy em português. Sem código de requisito na tela.
 - Ao abrir, a tela entra numa janela só do Rastro, sem barra de endereço e sem abas. Por baixo é o navegador deste computador, em modo aplicativo ([ADR-002](adr/ADR-002-dashboard-web-local.md)). Uma janela estreita empilha os blocos. O celular não é um lugar de uso: o processo só escuta em `127.0.0.1`.
-- Ação (gravar, varrer, aceitar, fechar): aviso breve e botão em progresso. O indicador substitui o texto e não muda o tamanho do botão.
+- Ação (gravar, varrer, cancelar): aviso breve e botão em progresso. O indicador substitui o texto e não muda o tamanho do botão.
 - Botão primário para a ação principal. Outline para voltar e fechar diálogo. Destrutivo só para retirar pasta e cancelar análise (ações que descartam algo).
 - Um único sistema de aviso na tela. O aviso tem faixa própria no rodapé e não cobre conteúdo.
 - Quem lê pode não ser da área. Termo técnico ganha tooltip, e toda tela abre com uma frase que diz o que ela mostra.
 - O botão que leva o item ao estado fechado se chama "Marcar como resolvido". "Fechar" fica só para fechar janela ou gaveta.
 - Texto base de 20px. Rótulo, legenda e eixo ficam em 18px ou mais. A página usa a largura da janela.
 - Gráficos do mesmo bloco têm a mesma altura. Eixos e unidades sempre rotulados. A letra do gráfico fica no tamanho do resto da tela.
-- Na gaveta do item, aceitar e marcar como resolvido têm a mesma largura.
+- Na gaveta do item ficam a regra, o risco, qual dos seis, o arquivo e a linha.
 - Os mockups em [design/](design/README.md) são a referência visual.

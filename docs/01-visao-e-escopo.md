@@ -5,7 +5,7 @@
 
 ## Por que o app existe
 
-Um relatório sobre pastas de código precisa de critério, progresso e um quadro que fique na máquina. O Rastro é essa plataforma. A pessoa cria um projeto, aponta as pastas e escolhe o relatório. Cada relatório entra quando tiver critério e dashboard próprios.
+Um relatório sobre pastas de código precisa de critério, progresso e um quadro que fique na máquina. O Rastro é essa plataforma. A pessoa cria um projeto, aponta as pastas e roda a auditoria conjunta. Ela percorre as regras dos outros seis relatórios do bloco e mostra a saúde.
 
 ## Quem usa
 
@@ -16,9 +16,8 @@ Uma pessoa, nesta máquina, sem conta. Ela cria um projeto, aponta as pastas que
 - Guarda projetos. Cada projeto tem nome único nesta máquina e uma ou mais pastas locais.
 - Oferece relatórios. Cada relatório é um agent, com a própria varredura, o próprio progresso e o próprio dashboard.
 - O primeiro bloco é a revisão de código: sete relatórios na lista. Só a auditoria conjunta pode ser executada. Os outros ficam visíveis e desabilitados. Detalhe em [06](06-relatorios-revisao-de-codigo.md).
-- Com uma pasta, abre o dashboard dela. Com duas ou mais, abre um dashboard por pasta e um dashboard geral.
-- O geral soma os estados das pastas. O que vive numa pasta fica no dashboard dela.
-- Guarda dono e estado no item da pasta. O geral não cria um segundo estado.
+- Com uma pasta, abre os achados dela. Com duas ou mais, abre um dashboard por pasta e um geral.
+- O geral traz a direção (por onde começar no bloco) e a lista de achados. Não cria um segundo achado.
 
 ## Primeiro corte
 
@@ -28,7 +27,7 @@ Uma pessoa, nesta máquina, sem conta. Ela cria um projeto, aponta as pastas que
 - Escolher a auditoria conjunta e varrer todas as pastas do projeto num clique. O achado guarda a pasta e a qual dos seis relatórios pertence.
 - Mostrar progresso por pasta e por etapa. Cancelar descarta o que já foi lido.
 - Uma análise por vez neste processo.
-- Comparar as duas últimas execuções terminadas do mesmo projeto e do mesmo relatório.
+- Comparar as duas últimas execuções terminadas da auditoria conjunta: entrou, saiu, permanece.
 - Guardar tudo num SQLite nesta máquina.
 
 ## Fora do primeiro corte
@@ -39,6 +38,7 @@ Uma pessoa, nesta máquina, sem conta. Ela cria um projeto, aponta as pastas que
 - Login, papéis e quadro compartilhado.
 - API no ar, token de teste e prova de autorização entre dois usuários.
 - Conta na nuvem, painel online e envio do repositório para terceiros.
+- Tratar o achado (dono, aceitar, marcar como resolvido). Isso entra com o que fazer depois da análise.
 - O agent escrevendo correção. Ele aplica as regras do relatório e grava o risco.
 - Varredura genérica de CVE, segredo ou vulnerabilidade de biblioteca como produto.
 - Pentest, teste em produção e teste de ponta a ponta.
@@ -53,8 +53,7 @@ Uma pessoa, nesta máquina, sem conta. Ela cria um projeto, aponta as pastas que
 | Relatório | Um tipo de análise, executado por um agent. O primeiro bloco está em [06](06-relatorios-revisao-de-codigo.md) |
 | Bloco | Conjunto de relatórios da mesma origem. O primeiro é a revisão de código |
 | Risco | Alto, médio ou baixo, no achado da revisão de código |
-| Quadro | Itens das pastas, com dono, estado e histórico entre execuções |
+| Quadro | Achados das pastas, com risco e histórico entre execuções |
 | Execução | Uma varredura terminada do projeto, num instante |
-| Item | Um achado com pasta, arquivo e, salvo falha do arquivo inteiro, linha |
-| Geral | Dashboard do projeto quando há duas ou mais pastas. Soma os estados e não cria um segundo item |
-| Aceito | Item que permanece de propósito. Visível. Fora da contagem de risco residual |
+| Item | Um achado com pasta, relatório do bloco, arquivo e, salvo falha do arquivo inteiro, linha |
+| Geral | Dashboard do projeto quando há duas ou mais pastas. Traz a direção e os achados. Não cria um segundo item |

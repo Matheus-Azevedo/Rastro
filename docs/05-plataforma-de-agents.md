@@ -15,7 +15,7 @@ Uma capacidade responde uma pergunta só. Ela declara o nome, a pergunta, as fer
 
 O clique em gerar relatório continua. Ele escolhe a capacidade e chama o agent raiz dela.
 
-O contrato gravado é o do quadro: projeto, pasta, execução e item, com dono, estado e histórico. O dashboard de pasta, o geral e a comparação leem esse formato. O que mais a capacidade grava fica declarado nela. No bloco de revisão de código o agent aplica as regras do relatório e grava o risco. Não escreve correção e não altera o repositório analisado.
+O contrato gravado é o do quadro: projeto, pasta, execução e item, com risco e histórico. O dashboard de pasta, o geral e a comparação leem esse formato. O que mais a capacidade grava fica declarado nela. No bloco de revisão de código o agent aplica as regras do relatório e grava o risco. Não escreve correção e não altera o repositório analisado.
 
 Cada item leva a citação (arquivo e linha) e qual sub-agent a extraiu. Um validador confere se a linha existe no disco antes de gravar. Item sem essa conferência não entra no quadro.
 
@@ -25,7 +25,7 @@ A tela específica muda quando a capacidade produz algo que o dashboard ainda n�
 
 Sai só o trecho que a capacidade declarou, cortado pela plataforma antes da chamada.
 
-Ficam na máquina o restante do repositório, o código de aplicação, `node_modules`, `target`, `dist`, binário, `.env`, credencial, chave, histórico de git, o SQLite, dono, estado e o caminho absoluto. O log registra etapa, pasta, caminho e motivo, sem o conteúdo do arquivo. Trecho fora da lista da capacidade não é entregue ao modelo.
+Ficam na máquina o restante do repositório, o código de aplicação, `node_modules`, `target`, `dist`, binário, `.env`, credencial, chave, histórico de git, o SQLite, o risco e o caminho absoluto. O log registra etapa, pasta, caminho e motivo, sem o conteúdo do arquivo. Trecho fora da lista da capacidade não é entregue ao modelo.
 
 Cada capacidade declara a própria lista. A plataforma recusa o resto. A execução continua na máquina de quem analisa.
 
@@ -55,7 +55,7 @@ Peças da plataforma:
 
 O agent raiz reparte as pastas e não lê arquivo. Os sub-agents da capacidade leem em paralelo. O código da plataforma grava uma transação.
 
-Sub-agent que sabe um ecossistema fica na capacidade. Ler arquivo e validar citação ficam na plataforma.
+Sub-agent de um dos seis fica na capacidade da auditoria. Ler arquivo e validar citação ficam na plataforma.
 
 ## Cadastro das chaves
 
@@ -93,9 +93,9 @@ Ferramenta externa, quando for especificada, entra nessa lista com o próprio li
 
 A pergunta e o artefato gravado são os mesmos em toda pasta. O artefato mínimo é o item.
 
-Muda o que a pasta contém. O relatório declara o que lê. Ecossistema ausente não é erro: a execução segue com o que encontrou e não produz item.
+Muda o que a pasta contém. O relatório declara o que lê. O que a regra não encontra não é erro: a execução segue e não produz item.
 
-Monorepo, na mesma pasta, produz o que a capacidade encontrar, e os achados ficam no dashboard dessa pasta. Várias pastas no mesmo projeto produzem um dashboard por pasta e o geral.
+Monorepo, na mesma pasta, produz os achados dessa pasta. Várias pastas no mesmo projeto produzem um dashboard por pasta e o geral.
 
 Arquivo gerado de build não entra na leitura. O que varia é o conteúdo do quadro, não o formato do relatório.
 

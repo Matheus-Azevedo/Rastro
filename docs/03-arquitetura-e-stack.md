@@ -10,10 +10,10 @@
 pastas do projeto
         │
         ▼
-adaptador parser ──► domínio (função pura)
+agent da auditoria ──► domínio (função pura)
         │
         ▼
-caso de uso (varrer, aceitar, fechar, cancelar)
+caso de uso (varrer, cancelar)
         │
         ▼
 adaptador SQLite (uma transação ao terminar)
@@ -32,12 +32,12 @@ O navegador não lê a pasta. Quem lê é o processo Java. A API só responde na
 | Camada | Responsabilidade |
 | --- | --- |
 | Domínio | Item, identidade e a regra do relatório. Sem arquivo, sem SQL, sem HTTP |
-| Aplicação | Um caso de uso por ação: criar projeto, varrer, aceitar, fechar, cancelar. Organiza o passo |
-| Adaptadores | Parser, SQLite e HTTP. O parser entrega o achado. O SQLite grava. O HTTP traduz o pedido |
+| Aplicação | Um caso de uso por ação: criar projeto, varrer, cancelar. Organiza o passo |
+| Adaptadores | Leitura de arquivo, SQLite e HTTP. O agent entrega o achado. O SQLite grava. O HTTP traduz o pedido |
 
-O parser não decide estado nem risco. O caso de uso não lê arquivo nem escreve SQL.
+O agent aplica as regras do relatório e grava o risco. O caso de uso não lê arquivo nem escreve SQL.
 
-Cada ecossistema implementa o mesmo contrato de parser. O segundo relatório, quando existir, reusa projeto, pasta, execução e quadro. Não há pacote de utilitários soltos nem biblioteca interna separada.
+Os seis relatórios do bloco reusam projeto, pasta, execução e quadro. Não há pacote de utilitários soltos nem biblioteca interna separada.
 
 ## Stack
 
@@ -57,7 +57,7 @@ Biblioteca nova só entra na change que tiver um requisito para ela. Checkstyle,
 
 ## O que o parser entrega
 
-Achado: ecossistema, nome, versão, arquivo e linha. O caso de uso grava o item. Não há um motor de gráfico separado do quadro.
+Achado: relatório do bloco, regra, risco, arquivo e linha. O caso de uso grava o item. Não há um motor de gráfico separado do quadro.
 
 ## Internet
 

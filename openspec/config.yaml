@@ -23,7 +23,8 @@ context: |
 
   Stack: Java 21, Spring Boot só em 127.0.0.1, SQLite, JUnit 5.
   Tela: Vite, React, TypeScript, Tailwind, shadcn/ui, Vitest.
-  A regra do relatório mora em Java puro, não no componente de tela.
+  A citação, a transação e uma análise por vez moram em código, não no componente de tela.
+  As regras da revisão são do agent da capacidade.
   Quadro de teste em memória. O arquivo SQLite do quadro não entra no git.
   Idioma dos artifacts e da UI: português.
   Commits: Conventional Commits, em português. Push só se o usuário pedir.
@@ -61,7 +62,7 @@ rules:
     - Cada cenário WHEN/THEN tem um teste nomeado aqui
   design:
     - Respeitar ADR-001, ADR-002, ADR-003 e ADR-004. Desvio pede outro ADR
-    - Domínio sem arquivo, sem SQL e sem HTTP. Parser só extrai o achado
+    - Domínio sem arquivo, sem SQL e sem HTTP. O agent entrega o achado citado
   tasks:
     - Tarefas pequenas e em sequência
     - Mudança em código inclui teste
