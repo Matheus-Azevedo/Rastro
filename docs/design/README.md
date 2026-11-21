@@ -9,10 +9,10 @@ Como ver: abra [`index.html`](index.html) no navegador. Não precisa de servidor
 | Início | [inicio.html](inicio.html) | Lista em tabela, o diálogo de novo projeto e a tela vazia |
 | Projeto | [projeto.html](projeto.html) | Pastas e os sete relatórios de revisão. Só um aceita o clique |
 | Progresso | [progresso.html](progresso.html) | Uma linha por pasta, a confirmação de cancelar e o aviso de análise já em andamento |
-| Pasta | [pasta.html](pasta.html) | Painel, gráficos, lista e a gaveta do item |
-| Geral | [geral.html](geral.html) | Soma dos estados e a série do projeto |
-| Comparação | [comparacao.html](comparacao.html) | Acordeão por pasta e geral |
-| Gráficos | [graficos.html](graficos.html) | Série e composição na página |
+| Pasta | [pasta.html](pasta.html) | Achados da pasta, com risco, regra e gaveta |
+| Geral | [geral.html](geral.html) | Direção da auditoria e os achados do projeto |
+| Comparação | [comparacao.html](comparacao.html) | Entrou, saiu, permanece |
+| Gráficos | [graficos.html](graficos.html) | Contagem por risco e por relatório do bloco |
 
 ## Escolha dos gráficos
 
@@ -20,12 +20,10 @@ Decidida em 19 nov 2026. O desenho de cada tela está na tabela acima.
 
 | Tela | Escolha | Por quê |
 | --- | --- | --- |
-| Pasta | Opção A | A linha responde se o risco da pasta está caindo. As duas colunas mostram de onde ele vem. O eixo começa em zero. |
-| Geral | [Versão escolhida](geral.html#escolha) | A soma dos estados e a série do projeto. A série vai de 38 a 23, com eixo de 0 a 40. |
-| Gráficos | Opção A na página | A página mostra a tendência e a composição. |
-| Início, Projeto, Progresso, Comparação | Sem bloco de gráfico | O número fica na lista, ao lado do item. A comparação explica a linha: o que fechou, voltou ou permanece. |
-
-A série do geral usa eixo de 0 a 40 para a queda de 38 a 23 aparecer na proporção.
+| Pasta | Lista e gaveta | A linha é o achado. A gaveta mostra a regra, o risco e o lugar. |
+| Geral | [Versão escolhida](geral.html#escolha) | A direção e a lista de achados do projeto. |
+| Gráficos | Contagens | Por risco e por relatório do bloco. O eixo começa em zero. O número tem a lista atrás. |
+| Início, Projeto, Progresso, Comparação | Sem bloco de gráfico | O número fica na lista. A comparação explica a linha: o que entrou, saiu ou permanece. |
 
 ## Escolha da tela
 
@@ -36,16 +34,16 @@ Decidida em 19 nov 2026. O HTML mostra só esta versão. As opções que ficaram
 | Início | A, lista em tabela | O diálogo de novo projeto (B) e a tela vazia com validação do caminho (C) são estados desta mesma tela. |
 | Projeto | C, resumo e pastas com estado | Retirar e reativar pasta continuam no produto. Esta tela não desenha esses botões. |
 | Progresso | A, uma linha por pasta | O aviso de análise já em andamento e a confirmação de cancelar (C) são estados desta tela. |
-| Comparação | C, acordeão por pasta e geral | O que fechou e o que voltou aparece aberto. O que permanece fica recolhido. |
-| Pasta | A, painel e lista | A gaveta do item, na mesma altura da lista, traz o dono, aceitar e marcar como resolvido. Esses botões têm a mesma largura. |
-| Geral | [Versão escolhida](geral.html#escolha) | Soma dos estados e série do projeto. |
-| Gráficos | A na página | Série e composição. |
+| Comparação | C, acordeão por pasta e geral | O que entrou e o que saiu aparece aberto. O que permanece fica recolhido. |
+| Pasta | Lista e gaveta | A gaveta traz a regra, o risco, qual dos seis, o arquivo e a linha. |
+| Geral | [Versão escolhida](geral.html#escolha) | Direção e achados. |
+| Gráficos | Contagens | Por risco e por relatório do bloco. |
 
 ## Regras aplicadas
 
 - Flat: sem gradiente e sem sombra. Abaixo de 768px os blocos empilham. O celular não é alvo. A janela do produto não tem barra de endereço nem abas. Estes mockups, sim, se abrem no navegador.
 - Texto base de 20px. Rótulo, legenda e eixo ficam em 18px ou mais. A página usa a largura da janela.
-- Cores de estado: aberto em âmbar, aceito em cinza, fechado em verde, falha em vermelho. A cor nunca é o único sinal: toda etiqueta tem texto.
+- Cores de risco: alto em âmbar, médio em vermelho, baixo em cinza, saiu em verde. A cor nunca é o único sinal: toda etiqueta tem texto.
 - Gráficos do mesmo bloco têm a mesma altura e o mesmo estilo de eixo. Eixos e unidades sempre rotulados. O desenho estica com a janela. A letra do gráfico fica no tamanho do resto da tela.
 - Tooltip em tudo que não se explica sozinho: etiquetas, filtros, botões, cabeçalhos, números-resumo, legendas e título de gráfico (ícone "i"). Aparece com mouse, teclado e toque.
 - Cada tela abre com uma frase que diz o que ela mostra, para quem não é da área.
@@ -55,11 +53,10 @@ Decidida em 19 nov 2026. O HTML mostra só esta versão. As opções que ficaram
 
 | Termo | Significado para quem lê |
 | --- | --- |
-| Item | Algo que a pasta usa de terceiros: biblioteca, automação ou configuração |
-| Aberto | Ainda precisa de atenção |
-| Aceito | A equipe conhece o risco e decidiu manter |
-| Fechado | Já foi resolvido. O botão que leva a esse estado se chama "Marcar como resolvido" |
-| Fechou, Voltou, Permanece | Comparação com a análise anterior: resolvido, reapareceu, continua igual |
+| Achado | Uma regra do bloco que o código quebrou, com arquivo e linha |
+| Alto, Médio, Baixo | Alcance do achado |
+| Entrou, Saiu, Permanece | Comparação com a auditoria anterior: novo, não apareceu de novo, a mesma identidade |
+| Não verificado | Nota da execução. Não é achado |
 
 ## Manutenção
 

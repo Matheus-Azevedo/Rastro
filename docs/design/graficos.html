@@ -12,59 +12,45 @@
     <a href="index.html">Índice</a><a href="inicio.html">Início</a><a href="projeto.html">Projeto</a><a href="progresso.html">Progresso</a><a href="pasta.html">Pasta</a><a href="geral.html">Geral</a><a href="comparacao.html">Comparação</a><a class="on" href="graficos.html">Gráficos</a>
   </nav>
   <h1>Gráficos</h1>
-  <p class="lead">A página mostra a tendência e a composição. Dados fictícios.</p>
+  <p class="lead">Contagem dos achados da auditoria conjunta, por risco e por relatório do bloco. O número tem a lista atrás. Dados fictícios.</p>
 
-  <!-- ===== A ===== -->
   <section class="variant" id="a">
-    <header class="vhead"><div><h2>Tendência e composição</h2><p>A série mostra se o risco cai. As colunas mostram de onde ele vem.</p></div></header>
+    <header class="vhead"><div><h2>Contagens</h2><p>As colunas mostram de onde vem o risco. O eixo começa em zero.</p></div></header>
     <div class="screen">
-      <div class="topbar"><a class="brand" href="#"><span class="logo"></span>Rastro</a><nav class="crumb"><span>Projetos</span><i class="ic i-chev"></i><span>Loja Online</span><i class="ic i-chev"></i><span>loja-api</span><i class="ic i-chev"></i><b>Gráficos</b></nav><span class="spacer"></span><span class="local" data-tip="O Rastro roda só neste computador. Nada é enviado para a internet" tabindex="0">127.0.0.1:8787</span></div>
-      <div class="page"><div class="explain" role="note"><span class="info">i</span><div>Mostra se o risco está caindo ao longo das análises e de que ele é feito. Linha descendo significa menos itens abertos.</div></div>
-        <div><h1 class="title">Gráficos · loja-api</h1><p class="sub">Execuções terminadas de 12 a 19 nov</p></div>
-        <section class="card chart mt">
-          <h3>Risco residual<span class="info" data-tip="Quantos itens ainda estavam abertos ao fim de cada análise. Linha descendo é bom" tabindex="0">i</span></h3><p class="cap">Itens abertos ao fim de cada execução. Caiu de 14 para 7.</p>
-          <svg viewBox="0 0 800 267" width="100%" role="img" aria-label="Itens abertos por execução: 14, 12, 12, 9, 8, 7" class="chart" style="margin-top:8px"><title>Itens abertos por execução: 14, 12, 12, 9, 8, 7</title>
-            <line class="grid-l" x1="50" x2="780" y1="20" y2="20"/><line class="grid-l" x1="50" x2="780" y1="60" y2="60"/><line class="grid-l" x1="50" x2="780" y1="100" y2="100"/><line class="grid-l" x1="50" x2="780" y1="140" y2="140"/><line class="axis" x1="50" x2="780" y1="180" y2="180"/>
-            <text x="42" y="24" text-anchor="end">16</text><text x="42" y="64" text-anchor="end">12</text><text x="42" y="104" text-anchor="end">8</text><text x="42" y="144" text-anchor="end">4</text><text x="42" y="184" text-anchor="end">0</text>
-            <polyline class="ln" points="80,40 218,60 356,60 494,90 632,100 750,110"/>
-            <circle class="pt" cx="80" cy="40" r="4"/><circle class="pt" cx="218" cy="60" r="4"/><circle class="pt" cx="356" cy="60" r="4"/><circle class="pt" cx="494" cy="90" r="4"/><circle class="pt" cx="632" cy="100" r="4"/><circle class="pt last" cx="750" cy="110" r="5"/>
-            <text class="val" x="80" y="30" text-anchor="middle">14</text><text class="val" x="750" y="98" text-anchor="middle">7</text>
-            <text x="80" y="200" text-anchor="middle">12 nov</text><text x="218" y="200" text-anchor="middle">14 nov</text><text x="356" y="200" text-anchor="middle">15 nov</text><text x="494" y="200" text-anchor="middle">17 nov</text><text x="632" y="200" text-anchor="middle">18 nov</text><text x="750" y="200" text-anchor="middle">19 nov</text>
-            <text x="415" y="234" text-anchor="middle">Execução (data)</text>
-            <text x="12" y="100" transform="rotate(-90 12 100)" text-anchor="middle">Itens abertos</text>
-          </svg>
-        </section>
+      <div class="topbar"><a class="brand" href="#"><span class="logo"></span>Rastro</a><nav class="crumb"><span>Projetos</span><i class="ic i-chev"></i><span>Loja Online</span><i class="ic i-chev"></i><b>Gráficos</b></nav><span class="spacer"></span><span class="local" data-tip="O Rastro roda só neste computador. Nada é enviado para a internet" tabindex="0">127.0.0.1:8787</span></div>
+      <div class="page"><div class="explain" role="note"><span class="info">i</span><div>Conta os achados da última auditoria. Alto, médio e baixo são o alcance. As outras colunas dizem qual dos seis relatórios produziu o achado.</div></div>
+        <div><h1 class="title">Gráficos · Loja Online</h1><p class="sub">Auditoria de 19 nov, 14:32 · 12 achados</p></div>
         <div class="grid g2 mt">
           <section class="card chart">
-            <h3>Abertos por ecossistema<span class="info" data-tip="De onde vêm os itens abertos: Maven, CI ou configuração" tabindex="0">i</span></h3><p class="cap">7 abertos na última execução</p>
-            <svg viewBox="0 0 360 240" width="100%" role="img" aria-label="Abertos por ecossistema: maven 5, ci 1, config 1" class="chart" style="margin-top:8px"><title>Abertos por ecossistema: maven 5, ci 1, config 1</title>
+            <h3>Por risco<span class="info" data-tip="Quantos achados há em cada alcance" tabindex="0">i</span></h3><p class="cap">4 altos, 6 médios, 2 baixos</p>
+            <svg viewBox="0 0 360 240" width="100%" role="img" aria-label="Por risco: alto 4, médio 6, baixo 2" class="chart" style="margin-top:8px"><title>Por risco: alto 4, médio 6, baixo 2</title>
               <line class="grid-l" x1="50" x2="340" y1="30" y2="30"/><line class="grid-l" x1="50" x2="340" y1="80" y2="80"/><line class="grid-l" x1="50" x2="340" y1="130" y2="130"/><line class="axis" x1="50" x2="340" y1="180" y2="180"/>
-              <text x="42" y="34" text-anchor="end">6</text><text x="42" y="84" text-anchor="end">4</text><text x="42" y="134" text-anchor="end">2</text><text x="42" y="184" text-anchor="end">0</text>
-              <rect x="92" y="55" width="56" height="125" rx="3" style="fill:var(--fg)"/><rect x="182" y="155" width="56" height="25" rx="3" style="fill:var(--accent)"/><rect x="272" y="155" width="56" height="25" rx="3" style="fill:#a1a1aa"/>
-              <text class="val" x="120" y="48" text-anchor="middle">5</text><text class="val" x="210" y="148" text-anchor="middle">1</text><text class="val" x="300" y="148" text-anchor="middle">1</text>
-              <text x="120" y="200" text-anchor="middle">maven</text><text x="210" y="200" text-anchor="middle">ci</text><text x="300" y="200" text-anchor="middle">config</text>
-              <text x="195" y="234" text-anchor="middle">Ecossistema</text>
-              <text x="12" y="105" transform="rotate(-90 12 105)" text-anchor="middle">Itens abertos</text>
+              <text x="42" y="34" text-anchor="end">8</text><text x="42" y="84" text-anchor="end">6</text><text x="42" y="134" text-anchor="end">3</text><text x="42" y="184" text-anchor="end">0</text>
+              <rect x="80" y="105" width="56" height="75" rx="3" style="fill:var(--aberto)"/><rect x="160" y="55" width="56" height="125" rx="3" style="fill:var(--accent)"/><rect x="240" y="142" width="56" height="38" rx="3" style="fill:#a1a1aa"/>
+              <text class="val" x="108" y="98" text-anchor="middle">4</text><text class="val" x="188" y="48" text-anchor="middle">6</text><text class="val" x="268" y="135" text-anchor="middle">2</text>
+              <text x="108" y="200" text-anchor="middle">alto</text><text x="188" y="200" text-anchor="middle">médio</text><text x="268" y="200" text-anchor="middle">baixo</text>
+              <text x="195" y="234" text-anchor="middle">Risco</text>
+              <text x="12" y="105" transform="rotate(-90 12 105)" text-anchor="middle">Achados</text>
             </svg>
           </section>
           <section class="card chart">
-            <h3>Estado dos itens<span class="info" data-tip="Quantos itens estão abertos, aceitos e fechados" tabindex="0">i</span></h3><p class="cap">9 itens na pasta</p>
-            <svg viewBox="0 0 360 240" width="100%" role="img" aria-label="Estado dos itens: 7 abertos, 1 aceito, 1 fechado" class="chart" style="margin-top:8px"><title>Estado dos itens: 7 abertos, 1 aceito, 1 fechado</title>
-              <line class="grid-l" x1="50" x2="340" y1="30" y2="30"/><line class="grid-l" x1="50" x2="340" y1="105" y2="105"/><line class="axis" x1="50" x2="340" y1="180" y2="180"/>
-              <text x="42" y="34" text-anchor="end">8</text><text x="42" y="109" text-anchor="end">4</text><text x="42" y="184" text-anchor="end">0</text>
-              <rect x="92" y="49" width="56" height="131" rx="3" style="fill:var(--aberto)"/><rect x="182" y="161" width="56" height="19" rx="3" style="fill:#a1a1aa"/><rect x="272" y="161" width="56" height="19" rx="3" style="fill:var(--fechado)"/>
-              <text class="val" x="120" y="42" text-anchor="middle">7</text><text class="val" x="210" y="154" text-anchor="middle">1</text><text class="val" x="300" y="154" text-anchor="middle">1</text>
-              <text x="120" y="200" text-anchor="middle">aberto</text><text x="210" y="200" text-anchor="middle">aceito</text><text x="300" y="200" text-anchor="middle">fechado</text>
-              <text x="195" y="234" text-anchor="middle">Estado</text>
-              <text x="12" y="105" transform="rotate(-90 12 105)" text-anchor="middle">Itens</text>
+            <h3>Por relatório<span class="info" data-tip="Quantos achados cada um dos seis produziu" tabindex="0">i</span></h3><p class="cap">A lista de achados abre por baixo do número</p>
+            <svg viewBox="0 0 360 240" width="100%" role="img" aria-label="Por relatório: cliente 5, corrida 3, idempotência 2, testes 1, separação 1, padrão 0" class="chart" style="margin-top:8px"><title>Por relatório: cliente 5, corrida 3, idempotência 2, testes 1, separação 1, padrão 0</title>
+              <line class="axis" x1="90" x2="90" y1="16" y2="200"/>
+              <text x="16" y="36">cliente</text><text x="16" y="66">corrida</text><text x="16" y="96">idempot.</text><text x="16" y="126">testes</text><text x="16" y="156">separação</text><text x="16" y="186">padrão</text>
+              <rect x="90" y="22" width="150" height="16" rx="3" style="fill:var(--fg)"/><text class="val" x="246" y="35">5</text>
+              <rect x="90" y="52" width="90" height="16" rx="3" style="fill:var(--fg)"/><text class="val" x="186" y="65">3</text>
+              <rect x="90" y="82" width="60" height="16" rx="3" style="fill:var(--fg)"/><text class="val" x="156" y="95">2</text>
+              <rect x="90" y="112" width="30" height="16" rx="3" style="fill:var(--fg)"/><text class="val" x="126" y="125">1</text>
+              <rect x="90" y="142" width="30" height="16" rx="3" style="fill:var(--fg)"/><text class="val" x="126" y="155">1</text>
+              <text class="val" x="96" y="185">0</text>
+              <text x="180" y="222" text-anchor="middle">Achados</text>
             </svg>
           </section>
         </div>
       </div>
     </div>
   </section>
-
 </main>
-<script src="charts.js"></script>
 </body>
 </html>

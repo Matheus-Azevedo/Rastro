@@ -72,6 +72,14 @@ h1, h2, h3, p { margin: 0; }
 .btn-block { width: 100%; }
 .btn-danger { color: var(--falha); border-color: #fecaca; }
 .btn[disabled] { opacity: .5; cursor: not-allowed; }
+.btn-analisar { width: 168px; flex: none; }
+details.bloco > summary { list-style: none; display: flex; align-items: center; gap: 8px; padding: 14px 16px; cursor: pointer; border-bottom: 1px solid var(--line); }
+details.bloco:not([open]) > summary { border-bottom: 0; }
+details.bloco > summary::-webkit-details-marker { display: none; }
+details.bloco > summary .i-down { transition: transform .15s; }
+details.bloco:not([open]) > summary .i-down { transform: rotate(-90deg); }
+.sublista .list-row { grid-template-columns: 1fr auto; align-items: center; }
+.rel-n { color: var(--muted); font-weight: 600; font-variant-numeric: tabular-nums; margin-right: 8px; }
 .badge { display: inline-flex; align-items: center; gap: 6px; height: 34px; padding: 0 12px; border-radius: 999px; font-size: 18px; font-weight: 500; background: var(--soft); color: var(--muted); white-space: nowrap; }
 .badge::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: currentColor; }
 .badge.nodot::before { display: none; }
