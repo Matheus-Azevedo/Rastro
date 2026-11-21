@@ -14,8 +14,8 @@ Uma pessoa, nesta máquina, sem conta. Ela cria um projeto, aponta as pastas que
 ## O que a solução faz
 
 - Guarda projetos. Cada projeto tem nome único nesta máquina e uma ou mais pastas locais.
-- Oferece relatórios. Cada relatório tem a própria varredura, o próprio progresso e o próprio dashboard.
-- Um relatório só aparece na lista depois de especificado, com critério e dashboard próprios.
+- Oferece relatórios. Cada relatório é um agent, com a própria varredura, o próprio progresso e o próprio dashboard.
+- O primeiro bloco é a revisão de código: sete relatórios na lista. Só a auditoria conjunta pode ser executada. Os outros ficam visíveis e desabilitados. Detalhe em [06](06-relatorios-revisao-de-codigo.md).
 - Com uma pasta, abre o dashboard dela. Com duas ou mais, abre um dashboard por pasta e um dashboard geral.
 - O geral soma os estados das pastas. O que vive numa pasta fica no dashboard dela.
 - Guarda dono e estado no item da pasta. O geral não cria um segundo estado.
@@ -25,7 +25,7 @@ Uma pessoa, nesta máquina, sem conta. Ela cria um projeto, aponta as pastas que
 - Criar projeto com nome e pelo menos uma pasta. O nome não se repete nesta máquina.
 - Acrescentar e retirar pasta. Retirar tira a pasta das próximas execuções e preserva as antigas.
 - A mesma pasta pode estar em dois projetos. Cada um guarda as próprias execuções.
-- Escolher o relatório e varrer todas as pastas do projeto num clique. Sem relatório especificado, a lista fica vazia.
+- Escolher a auditoria conjunta e varrer todas as pastas do projeto num clique. O achado guarda a pasta e a qual dos seis relatórios pertence.
 - Mostrar progresso por pasta e por etapa. Cancelar descarta o que já foi lido.
 - Uma análise por vez neste processo.
 - Comparar as duas últimas execuções terminadas do mesmo projeto e do mesmo relatório.
@@ -33,14 +33,15 @@ Uma pessoa, nesta máquina, sem conta. Ela cria um projeto, aponta as pastas que
 
 ## Fora do primeiro corte
 
-- Relatório ainda não especificado. Cada um entra quando tiver critério e dashboard próprios.
+- Executar sozinho um dos seis relatórios do bloco. A leitura funda de um tipo só entra quando esse relatório for habilitado.
+- Gerar, a partir de um relatório, o prompt completo para aplicar no sistema, e alterar o repositório analisado.
 - Varredura de uma pasta só.
 - Login, papéis e quadro compartilhado.
 - API no ar, token de teste e prova de autorização entre dois usuários.
 - Conta na nuvem, painel online e envio do repositório para terceiros.
-- Modelo de linguagem decidindo se algo é falha, ou escrevendo correção.
+- O agent escrevendo correção. Ele aplica as regras do relatório e grava o risco.
 - Varredura genérica de CVE, segredo ou vulnerabilidade de biblioteca como produto.
-- Pentest, teste em produção, relatório de auditoria e teste de ponta a ponta.
+- Pentest, teste em produção e teste de ponta a ponta.
 - Checkstyle, SpotBugs ou analisador extra.
 
 ## Glossário
@@ -49,7 +50,9 @@ Uma pessoa, nesta máquina, sem conta. Ela cria um projeto, aponta as pastas que
 | --- | --- |
 | Projeto | Nome único nesta máquina e a lista de pastas analisadas juntas |
 | Pasta | Caminho local já existente. O Rastro não clona repositório |
-| Relatório | Um tipo de análise. Entra na lista quando tiver critério e dashboard próprios |
+| Relatório | Um tipo de análise, executado por um agent. O primeiro bloco está em [06](06-relatorios-revisao-de-codigo.md) |
+| Bloco | Conjunto de relatórios da mesma origem. O primeiro é a revisão de código |
+| Risco | Alto, médio ou baixo, no achado da revisão de código |
 | Quadro | Itens das pastas, com dono, estado e histórico entre execuções |
 | Execução | Uma varredura terminada do projeto, num instante |
 | Item | Um achado com pasta, arquivo e, salvo falha do arquivo inteiro, linha |

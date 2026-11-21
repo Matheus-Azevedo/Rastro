@@ -12,20 +12,20 @@
     <a href="index.html">Índice</a><a href="inicio.html">Início</a><a class="on" href="projeto.html">Projeto</a><a href="progresso.html">Progresso</a><a href="pasta.html">Pasta</a><a href="geral.html">Geral</a><a href="comparacao.html">Comparação</a><a href="graficos.html">Gráficos</a>
   </nav>
   <h1>Projeto</h1>
-  <p class="lead">Pastas do projeto e a lista de análises. Cada análise entra como um cartão, com a própria leitura e o próprio resultado. Dados fictícios.</p>
+  <p class="lead">Pastas do projeto e a lista de análises. Os sete relatórios de revisão aparecem. Só um aceita o clique. Dados fictícios.</p>
 
   <!-- ===== A ===== -->
   <section class="variant">
     <header class="vhead"><div><h2>Loja Online</h2><p>As pastas ficam em cima. Embaixo, cada análise é um cartão com o que ela responde, o último resultado e o botão para rodar de novo.</p></div></header>
     <div class="screen">
       <div class="topbar"><a class="brand" href="#"><span class="logo"></span>Rastro</a><nav class="crumb"><span>Projetos</span><i class="ic i-chev"></i><b>Loja Online</b></nav><span class="spacer"></span><span class="local" data-tip="O Rastro roda só neste computador. Nada é enviado para a internet" tabindex="0">127.0.0.1:8787</span></div>
-      <div class="page"><div class="explain" role="note"><span class="info">i</span><div>Escolha a análise nesta lista. Cada uma lê as pastas do seu jeito e abre o próprio resultado. Só uma análise roda por vez.</div></div>
+      <div class="page"><div class="explain" role="note"><span class="info">i</span><div>A lista mostra os relatórios deste bloco. Só a auditoria conjunta pode rodar. Os outros ficam visíveis até a vez deles. Só uma análise roda por vez.</div></div>
         <div class="row between wrap"><h1 class="title">Loja Online</h1></div>
-        <h3 class="mt" style="font-size:19px">Resumo</h3>
+        <h3 class="mt" style="font-size:19px">Último resultado · Auditoria conjunta</h3>
         <div class="grid g4 k mt">
-          <div class="card kpi" data-tip="Itens que ainda precisam de atenção" tabindex="0"><div class="n">23</div><div class="l">Abertos</div></div>
-          <div class="card kpi" data-tip="Itens que a equipe decidiu manter, conhecendo o risco" tabindex="0"><div class="n">3</div><div class="l">Aceitos</div></div>
-          <div class="card kpi" data-tip="Itens já resolvidos" tabindex="0"><div class="n">7</div><div class="l">Fechados</div></div>
+          <div class="card kpi" data-tip="Achados de risco alto" tabindex="0"><div class="n">4</div><div class="l">Alto</div></div>
+          <div class="card kpi" data-tip="Achados de risco médio" tabindex="0"><div class="n">6</div><div class="l">Médio</div></div>
+          <div class="card kpi" data-tip="Achados de risco baixo" tabindex="0"><div class="n">2</div><div class="l">Baixo</div></div>
           <div class="card kpi" data-tip="Data e hora da última análise que terminou" tabindex="0"><div class="n" style="font-size:24px;line-height:34px">19 nov, 14:32</div><div class="l">Última análise</div></div>
         </div>
         <div class="card flush mt">
@@ -37,11 +37,54 @@
         </div>
         <section class="card flush mt">
           <div class="row between" style="padding:14px 16px;border-bottom:1px solid var(--line)"><h3>Análises<span class="info" data-tip="Cada cartão é um tipo de análise. Uma nova entra aqui, com a própria leitura e o próprio resultado" tabindex="0">i</span></h3></div>
-          <div class="list-row" style="grid-template-columns:1fr">
+          <div class="list-row" style="grid-template-columns:1fr auto;align-items:center">
             <div>
-              <span class="strong">Nenhum relatório</span>
-              <div class="sub" style="max-width:62ch;margin-top:4px">Um relatório aparece aqui quando tiver critério e dashboard próprios.</div>
+              <span class="strong">Auditoria conjunta</span>
+              <div class="sub" style="max-width:62ch;margin-top:4px">Saúde do bloco. Percorre os seis e aponta por onde começar.</div>
             </div>
+            <button class="btn btn-sm btn-primary" data-tip="Lê as pastas ativas, aplica as regras dos seis e grava a direção" tabindex="0"><i class="ic i-play"></i>Analisar</button>
+          </div>
+          <div class="list-row" style="grid-template-columns:1fr auto;align-items:center">
+            <div>
+              <span class="strong">Nunca confie no cliente</span>
+              <div class="sub" style="max-width:62ch;margin-top:4px">Regra, permissão ou segredo que o navegador consegue mandar no lugar do servidor.</div>
+            </div>
+            <button class="btn btn-sm" disabled data-tip="Visível nesta lista. Ainda não pode ser executado" tabindex="0">Analisar</button>
+          </div>
+          <div class="list-row" style="grid-template-columns:1fr auto;align-items:center">
+            <div>
+              <span class="strong">Race condition</span>
+              <div class="sub" style="max-width:62ch;margin-top:4px">Trecho que lê, decide e só depois grava um recurso limitado.</div>
+            </div>
+            <button class="btn btn-sm" disabled data-tip="Visível nesta lista. Ainda não pode ser executado" tabindex="0">Analisar</button>
+          </div>
+          <div class="list-row" style="grid-template-columns:1fr auto;align-items:center">
+            <div>
+              <span class="strong">Idempotência</span>
+              <div class="sub" style="max-width:62ch;margin-top:4px">Webhook ou endpoint que repetido produziria o efeito de novo.</div>
+            </div>
+            <button class="btn btn-sm" disabled data-tip="Visível nesta lista. Ainda não pode ser executado" tabindex="0">Analisar</button>
+          </div>
+          <div class="list-row" style="grid-template-columns:1fr auto;align-items:center">
+            <div>
+              <span class="strong">Separação de responsabilidades</span>
+              <div class="sub" style="max-width:62ch;margin-top:4px">Arquivo que mistura tela, regra de negócio e acesso a dados.</div>
+            </div>
+            <button class="btn btn-sm" disabled data-tip="Visível nesta lista. Ainda não pode ser executado" tabindex="0">Analisar</button>
+          </div>
+          <div class="list-row" style="grid-template-columns:1fr auto;align-items:center">
+            <div>
+              <span class="strong">Teste de integração</span>
+              <div class="sub" style="max-width:62ch;margin-top:4px">Fluxo crítico sem teste que chama a rota de verdade.</div>
+            </div>
+            <button class="btn btn-sm" disabled data-tip="Visível nesta lista. Ainda não pode ser executado" tabindex="0">Analisar</button>
+          </div>
+          <div class="list-row" style="grid-template-columns:1fr auto;align-items:center">
+            <div>
+              <span class="strong">Padrão de código</span>
+              <div class="sub" style="max-width:62ch;margin-top:4px">Desvio do padrão que o próprio repositório já escreveu.</div>
+            </div>
+            <button class="btn btn-sm" disabled data-tip="Visível nesta lista. Ainda não pode ser executado" tabindex="0">Analisar</button>
           </div>
         </section>
       </div>

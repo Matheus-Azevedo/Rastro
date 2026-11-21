@@ -73,7 +73,7 @@ Lista dos projetos. Criar projeto pede nome e a primeira pasta.
 
 ### Projeto
 
-Pastas cadastradas e a lista de relatórios. A lista começa vazia. Um relatório entra quando tiver critério e dashboard próprios.
+Pastas cadastradas e a lista de relatórios. No bloco de revisão de código a lista tem sete. Só a auditoria conjunta aceita o clique. O resultado é a lista de achados com risco, pasta, arquivo, linha e o relatório do bloco a que pertencem, mais a direção de por onde começar. Série por ecossistema e estados aberto, aceito e fechado não são a tela deste bloco.
 
 ### Progresso
 

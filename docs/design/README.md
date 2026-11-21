@@ -7,7 +7,7 @@ Como ver: abra [`index.html`](index.html) no navegador. Não precisa de servidor
 | Tela | Arquivo | O que mostra |
 | --- | --- | --- |
 | Início | [inicio.html](inicio.html) | Lista em tabela, o diálogo de novo projeto e a tela vazia |
-| Projeto | [projeto.html](projeto.html) | Resumo, pastas com estado e a lista de análises |
+| Projeto | [projeto.html](projeto.html) | Pastas e os sete relatórios de revisão. Só um aceita o clique |
 | Progresso | [progresso.html](progresso.html) | Uma linha por pasta, a confirmação de cancelar e o aviso de análise já em andamento |
 | Pasta | [pasta.html](pasta.html) | Painel, gráficos, lista e a gaveta do item |
 | Geral | [geral.html](geral.html) | Soma dos estados e a série do projeto |

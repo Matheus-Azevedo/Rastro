@@ -2,7 +2,8 @@ schema: spec-driven
 
 context: |
   Projeto: Rastro. App local. Um projeto tem nome único e uma ou mais pastas.
-  Um relatório só entra na lista quando tiver critério e dashboard próprios.
+  O primeiro bloco é a revisão de código (docs/06). Sete relatórios na lista.
+  Só a auditoria conjunta executa. Cada relatório é um agent.
   Uma análise por vez. A execução que termina grava uma transação. O
   repositório analisado não sai da máquina.
 
@@ -17,7 +18,8 @@ context: |
     - docs/adr/ADR-003-sqlite-uma-transacao-por-execucao.md
     - docs/adr/ADR-004-camadas-testes-e-review.md
     - docs/01-visao-e-escopo.md, 02-requisitos.md, 03-arquitetura-e-stack.md,
-      04-modelo-do-quadro-e-dashboard.md
+      04-modelo-do-quadro-e-dashboard.md, 05-plataforma-de-agents.md,
+      06-relatorios-revisao-de-codigo.md
 
   Stack: Java 21, Spring Boot só em 127.0.0.1, SQLite, JUnit 5.
   Tela: Vite, React, TypeScript, Tailwind, shadcn/ui, Vitest.

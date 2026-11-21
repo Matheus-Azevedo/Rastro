@@ -21,15 +21,15 @@ O mesmo caminho pode entrar em outro projeto. Varrer um não altera o quadro do 
 
 ### RF-004 — Relatório
 
-Dentro do projeto, a pessoa escolhe o relatório. A lista só mostra relatório já especificado, com critério e dashboard próprios.
+Dentro do projeto, a pessoa vê a lista de relatórios. No bloco de revisão de código são sete. Só a auditoria conjunta pode ser executada. Os outros aparecem desabilitados. Critério de cada um está em [06](06-relatorios-revisao-de-codigo.md).
 
 ### RF-005 — Uma execução, todas as pastas
 
-Ao escolher o relatório, a execução lê todas as pastas daquele projeto. No primeiro corte não há varredura de uma pasta só.
+Ao escolher o relatório habilitado, a execução lê todas as pastas daquele projeto. O achado guarda a pasta. No primeiro corte não há varredura de uma pasta só.
 
 ### RF-006 — Progresso
 
-Durante a análise a tela mostra qual pasta está sendo lida e qual etapa: Maven, Gradle, npm, CI, configuração. O geral só é calculado quando todas as pastas daquela execução terminaram.
+Durante a análise a tela mostra qual pasta está sendo lida. O geral só é calculado quando todas as pastas daquela execução terminaram.
 
 ### RF-007 — Cancelar
 

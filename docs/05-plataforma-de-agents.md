@@ -1,7 +1,7 @@
 # Plataforma de agents
 
 **Data:** 2026-11-20  
-**Estado:** fechado nesta conversa. A visão, os requisitos, a arquitetura e o [ADR-001](adr/ADR-001-app-local-quadro-em-arquivo.md) ainda descrevem o primeiro corte sem agent. Aplicar este arquivo atualiza esses documentos.
+**Estado:** fechado nesta conversa. O bloco de revisão de código usa estas capacidades: [06](06-relatorios-revisao-de-codigo.md).
 
 ## O que o Rastro passa a ser
 
@@ -15,7 +15,7 @@ Uma capacidade responde uma pergunta só. Ela declara o nome, a pergunta, as fer
 
 O clique em gerar relatório continua. Ele escolhe a capacidade e chama o agent raiz dela.
 
-O contrato gravado é o do quadro: projeto, pasta, execução e item, com dono, estado e histórico. O dashboard de pasta, o geral e a comparação leem esse formato. O que mais a capacidade grava fica declarado nela. O modelo não classifica falha e não escreve correção.
+O contrato gravado é o do quadro: projeto, pasta, execução e item, com dono, estado e histórico. O dashboard de pasta, o geral e a comparação leem esse formato. O que mais a capacidade grava fica declarado nela. No bloco de revisão de código o agent aplica as regras do relatório e grava o risco. Não escreve correção e não altera o repositório analisado.
 
 Cada item leva a citação (arquivo e linha) e qual sub-agent a extraiu. Um validador confere se a linha existe no disco antes de gravar. Item sem essa conferência não entra no quadro.
 
@@ -101,7 +101,7 @@ Arquivo gerado de build não entra na leitura. O que varia é o conteúdo do qua
 
 ## Ordem
 
-A primeira capacidade atravessa o caminho inteiro, do clique ao dashboard, antes de existir a segunda.
+A primeira capacidade que roda é a auditoria conjunta. A pergunta dela é a saúde do bloco e por onde começar. No mesmo clique ela aplica as regras dos outros seis e grava o achado de cada um. Essas seis capacidades já estão na lista, desabilitadas, e atravessam o mesmo caminho quando forem habilitadas para a leitura funda de um tipo só.
 
 ## Em aberto
 
@@ -113,4 +113,5 @@ A linguagem do processo que hospeda o ADK. O ADK existe em Python, TypeScript, G
 - [02 — requisitos](02-requisitos.md) (RF-004, RF-009, RF-010, RNF-001, RNF-006, RNF-008)
 - [03 — arquitetura e stack](03-arquitetura-e-stack.md)
 - [04 — modelo do quadro e dashboard](04-modelo-do-quadro-e-dashboard.md)
+- [06 — relatórios de revisão de código](06-relatorios-revisao-de-codigo.md)
 - [ADR-001 — app local e quadro em arquivo](adr/ADR-001-app-local-quadro-em-arquivo.md)
