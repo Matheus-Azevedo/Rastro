@@ -12,7 +12,7 @@
     <a href="index.html">Índice</a><a href="inicio.html">Início</a><a href="projeto.html">Projeto</a><a href="progresso.html">Progresso</a><a href="pasta.html">Pasta</a><a href="geral.html">Geral</a><a href="comparacao.html">Comparação</a><a class="on" href="graficos.html">Gráficos</a>
   </nav>
   <h1>Gráficos</h1>
-  <p class="lead">A página mostra a tendência e a composição. A cadeia abre a partir de um item. Dados fictícios.</p>
+  <p class="lead">A página mostra a tendência e a composição. Dados fictícios.</p>
 
   <!-- ===== A ===== -->
   <section class="variant" id="a">
@@ -64,31 +64,6 @@
     </div>
   </section>
 
-  <section class="variant" id="cadeia">
-    <header class="vhead"><div><h2>Até onde um item chega</h2><p>Abre pelo botão Ver o grafo do item. Da esquerda para a direita: o componente, quem o carrega e onde acaba.</p></div></header>
-    <div class="screen">
-      <div class="topbar"><a class="brand" href="#"><span class="logo"></span>Rastro</a><nav class="crumb"><span>Projetos</span><i class="ic i-chev"></i><span>Loja Online</span><i class="ic i-chev"></i><span>loja-api</span><i class="ic i-chev"></i><b>Cadeia</b></nav><span class="spacer"></span><span class="local" data-tip="O Rastro roda só neste computador. Nada é enviado para a internet" tabindex="0">127.0.0.1:8787</span></div>
-      <div class="page"><div class="explain" role="note"><span class="info">i</span><div>Mostra o caminho de um componente até os arquivos onde ele chega. Quanto mais lugares ele alcança, maior o estrago se tiver um problema de segurança.</div></div>
-        <div class="row between wrap"><div><h1 class="title">Cadeia de log4j-core</h1><p class="sub mono">org.apache.logging.log4j:log4j-core 2.19.0 · pom.xml:42</p></div><span class="chip on" data-tip="Escolha de qual item ver o caminho" tabindex="0">Item: log4j-core<i class="ic i-down" style="width:12px;height:12px"></i></span></div>
-        <section class="card chart mt">
-          <svg viewBox="0 0 860 330" width="100%" role="img" aria-label="log4j-core alcança api-core e api-web, que vêm do pom raiz, que alimenta o job build e o docker-compose" class="chart"><title>log4j-core alcança api-core e api-web, que vêm do pom raiz, que alimenta o job build e o docker-compose</title>
-            <defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 10 5 0 10z" fill="#a1a1aa"/></marker></defs>
-            <text class="lb" x="20" y="22">Componente</text><text class="lb" x="240" y="22">Módulos</text><text class="lb" x="460" y="22">Raiz</text><text class="lb" x="680" y="22">Onde chega</text>
-            <rect class="nd" x="20" y="130" width="170" height="64" rx="8" style="stroke:var(--aberto);stroke-width:2"/><text class="nt" x="34" y="156">log4j-core</text><text class="ns" x="34" y="174">pom.xml:42 · 2.19.0</text>
-            <rect class="nd" x="240" y="60" width="170" height="64" rx="8"/><text class="nt" x="254" y="86">api-core</text><text class="ns" x="254" y="104">api-core/pom.xml:31</text>
-            <rect class="nd" x="240" y="200" width="170" height="64" rx="8"/><text class="nt" x="254" y="226">api-web</text><text class="ns" x="254" y="244">api-web/pom.xml:27</text>
-            <rect class="nd" x="460" y="130" width="170" height="64" rx="8"/><text class="nt" x="474" y="156">pom raiz</text><text class="ns" x="474" y="174">pom.xml:12</text>
-            <rect class="nd" x="680" y="60" width="160" height="64" rx="8"/><text class="nt" x="694" y="86">job build</text><text class="ns" x="694" y="104">build.yml:22</text>
-            <rect class="nd" x="680" y="200" width="160" height="64" rx="8"/><text class="nt" x="694" y="226">docker-compose</text><text class="ns" x="694" y="244">docker-compose.yml:9</text>
-            <path class="ed" d="M190 150L238 100" marker-end="url(#ar)"/><path class="ed" d="M190 174L238 224" marker-end="url(#ar)"/>
-            <path class="ed" d="M410 100L458 150" marker-end="url(#ar)"/><path class="ed" d="M410 224L458 174" marker-end="url(#ar)"/>
-            <path class="ed" d="M630 150L678 100" marker-end="url(#ar)"/><path class="ed" d="M630 174L678 224" marker-end="url(#ar)"/>
-          </svg>
-          <p class="sub" style="margin-top:12px">Alcança 2 módulos, 1 job de CI e 1 arquivo de configuração.</p>
-        </section>
-      </div>
-    </div>
-  </section>
 </main>
 <script src="charts.js"></script>
 </body>

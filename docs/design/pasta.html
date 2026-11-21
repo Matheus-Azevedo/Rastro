@@ -12,14 +12,14 @@
     <a href="index.html">Índice</a><a href="inicio.html">Início</a><a href="projeto.html">Projeto</a><a href="progresso.html">Progresso</a><a class="on" href="pasta.html">Pasta</a><a href="geral.html">Geral</a><a href="comparacao.html">Comparação</a><a href="graficos.html">Gráficos</a>
   </nav>
   <h1>Pasta</h1>
-  <p class="lead">Dashboard de uma pasta. A linha mostra se o risco cai, as colunas mostram de onde ele vem, e a lista traz cada item. Clicar na linha abre o item para aceitar, marcar como resolvido, gravar o dono ou ver o grafo. Dados fictícios.</p>
+  <p class="lead">Dashboard de uma pasta. A linha mostra se o risco cai, as colunas mostram de onde ele vem, e a lista traz cada item. Clicar na linha abre o item para aceitar, marcar como resolvido ou gravar o dono. Dados fictícios.</p>
 
   <!-- ===== A ===== -->
   <section class="variant">
     <header class="vhead"><div><h2>loja-api</h2><p>Números e gráficos no topo, a lista embaixo. A gaveta é o item aberto: dono, estado e as ações.</p></div></header>
     <div class="screen">
       <div class="topbar"><a class="brand" href="#"><span class="logo"></span>Rastro</a><nav class="crumb"><span>Projetos</span><i class="ic i-chev"></i><span>Loja Online</span><i class="ic i-chev"></i><b>loja-api</b></nav><span class="spacer"></span><span class="local" data-tip="O Rastro roda só neste computador. Nada é enviado para a internet" tabindex="0">127.0.0.1:8787</span></div>
-      <div class="page"><div class="explain" role="note"><span class="info">i</span><div>Cada linha da lista é algo que esta pasta usa de terceiros: biblioteca, automação ou configuração. Clique na linha para tratar o item: aceitar, marcar como resolvido, gravar o dono ou ver até onde ele chega.</div></div>
+      <div class="page"><div class="explain" role="note"><span class="info">i</span><div>Cada linha da lista é um item desta pasta. Clique na linha para tratar o item: aceitar, marcar como resolvido ou gravar o dono.</div></div>
         <div class="row between wrap"><div><h1 class="title">loja-api</h1><p class="sub mono">/home/matheus/dev/loja-api</p></div><div class="row wrap"><button class="btn" data-tip="Compara esta análise com a anterior" tabindex="0"><i class="ic i-clock"></i>Comparação</button><button class="btn" data-tip="Mostra a evolução do risco e de que ele é feito" tabindex="0"><i class="ic i-chart"></i>Gráficos</button></div></div>
         <div class="grid g4 k mt">
           <div class="card kpi" data-tip="Itens que ainda precisam de atenção" tabindex="0"><div class="n" style="color:var(--aberto)">7</div><div class="l">Abertos</div></div>
@@ -75,7 +75,7 @@
               <tr><td class="name"><span class="strong">org.springframework.boot:spring-boot-starter-parent</span> <span class="eco" data-tip="Maven: bibliotecas Java (arquivo pom.xml)" tabindex="0">maven</span></td><td class="mono">3.2.4</td><td class="mono">pom.xml:8</td><td class="muted">—</td><td><span class="badge b-aberto" data-tip="Aberto: ainda não foi tratado" tabindex="0">Aberto</span></td><td class="num"><i class="ic i-chev"></i></td></tr>
               <tr class="sel"><td class="name"><span class="strong">org.apache.logging.log4j:log4j-core</span> <span class="eco" data-tip="Maven: bibliotecas Java (arquivo pom.xml)" tabindex="0">maven</span></td><td class="mono">2.19.0</td><td class="mono">pom.xml:42</td><td>Ana</td><td><span class="badge b-aberto" data-tip="Aberto: ainda não foi tratado" tabindex="0">Aberto</span></td><td class="num"><i class="ic i-chev"></i></td></tr>
               <tr><td class="name"><span class="strong">com.fasterxml.jackson.core:jackson-databind</span> <span class="eco" data-tip="Maven: bibliotecas Java (arquivo pom.xml)" tabindex="0">maven</span></td><td class="mono">2.15.3</td><td class="mono">pom.xml:51</td><td class="muted">—</td><td><span class="badge b-aberto" data-tip="Aberto: ainda não foi tratado" tabindex="0">Aberto</span></td><td class="num"><i class="ic i-chev"></i></td></tr>
-              <tr><td class="name"><span class="strong">com.loja:pagamentos-client</span> <span class="eco" data-tip="Maven: bibliotecas Java (arquivo pom.xml)" tabindex="0">maven</span> <span class="badge b-accent nodot" data-tip="Este item vem de outra pasta do mesmo projeto" tabindex="0"><i class="ic i-network" style="width:12px;height:12px"></i>loja-pagamentos</span></td><td class="mono">1.7.2</td><td class="mono">pom.xml:63</td><td>Bruno</td><td><span class="badge b-aberto" data-tip="Aberto: ainda não foi tratado" tabindex="0">Aberto</span></td><td class="num"><i class="ic i-chev"></i></td></tr>
+              <tr><td class="name"><span class="strong">com.loja:pagamentos-client</span> <span class="eco" data-tip="Maven: bibliotecas Java (arquivo pom.xml)" tabindex="0">maven</span></td><td class="mono">1.7.2</td><td class="mono">pom.xml:63</td><td>Bruno</td><td><span class="badge b-aberto" data-tip="Aberto: ainda não foi tratado" tabindex="0">Aberto</span></td><td class="num"><i class="ic i-chev"></i></td></tr>
               <tr><td class="name"><span class="strong">org.apache.maven.plugins:maven-shade-plugin</span> <span class="eco" data-tip="Maven: bibliotecas Java (arquivo pom.xml)" tabindex="0">maven</span></td><td class="mono">3.5.1</td><td class="mono">pom.xml:88</td><td class="muted">—</td><td><span class="badge b-aceito" data-tip="Aceito: a equipe conhece o risco e decidiu manter" tabindex="0">Aceito</span></td><td class="num"><i class="ic i-chev"></i></td></tr>
               <tr><td class="name"><span class="strong">actions/checkout</span> <span class="eco" data-tip="CI: automação que monta e testa o código, por exemplo GitHub Actions" tabindex="0">ci</span></td><td class="mono">v3</td><td class="mono">.github/workflows/build.yml:14</td><td>Ana</td><td><span class="badge b-fechado" data-tip="Fechado: já foi resolvido" tabindex="0">Fechado</span></td><td class="num"><i class="ic i-chev"></i></td></tr>
               <tr><td class="name"><span class="strong">actions/setup-java</span> <span class="eco" data-tip="CI: automação que monta e testa o código, por exemplo GitHub Actions" tabindex="0">ci</span></td><td class="mono">v4</td><td class="mono">.github/workflows/build.yml:17</td><td class="muted">—</td><td><span class="badge b-aberto" data-tip="Aberto: ainda não foi tratado" tabindex="0">Aberto</span></td><td class="num"><i class="ic i-chev"></i></td></tr>
@@ -94,16 +94,6 @@
           </dl>
           <div class="field"><label for="dono">Dono</label><div class="row"><input id="dono" class="input" value="Ana" aria-label="Dono do item"><button class="btn btn-sm" data-tip="Salva a pessoa responsável por este item" tabindex="0">Gravar</button></div></div>
           <div class="col"><button class="btn btn-primary btn-block" data-tip="Marca como resolvido. O item passa para o estado Fechado" tabindex="0"><i class="ic i-check"></i>Marcar como resolvido</button><button class="btn btn-block" data-tip="Marca como risco aceito: a equipe conhece e decidiu manter" tabindex="0">Aceitar</button></div>
-          <div>
-            <h3 style="font-size:19px">Quem alcança<span class="info" data-tip="O que depende deste item e seria afetado por ele" tabindex="0">i</span></h3>
-            <ul class="col" style="list-style:none;padding:0;margin:8px 0 0;gap:6px">
-              <li class="row between"><span>módulo <span class="strong">api-core</span></span><span class="mono muted">api-core/pom.xml:31</span></li>
-              <li class="row between"><span>módulo <span class="strong">api-web</span></span><span class="mono muted">api-web/pom.xml:27</span></li>
-              <li class="row between"><span>job <span class="strong">build</span></span><span class="mono muted">build.yml:22</span></li>
-              <li class="row between"><span>config <span class="strong">docker-compose.yml</span></span><span class="mono muted">:9</span></li>
-            </ul>
-            <button class="btn btn-block mt" data-tip="Mostra o caminho deste item até os arquivos onde ele chega" tabindex="0"><i class="ic i-network"></i>Ver o grafo</button>
-          </div>
         </aside>
         </div>
       </div>

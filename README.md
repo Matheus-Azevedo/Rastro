@@ -1,6 +1,6 @@
 # Rastro
 
-App local que lê a pasta de um projeto e mostra o raio de explosão da cadeia de suprimentos: se um pacote, plugin ou fornecedor for comprometido, quais módulos, jobs de build e arquivos de configuração são alcançados.
+Plataforma local de relatórios. A pessoa cria um projeto, aponta pastas que já estão na máquina e escolhe o relatório. Cada relatório tem a própria leitura, o próprio progresso e o próprio dashboard. O quadro fica na máquina de quem analisa.
 
 O código analisado fica na máquina de quem roda a varredura. O dashboard abre numa janela só do Rastro, em `127.0.0.1`, sem barra de endereço e sem abas.
 

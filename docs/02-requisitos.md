@@ -21,11 +21,11 @@ O mesmo caminho pode entrar em outro projeto. Varrer um não altera o quadro do 
 
 ### RF-004 — Relatório
 
-Dentro do projeto, a pessoa escolhe o relatório. No primeiro corte a lista tem uma opção: o raio de explosão. Outro relatório só aparece depois de especificado com critério e dashboard próprios.
+Dentro do projeto, a pessoa escolhe o relatório. A lista só mostra relatório já especificado, com critério e dashboard próprios.
 
 ### RF-005 — Uma execução, todas as pastas
 
-Ao escolher o raio, a execução lê todas as pastas daquele projeto. No primeiro corte não há varredura de uma pasta só.
+Ao escolher o relatório, a execução lê todas as pastas daquele projeto. No primeiro corte não há varredura de uma pasta só.
 
 ### RF-006 — Progresso
 
@@ -41,25 +41,15 @@ O processo só varre um projeto de cada vez. Um segundo clique, no mesmo projeto
 
 ### RF-009 — O que a varredura lê
 
-Quando existirem, lê manifesto, lockfile, workflow de CI e configuração versionada. Arquivo ausente não é erro. A execução segue com o que encontrou.
+O relatório declara o que lê. Arquivo ausente não é erro. A execução segue com o que encontrou.
 
-Declaração direta é dependência, plugin, parent e ação ou imagem de CI escritos no manifesto ou no workflow. O que o lockfile fixa também entra, ligado à pasta que contém o lockfile.
-
-Configuração vira item quando declara coordenada, imagem ou registro. Ajuste de aplicação sem isso não entra no quadro.
-
-### RF-010 — Raio
-
-O quadro guarda a declaração direta, com arquivo e linha. O dashboard percorre a cadeia. Se o app depende de B e B depende de C, C alcança o app. Módulos na mesma pasta ficam no dashboard dessa pasta.
-
-### RF-011 — Dashboard geral
+### RF-010 — Dashboard geral
 
 Com uma pasta, a análise abre o dashboard dela. Com duas ou mais, cada pasta tem o seu e existe um dashboard geral.
 
-O geral recebe a ligação em que a pasta A declara uma dependência cujo nome é a identidade que a pasta B publica. npm usa o `name` do `package.json`. Maven e Gradle usam `groupId:artifactId` do módulo. Workflow de CI não publica identidade.
+O geral soma os estados dos itens das pastas. Não cria um segundo item nem um segundo estado.
 
-A ligação existe mesmo se as versões forem diferentes. A diferença de versão aparece na aresta. Dependência de terceiro fica só no dashboard da pasta que a declara. O geral não repete o grafo inteiro de cada pasta. O geral soma os estados dos itens das pastas.
-
-### RF-012 — Item
+### RF-011 — Item
 
 Cada item guarda a pasta cadastrada, o ecossistema, o nome, a versão, o arquivo e a linha. A identidade é pasta + ecossistema + nome + arquivo + linha. Duas pastas com o mesmo arquivo e o mesmo pacote são dois itens.
 
@@ -67,17 +57,17 @@ Quando o arquivo inteiro não pode ser lido, o item guarda o caminho e o motivo.
 
 Um item sem arquivo não entra. Um item sem linha só entra no caso da falha do arquivo inteiro.
 
-### RF-013 — Dono e estado
+### RF-012 — Dono e estado
 
 Cada item da pasta tem um dono (texto livre) e um estado: `aberto`, `aceito` ou `fechado`. Aceitar ou fechar acontece no dashboard da pasta. O estado sobrevive à execução seguinte. O geral não tem um segundo estado.
 
-### RF-014 — Comparação
+### RF-013 — Comparação
 
-A comparação é entre as duas últimas execuções terminadas do mesmo projeto e do mesmo relatório. Cada pasta compara com a execução anterior dela: fechou, voltou, permanece. O geral compara as ligações entre pastas nos mesmos três grupos.
+A comparação é entre as duas últimas execuções terminadas do mesmo projeto e do mesmo relatório. Cada pasta compara com a execução anterior dela: fechou, voltou, permanece. O geral compara os estados somados nos mesmos três grupos.
 
 Mudou a versão no mesmo arquivo e linha: o item continua e a versão nova fica registrada na execução.
 
-### RF-015 — Tela inicial
+### RF-014 — Tela inicial
 
 A tela inicial lista os projetos. Abrir um projeto mostra as pastas e a lista de relatórios.
 
@@ -105,7 +95,7 @@ Gravar, varrer, aceitar, fechar e cancelar confirmam com aviso breve. O botão e
 
 ### RNF-006 — Uma transação por execução
 
-Itens e arestas de uma execução entram no banco juntos, quando ela termina. Queda do processo ou cancelamento não deixa essa execução no banco. Varrer de novo não duplica o item. Atualiza o mesmo item pela identidade e preserva o estado.
+Os itens de uma execução entram no banco juntos, quando ela termina. Queda do processo ou cancelamento não deixa essa execução no banco. Varrer de novo não duplica o item. Atualiza o mesmo item pela identidade e preserva o estado.
 
 ### RNF-007 — Migração
 
@@ -117,7 +107,7 @@ Cada linha de log leva o id da execução. O arquivo fica ao lado do SQLite, gir
 
 ### RNF-009 — Identificadores
 
-Cada linha do banco tem um UUID gerado na máquina. A identidade de negócio do item é a do RF-012 e é única. O UUID não a substitui.
+Cada linha do banco tem um UUID gerado na máquina. A identidade de negócio do item é a do RF-011 e é única. O UUID não a substitui.
 
 ### RNF-010 — Janela do aplicativo
 

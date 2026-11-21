@@ -5,7 +5,7 @@
 
 ## Contexto
 
-O quadro precisa de uma tela interativa: lista, filtros, comparação entre varreduras e grafo do pacote. A varredura é Java. A tela precisa abrir com o app, sem um site público.
+O quadro precisa de uma tela interativa: lista, filtros e comparação entre varreduras. A varredura é Java. A tela precisa abrir com o app, sem um site público.
 
 ## Decisão
 

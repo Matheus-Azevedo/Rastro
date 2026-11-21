@@ -34,11 +34,11 @@ O mesmo caminho pode existir em outro projeto.
 | --- | --- |
 | id | UUID. Também vai em cada linha de log dessa execução |
 | projeto | Projeto varrido |
-| relatório | No primeiro corte, `raio` |
+| relatório | Identificador do relatório escolhido. A lista só tem relatório já especificado |
 | instante | UTC, quando terminou |
 | estado | `terminada`. Execução cancelada ou interrompida não é gravada |
 
-Uma execução terminada grava itens e arestas numa transação.
+Uma execução terminada grava os itens numa transação.
 
 ## Item
 
@@ -57,16 +57,6 @@ Uma execução terminada grava itens e arestas numa transação.
 
 O estado mora aqui. Aceitar ou fechar atualiza este registro.
 
-## Declaração e aresta
-
-A declaração direta guarda arquivo e linha na pasta que a escreveu. A aresta do raio liga uma coordenada à que ela alcança, dentro da pasta ou até a identidade publicada por outra pasta do mesmo projeto.
-
-Identidade publicada: `name` do `package.json`, ou `groupId:artifactId` do módulo Maven ou Gradle. CI não publica identidade.
-
-A aresta entre pastas existe mesmo com versões diferentes. A diferença fica registrada na aresta.
-
-Uma aresta sem arquivo e linha não entra. O geral não cria um segundo item nem um segundo estado.
-
 ## Estados
 
 - **Aberto.** Apareceu e ninguém aceitou nem fechou. Inclui o item de falha.
@@ -83,7 +73,7 @@ Lista dos projetos. Criar projeto pede nome e a primeira pasta.
 
 ### Projeto
 
-Pastas cadastradas e a lista de relatórios. No primeiro corte, o raio.
+Pastas cadastradas e a lista de relatórios. A lista começa vazia. Um relatório entra quando tiver critério e dashboard próprios.
 
 ### Progresso
 
@@ -91,11 +81,11 @@ Pasta atual e etapa. Cancelar descarta a execução. Um segundo início, em qual
 
 ### Pasta
 
-Painel com a série e a composição, depois a lista. Clicar na linha abre a gaveta do item, na mesma altura da lista. Nela ficam o dono, aceitar, marcar como resolvido e o caminho até o grafo. Esses três botões têm a mesma largura. Filtro por estado, dono e ecossistema.
+Painel com a série e a composição, depois a lista. Clicar na linha abre a gaveta do item, na mesma altura da lista. Nela ficam o dono, aceitar e marcar como resolvido. Esses botões têm a mesma largura. Filtro por estado, dono e ecossistema.
 
 ### Geral
 
-Só quando o projeto tem duas ou mais pastas. Ligações entre pastas e a soma dos estados. Sem o grafo inteiro de cada pasta.
+Só quando o projeto tem duas ou mais pastas. Soma os estados. Não cria um segundo item nem um segundo estado.
 
 ### Comparação
 
@@ -108,8 +98,7 @@ Leem o quadro da tela em que estão.
 - Risco residual da pasta: itens abertos a cada execução.
 - Composição do que está aberto, por ecossistema.
 - Estado: aberto, aceito, fechado.
-- Grafo da pasta: a cadeia a partir de um item, até o arquivo e a linha.
-- No geral: ligações entre pastas e o total de abertos do projeto.
+- No geral: o total de abertos do projeto.
 
 ## O que não aparece
 

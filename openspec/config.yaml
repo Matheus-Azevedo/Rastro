@@ -2,8 +2,9 @@ schema: spec-driven
 
 context: |
   Projeto: Rastro. App local. Um projeto tem nome único e uma ou mais pastas.
-  O primeiro relatório é o raio de explosão. Uma análise por vez. A execução
-  que termina grava uma transação. O repositório analisado não sai da máquina.
+  Um relatório só entra na lista quando tiver critério e dashboard próprios.
+  Uma análise por vez. A execução que termina grava uma transação. O
+  repositório analisado não sai da máquina.
 
   Repositório único e privado. Caderno em docs/. Código futuro em server/ (Java)
   e web/ (tela). Ainda não há código de aplicação.
@@ -20,7 +21,7 @@ context: |
 
   Stack: Java 21, Spring Boot só em 127.0.0.1, SQLite, JUnit 5.
   Tela: Vite, React, TypeScript, Tailwind, shadcn/ui, Vitest.
-  A regra do raio mora em Java puro, não no componente de tela.
+  A regra do relatório mora em Java puro, não no componente de tela.
   Quadro de teste em memória. O arquivo SQLite do quadro não entra no git.
   Idioma dos artifacts e da UI: português.
   Commits: Conventional Commits, em português. Push só se o usuário pedir.
@@ -58,7 +59,7 @@ rules:
     - Cada cenário WHEN/THEN tem um teste nomeado aqui
   design:
     - Respeitar ADR-001, ADR-002, ADR-003 e ADR-004. Desvio pede outro ADR
-    - Domínio sem arquivo, sem SQL e sem HTTP. Parser só extrai coordenada
+    - Domínio sem arquivo, sem SQL e sem HTTP. Parser só extrai o achado
   tasks:
     - Tarefas pequenas e em sequência
     - Mudança em código inclui teste

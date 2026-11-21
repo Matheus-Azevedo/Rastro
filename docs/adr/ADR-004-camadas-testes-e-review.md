@@ -5,11 +5,11 @@
 
 ## Contexto
 
-O raio e o quadro precisam continuar testáveis sem navegador e sem a pasta real do usuário. A change de código precisa ser conferida contra o cenário antes de arquivar.
+O quadro e a regra do relatório precisam continuar testáveis sem navegador e sem a pasta real do usuário. A change de código precisa ser conferida contra o cenário antes de arquivar.
 
 ## Decisão
 
-1. O servidor separa domínio, aplicação e adaptadores. O domínio não lê arquivo, não grava SQL e não atende HTTP. O parser só extrai coordenada. Um caso de uso por ação da pessoa.
+1. O servidor separa domínio, aplicação e adaptadores. O domínio não lê arquivo, não grava SQL e não atende HTTP. O parser só extrai o achado. Um caso de uso por ação da pessoa.
 2. Identificadores de código em inglês. Texto da tela, docs e commits em português.
 3. Teste de domínio e de parser: JUnit, pasta fixture, sem banco. Teste de integração: o caso de uso com SQLite temporário e pasta fixture, sem porta e sem navegador. Teste da tela: Vitest, para vazio, progresso, erro e dashboard. Sem teste de ponta a ponta no primeiro corte.
 4. Cada cenário WHEN/THEN da spec vira um teste nomeado no `code-spec.md`. Não há percentual mínimo de cobertura. Cenário sem teste não passa no review.

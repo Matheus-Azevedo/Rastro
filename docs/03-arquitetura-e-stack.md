@@ -10,7 +10,7 @@
 pastas do projeto
         │
         ▼
-adaptador parser ──► domínio (raio, função pura)
+adaptador parser ──► domínio (função pura)
         │
         ▼
 caso de uso (varrer, aceitar, fechar, cancelar)
@@ -31,9 +31,9 @@ O navegador não lê a pasta. Quem lê é o processo Java. A API só responde na
 
 | Camada | Responsabilidade |
 | --- | --- |
-| Domínio | Item, aresta, identidade e o cálculo do raio. Sem arquivo, sem SQL, sem HTTP |
+| Domínio | Item, identidade e a regra do relatório. Sem arquivo, sem SQL, sem HTTP |
 | Aplicação | Um caso de uso por ação: criar projeto, varrer, aceitar, fechar, cancelar. Organiza o passo |
-| Adaptadores | Parser, SQLite e HTTP. O parser entrega coordenada. O SQLite grava. O HTTP traduz o pedido |
+| Adaptadores | Parser, SQLite e HTTP. O parser entrega o achado. O SQLite grava. O HTTP traduz o pedido |
 
 O parser não decide estado nem risco. O caso de uso não lê arquivo nem escreve SQL.
 
@@ -57,7 +57,7 @@ Biblioteca nova só entra na change que tiver um requisito para ela. Checkstyle,
 
 ## O que o parser entrega
 
-Coordenada: ecossistema, nome, versão, arquivo, linha, e a declaração direta. O domínio percorre essas declarações. O caso de uso separa a ligação que cruza pastas. Não há um motor de gráfico separado do quadro.
+Achado: ecossistema, nome, versão, arquivo e linha. O caso de uso grava o item. Não há um motor de gráfico separado do quadro.
 
 ## Internet
 

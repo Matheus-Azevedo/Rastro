@@ -1,6 +1,6 @@
 # Instruções do projeto (Rastro)
 
-App local. Lê a pasta de um projeto e mostra o raio de explosão da cadeia de suprimentos.
+Plataforma local de relatórios. Lê pastas de um projeto na máquina de quem analisa. Um relatório só entra na lista quando tiver critério e dashboard próprios.
 
 As decisões estão em `docs/CONVENCOES-APP.md`. Este arquivo não as repete.
 

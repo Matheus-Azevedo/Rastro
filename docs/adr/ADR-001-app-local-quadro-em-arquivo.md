@@ -5,7 +5,7 @@
 
 ## Contexto
 
-O Rastro lê a pasta de qualquer projeto e monta o raio de explosão da cadeia de suprimentos. O conteúdo analisado não pode ir para um serviço de terceiros. O quadro (caminho, dono, estado, histórico) é da máquina de quem analisa.
+O Rastro lê a pasta de qualquer projeto e grava o quadro do relatório escolhido. O conteúdo analisado não pode ir para um serviço de terceiros. O quadro (caminho, dono, estado, histórico) é da máquina de quem analisa.
 
 ## Decisão
 

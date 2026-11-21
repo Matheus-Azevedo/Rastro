@@ -12,36 +12,19 @@
     <a href="index.html">Índice</a><a href="inicio.html">Início</a><a href="projeto.html">Projeto</a><a href="progresso.html">Progresso</a><a href="pasta.html">Pasta</a><a class="on" href="geral.html">Geral</a><a href="comparacao.html">Comparação</a><a href="graficos.html">Gráficos</a>
   </nav>
   <h1>Geral</h1>
-  <p class="lead">Ligações entre as pastas do projeto e a evolução dos itens abertos. A tabela abaixo do gráfico detalha cada ligação. Dados fictícios.</p>
+  <p class="lead">Soma dos estados do projeto e a evolução dos itens abertos. Dados fictícios.</p>
 
   <section class="variant" id="escolha">
-    <header class="vhead"><div><h2>Ligações e série</h2><p>O grafo mostra quem usa o que outra pasta fornece. A série mostra se o total de abertos está caindo. A tabela detalha cada ligação.</p></div></header>
+    <header class="vhead"><div><h2>Estados e série</h2><p>Os números somam as pastas. A série mostra se o total de abertos está caindo.</p></div></header>
     <div class="screen">
       <div class="topbar"><a class="brand" href="#"><span class="logo"></span>Rastro</a><nav class="crumb"><span>Projetos</span><i class="ic i-chev"></i><span>Loja Online</span><i class="ic i-chev"></i><b>Geral</b></nav><span class="spacer"></span><span class="local" data-tip="O Rastro roda só neste computador. Nada é enviado para a internet" tabindex="0">127.0.0.1:8787</span></div>
-      <div class="page"><div class="explain" role="note"><span class="info">i</span><div>A seta liga quem usa a quem fornece. Em âmbar, a versão usada é mais antiga que a atual. A linha mostra o total de itens abertos do projeto a cada análise. Ela desce de 38 para 23. O que fechou, voltou ou permanece está na comparação.</div></div>
-        <div><h1 class="title">Geral · Loja Online</h1><p class="sub">4 pastas · 3 ligações · análise de 19 nov, 14:32</p></div>
+      <div class="page"><div class="explain" role="note"><span class="info">i</span><div>Os números somam os itens de todas as pastas. A linha mostra o total de itens abertos do projeto a cada análise. Ela desce de 38 para 23. O que fechou, voltou ou permanece está na comparação.</div></div>
+        <div><h1 class="title">Geral · Loja Online</h1><p class="sub">4 pastas · análise de 19 nov, 14:32</p></div>
         <div class="grid g3 mt">
           <div class="card kpi" data-tip="Itens que ainda precisam de atenção" tabindex="0"><div class="n" style="color:var(--aberto)">23</div><div class="l">Abertos</div></div>
           <div class="card kpi" data-tip="Itens que a equipe decidiu manter, conhecendo o risco" tabindex="0"><div class="n">3</div><div class="l">Aceitos</div></div>
           <div class="card kpi" data-tip="Itens já resolvidos" tabindex="0"><div class="n" style="color:var(--fechado)">7</div><div class="l">Fechados</div></div>
         </div>
-        <section class="card chart mt">
-          <h3>Ligações entre pastas<span class="info" data-tip="Quando uma pasta usa algo que outra pasta do projeto fornece" tabindex="0">i</span></h3><p class="cap">A seta sai de quem usa e chega em quem fornece</p>
-          <svg viewBox="0 0 640 270" width="100%" role="img" aria-label="loja-api usa pagamentos-client, fornecido por loja-pagamentos, na versão 1.7.2 enquanto a atual é 1.8.0. loja-web usa @loja/ui e @loja/tokens, fornecidos por loja-ui." class="chart" style="margin-top:8px"><title>loja-api usa pagamentos-client 1.7.2 e loja-pagamentos fornece 1.8.0. loja-web usa @loja/ui ^2.3.0 e loja-ui fornece 2.4.1.</title>
-            <defs><marker id="gs" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 10 5 0 10z" fill="#b45309"/></marker></defs>
-            <rect class="nd" x="20" y="30" width="170" height="64" rx="8"/><text class="nt" x="34" y="56">loja-api</text><text class="ns" x="34" y="74">maven · 7 abertos</text>
-            <rect class="nd" x="450" y="30" width="170" height="64" rx="8"/><text class="nt" x="464" y="56">loja-pagamentos</text><text class="ns" x="464" y="74">maven · 3 abertos</text>
-            <rect class="nd" x="20" y="170" width="170" height="64" rx="8"/><text class="nt" x="34" y="196">loja-web</text><text class="ns" x="34" y="214">npm · 11 abertos</text>
-            <rect class="nd" x="450" y="170" width="170" height="64" rx="8"/><text class="nt" x="464" y="196">loja-ui</text><text class="ns" x="464" y="214">npm · 2 abertos</text>
-            <path class="ed warn" d="M190 62H448" marker-end="url(#gs)"/>
-            <text class="lb" x="320" y="50" text-anchor="middle">com.loja:pagamentos-client</text>
-            <text class="lb warn" x="320" y="82" text-anchor="middle">usa 1.7.2 · atual 1.8.0</text>
-            <path class="ed warn" d="M190 202H448" marker-end="url(#gs)"/>
-            <text class="lb" x="320" y="190" text-anchor="middle">@loja/ui · @loja/tokens</text>
-            <text class="lb warn" x="320" y="222" text-anchor="middle">usa ^2.3.0 · atual 2.4.1</text>
-            <text class="lb" x="320" y="256" text-anchor="middle">2 ligações entre loja-web e loja-ui</text>
-          </svg>
-        </section>
         <section class="card chart mt">
           <h3>Itens abertos no projeto por execução<span class="info" data-tip="Soma dos itens abertos de todas as pastas, a cada análise. O eixo começa em zero para a queda aparecer na proporção real" tabindex="0">i</span></h3><p class="cap">Soma das 4 pastas · 6 execuções · eixo de 0 a 40</p>
           <svg viewBox="0 0 800 267" width="100%" role="img" aria-label="Itens abertos no projeto: 38, 35, 33, 30, 26, 23" class="chart" style="margin-top:8px"><title>Itens abertos no projeto: 38 em 12 nov, 35 em 14 nov, 33 em 15 nov, 30 em 17 nov, 26 em 18 nov e 23 em 19 nov.</title>
@@ -55,17 +38,6 @@
             <text x="14" y="100" transform="rotate(-90 14 100)" text-anchor="middle">Itens abertos</text>
           </svg>
         </section>
-        <h3 style="margin-top:24px;font-size:21px">Detalhe de cada ligação<span class="info" data-tip="Arquivo, linha e versões de cada ligação entre pastas" tabindex="0">i</span></h3>
-        <div class="card flush scroll mt">
-          <table class="tbl">
-            <thead><tr><th data-tip="Quem usa algo e de qual pasta isso vem" tabindex="0">Quem usa → de quem</th><th data-tip="Biblioteca, automação ou configuração que o código usa de terceiros" tabindex="0">Item</th><th data-tip="Arquivo e linha onde o item é usado" tabindex="0">Onde está</th><th data-tip="Versão que a pasta usa hoje" tabindex="0">Versão usada</th><th data-tip="Versão mais recente disponível na outra pasta" tabindex="0">Versão atual</th><th data-tip="Se a versão usada está igual à disponível" tabindex="0">Diferença</th></tr></thead>
-            <tbody>
-              <tr><td class="name"><span class="strong">loja-api</span> <i class="ic i-arrow" style="width:12px;height:12px"></i> loja-pagamentos</td><td class="mono">com.loja:pagamentos-client</td><td class="mono">pom.xml:63</td><td class="mono">1.7.2</td><td class="mono">1.8.0</td><td><span class="badge b-aberto" data-tip="Desatualizada: esta pasta usa uma versão mais antiga do que a disponível" tabindex="0">Desatualizada</span></td></tr>
-              <tr><td class="name"><span class="strong">loja-web</span> <i class="ic i-arrow" style="width:12px;height:12px"></i> loja-ui</td><td class="mono">@loja/ui</td><td class="mono">package.json:18</td><td class="mono">^2.3.0</td><td class="mono">2.4.1</td><td><span class="badge b-aberto" data-tip="Desatualizada: esta pasta usa uma versão mais antiga do que a disponível" tabindex="0">Desatualizada</span></td></tr>
-              <tr><td class="name"><span class="strong">loja-web</span> <i class="ic i-arrow" style="width:12px;height:12px"></i> loja-ui</td><td class="mono">@loja/tokens</td><td class="mono">package.json:19</td><td class="mono">^1.2.0</td><td class="mono">1.2.0</td><td><span class="badge b-fechado" data-tip="Igual: a versão usada é a mesma que está disponível" tabindex="0">Igual</span></td></tr>
-            </tbody>
-          </table>
-        </div>
       </div>
     </div>
   </section>
