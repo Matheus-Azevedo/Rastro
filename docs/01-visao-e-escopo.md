@@ -1,6 +1,6 @@
 # Visão e escopo
 
-**Data:** 2026-11-19  
+**Data:** 2026-11-21  
 **Estado:** aceite para o primeiro corte
 
 ## Por que o app existe
@@ -15,7 +15,7 @@ Uma pessoa, nesta máquina, sem conta. Ela cria um projeto, aponta as pastas que
 
 - Guarda projetos. Cada projeto tem nome único nesta máquina e uma ou mais pastas locais.
 - Oferece relatórios. Cada relatório é um agent, com a própria varredura, o próprio progresso e o próprio dashboard.
-- O primeiro bloco é a revisão de código: sete relatórios na lista. Só a auditoria conjunta pode ser executada. Os outros ficam visíveis e desabilitados. Detalhe em [06](06-relatorios-revisao-de-codigo.md).
+- O primeiro bloco é a revisão de código: sete relatórios na lista. Só a auditoria conjunta pode ser executada. Os outros ficam visíveis e desabilitados. Cada relatório tem o próprio modelo e a própria temperatura. A chave se cadastra na tela Modelos, separada do relatório. Detalhe em [06](06-relatorios-revisao-de-codigo.md) e [05](05-plataforma-de-agents.md).
 - Com uma pasta, abre os achados dela. Com duas ou mais, abre um dashboard por pasta e um geral.
 - O geral traz a direção (por onde começar no bloco) e a lista de achados. Não cria um segundo achado.
 
@@ -25,6 +25,7 @@ Uma pessoa, nesta máquina, sem conta. Ela cria um projeto, aponta as pastas que
 - Acrescentar e retirar pasta. Retirar tira a pasta das próximas execuções e preserva as antigas.
 - A mesma pasta pode estar em dois projetos. Cada um guarda as próprias execuções.
 - Escolher a auditoria conjunta e varrer todas as pastas do projeto num clique. O achado guarda a pasta e a qual dos seis relatórios pertence.
+- Em cada relatório, escolher um modelo já cadastrado e a temperatura. Cadastrar a chave na tela Modelos. O agent não escolhe modelo.
 - Mostrar progresso por pasta e por etapa. Cancelar descarta o que já foi lido.
 - Uma análise por vez neste processo.
 - Comparar as duas últimas execuções terminadas da auditoria conjunta: entrou, saiu, permanece.

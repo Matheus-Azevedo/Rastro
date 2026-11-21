@@ -1,6 +1,6 @@
 # Plataforma de agents
 
-**Data:** 2026-11-20  
+**Data:** 2026-11-21  
 **Estado:** fechado nesta conversa. O bloco de revisão de código usa estas capacidades: [06](06-relatorios-revisao-de-codigo.md).
 
 ## O que o Rastro passa a ser
@@ -31,7 +31,7 @@ Cada capacidade declara a própria lista. A plataforma recusa o resto. A execuç
 
 ## Qual LLM
 
-A plataforma aceita mais de um modelo. Na tela de relatórios, cada relatório tem configuração própria. Nela a pessoa escolhe a LLM e os parâmetros que esse modelo expõe, entre eles a temperatura. O agent não escolhe modelo nem parâmetro.
+A plataforma aceita mais de um modelo. Na lista de relatórios, cada um tem o botão Modelo, habilitado ou não. Nele a pessoa escolhe a LLM já cadastrada e os parâmetros que esse modelo expõe, entre eles a temperatura. O agent não escolhe modelo nem parâmetro.
 
 O padrão de temperatura numa capacidade de extração é 0. A pessoa pode alterar. Modelo, parâmetros e temperatura usados ficam registrados na execução. A comparação entre execuções mostra quando algum deles mudou.
 
@@ -59,7 +59,7 @@ Sub-agent de um dos seis fica na capacidade da auditoria. Ler arquivo e validar 
 
 ## Cadastro das chaves
 
-A pessoa cadastra chaves e credenciais. A tela desse cadastro é separada da configuração do relatório. O relatório só escolhe entre modelos cuja credencial já está salva e que aceitem chamada de ferramenta e resposta no formato da capacidade.
+A pessoa cadastra chaves e credenciais na tela Modelos. Ela é separada do botão Modelo do relatório. O relatório só escolhe entre modelos cuja credencial já está salva e que aceitem chamada de ferramenta e resposta no formato da capacidade. A temperatura não entra nessa tela.
 
 ## Troca de LLM
 

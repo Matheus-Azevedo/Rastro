@@ -1,6 +1,6 @@
 # Modelo do quadro e dashboard
 
-**Data:** 2026-11-19  
+**Data:** 2026-11-21  
 **Estado:** primeiro corte
 
 O quadro é um arquivo SQLite na máquina. Não vai para o git. Há um arquivo por máquina, com todos os projetos.
@@ -71,7 +71,7 @@ Lista dos projetos. Criar projeto pede nome e a primeira pasta.
 
 ### Projeto
 
-Pastas cadastradas e a lista dos sete relatórios. Só a auditoria conjunta aceita o clique. O resumo é a contagem por risco da última execução.
+Pastas cadastradas e, sob Análises, o bloco Revisão de código. Um clique abre ou recolhe a lista. Os sete relatórios são numerados na ordem da lista: 1 auditoria conjunta, 2 nunca confie no cliente, 3 race condition, 4 idempotência, 5 separação de responsabilidades, 6 teste de integração, 7 padrão de código. Esse número é o lugar na lista, não a ordem em que a auditoria percorre os seis. Só a auditoria conjunta aceita o clique de analisar. Cada relatório, habilitado ou não, tem o botão do próprio modelo: a pessoa escolhe um modelo já cadastrado e a temperatura. O agent não escolhe. O resumo é a contagem por risco da última execução.
 
 ### Progresso
 
@@ -89,12 +89,16 @@ Só quando o projeto tem duas ou mais pastas. A direção (qual dos seis olhar p
 
 As duas últimas execuções terminadas da auditoria conjunta. Por pasta, e no geral: entrou, saiu, permanece.
 
+### Modelos
+
+Tela separada da configuração do relatório. Cadastra fornecedor, nome do modelo e chave. A chave não volta a aparecer. A temperatura não entra aqui.
+
 ### Gráficos
 
-Leem o quadro da tela em que estão.
+São os gráficos da auditoria conjunta. Abrem a partir do resultado e leem o quadro dessa execução. O geral não desenha gráfico: mostra a direção e a lista.
 
 - Contagem por risco: alto, médio, baixo.
-- Contagem por relatório do bloco.
+- Contagem por relatório do bloco: quantos achados cada um dos seis produziu.
 - O número só aparece com a lista de achados atrás.
 
 ## O que não aparece

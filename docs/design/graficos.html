@@ -9,16 +9,16 @@
 <body>
 <main class="sheet">
   <nav class="mocknav" aria-label="Telas">
-    <a href="index.html">Índice</a><a href="inicio.html">Início</a><a href="projeto.html">Projeto</a><a href="progresso.html">Progresso</a><a href="pasta.html">Pasta</a><a href="geral.html">Geral</a><a href="comparacao.html">Comparação</a><a class="on" href="graficos.html">Gráficos</a>
+    <a href="index.html">Índice</a><a href="inicio.html">Início</a><a href="projeto.html">Projeto</a><a href="progresso.html">Progresso</a><a href="pasta.html">Pasta</a><a href="geral.html">Geral</a><a href="comparacao.html">Comparação</a><a class="on" href="graficos.html">Gráficos</a><a href="modelos.html">Modelos</a>
   </nav>
   <h1>Gráficos</h1>
-  <p class="lead">Contagem dos achados da auditoria conjunta, por risco e por relatório do bloco. O número tem a lista atrás. Dados fictícios.</p>
+  <p class="lead">Contagens da auditoria conjunta: por risco e por qual dos seis produziu o achado. O número abre a lista. Não é plano de correção. Dados fictícios.</p>
 
   <section class="variant" id="a">
-    <header class="vhead"><div><h2>Contagens</h2><p>As colunas mostram de onde vem o risco. O eixo começa em zero.</p></div></header>
+    <header class="vhead"><div><h2>Contagens</h2><p>Uma conta o alcance. A outra conta qual dos seis produziu o achado, na ordem em que a auditoria percorre. O eixo começa em zero.</p></div></header>
     <div class="screen">
       <div class="topbar"><a class="brand" href="#"><span class="logo"></span>Rastro</a><nav class="crumb"><span>Projetos</span><i class="ic i-chev"></i><span>Loja Online</span><i class="ic i-chev"></i><b>Gráficos</b></nav><span class="spacer"></span><span class="local" data-tip="O Rastro roda só neste computador. Nada é enviado para a internet" tabindex="0">127.0.0.1:8787</span></div>
-      <div class="page"><div class="explain" role="note"><span class="info">i</span><div>Conta os achados da última auditoria. Alto, médio e baixo são o alcance. As outras colunas dizem qual dos seis relatórios produziu o achado.</div></div>
+      <div class="page"><div class="explain" role="note"><span class="info">i</span><div>Conta os achados da última auditoria conjunta. Alto é o que o usuário consegue provocar. Médio depende de mais um passo. Baixo tem alcance pequeno. A outra conta diz qual dos seis produziu o achado. O número só aparece com a lista atrás.</div></div>
         <div><h1 class="title">Gráficos · Loja Online</h1><p class="sub">Auditoria de 19 nov, 14:32 · 12 achados</p></div>
         <div class="grid g2 mt">
           <section class="card chart">
@@ -35,13 +35,13 @@
           </section>
           <section class="card chart">
             <h3>Por relatório<span class="info" data-tip="Quantos achados cada um dos seis produziu" tabindex="0">i</span></h3><p class="cap">A lista de achados abre por baixo do número</p>
-            <svg viewBox="0 0 360 240" width="100%" role="img" aria-label="Por relatório: cliente 5, corrida 3, idempotência 2, testes 1, separação 1, padrão 0" class="chart" style="margin-top:8px"><title>Por relatório: cliente 5, corrida 3, idempotência 2, testes 1, separação 1, padrão 0</title>
+            <svg viewBox="0 0 360 240" width="100%" role="img" aria-label="Por relatório, na ordem da auditoria: testes 1, cliente 5, corrida 3, idempotência 2, separação 1, padrão 0" class="chart" style="margin-top:8px"><title>Por relatório, na ordem da auditoria: testes 1, cliente 5, corrida 3, idempotência 2, separação 1, padrão 0</title>
               <line class="axis" x1="90" x2="90" y1="16" y2="200"/>
-              <text x="16" y="36">cliente</text><text x="16" y="66">corrida</text><text x="16" y="96">idempot.</text><text x="16" y="126">testes</text><text x="16" y="156">separação</text><text x="16" y="186">padrão</text>
-              <rect x="90" y="22" width="150" height="16" rx="3" style="fill:var(--fg)"/><text class="val" x="246" y="35">5</text>
-              <rect x="90" y="52" width="90" height="16" rx="3" style="fill:var(--fg)"/><text class="val" x="186" y="65">3</text>
-              <rect x="90" y="82" width="60" height="16" rx="3" style="fill:var(--fg)"/><text class="val" x="156" y="95">2</text>
-              <rect x="90" y="112" width="30" height="16" rx="3" style="fill:var(--fg)"/><text class="val" x="126" y="125">1</text>
+              <text x="16" y="36">testes</text><text x="16" y="66">cliente</text><text x="16" y="96">corrida</text><text x="16" y="126">idempot.</text><text x="16" y="156">separação</text><text x="16" y="186">padrão</text>
+              <rect x="90" y="22" width="30" height="16" rx="3" style="fill:var(--fg)"/><text class="val" x="126" y="35">1</text>
+              <rect x="90" y="52" width="150" height="16" rx="3" style="fill:var(--fg)"/><text class="val" x="246" y="65">5</text>
+              <rect x="90" y="82" width="90" height="16" rx="3" style="fill:var(--fg)"/><text class="val" x="186" y="95">3</text>
+              <rect x="90" y="112" width="60" height="16" rx="3" style="fill:var(--fg)"/><text class="val" x="156" y="125">2</text>
               <rect x="90" y="142" width="30" height="16" rx="3" style="fill:var(--fg)"/><text class="val" x="126" y="155">1</text>
               <text class="val" x="96" y="185">0</text>
               <text x="180" y="222" text-anchor="middle">Achados</text>

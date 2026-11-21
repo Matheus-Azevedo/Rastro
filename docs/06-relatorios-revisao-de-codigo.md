@@ -5,7 +5,7 @@
 
 Este bloco tem sete relatórios. Seis olham um tipo de problema. A auditoria conjunta é o diagnóstico de saúde do bloco: num clique, percorre as regras dos seis e aponta por onde começar. Cada um é um agent. A plataforma chama o agent raiz da capacidade. O agent aplica as regras deste arquivo e grava o achado. Não altera o repositório analisado.
 
-A lista mostra os sete. Só a **auditoria conjunta** aceita o clique de analisar. Os outros aparecem com a pergunta, o botão desabilitado e o motivo.
+Na tela do projeto, os sete ficam numa sublista numerada do bloco Revisão de código, sob Análises. Um clique no bloco abre ou recolhe a lista. A numeração segue a ordem da lista, com a auditoria conjunta em 1. Esse número não é a ordem da varredura. Só a **auditoria conjunta** aceita o clique de analisar. Os outros aparecem com a pergunta, o botão desabilitado e o motivo. Cada relatório tem o botão Modelo. A chave se cadastra na tela Modelos.
 
 Uma execução lê todas as pastas do projeto. O achado guarda a pasta, o arquivo e a linha. Arquivo ausente não é erro. Linha que o validador não encontra no disco não entra no quadro.
 

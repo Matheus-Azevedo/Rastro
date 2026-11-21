@@ -9,7 +9,7 @@
 <body>
 <main class="sheet">
   <nav class="mocknav" aria-label="Telas">
-    <a href="index.html">Índice</a><a class="on" href="inicio.html">Início</a><a href="projeto.html">Projeto</a><a href="progresso.html">Progresso</a><a href="pasta.html">Pasta</a><a href="geral.html">Geral</a><a href="comparacao.html">Comparação</a><a href="graficos.html">Gráficos</a>
+    <a href="index.html">Índice</a><a class="on" href="inicio.html">Início</a><a href="projeto.html">Projeto</a><a href="progresso.html">Progresso</a><a href="pasta.html">Pasta</a><a href="geral.html">Geral</a><a href="comparacao.html">Comparação</a><a href="graficos.html">Gráficos</a><a href="modelos.html">Modelos</a>
   </nav>
   <h1>Início</h1>
   <p class="lead">Lista dos projetos desta máquina. O diálogo de criar e a tela vazia são estados da mesma tela. Dados fictícios.</p>
@@ -19,7 +19,7 @@
     <header class="vhead"><div><h2>Projetos</h2><p>A lista desta máquina. O número de achados altos fica escrito na linha.</p></div></header>
     <div class="screen">
       <div class="topbar"><a class="brand" href="#"><span class="logo"></span>Rastro</a><nav class="crumb"><b>Projetos</b></nav><span class="spacer"></span><span class="local" data-tip="O Rastro roda só neste computador. Nada é enviado para a internet" tabindex="0">127.0.0.1:8787</span></div>
-      <div class="page"><div class="explain" role="note"><span class="info">i</span><div>Cada projeto reúne pastas de código. O Rastro lê essas pastas neste computador e abre o relatório escolhido.</div></div>
+      <div class="page"><div class="explain" role="note"><span class="info">i</span><div>Cada projeto reúne pastas de código nesta máquina. A auditoria conjunta lê essas pastas e mostra a saúde do bloco: a regra que quebrou, o risco e por onde começar.</div></div>
         <div class="row between wrap">
           <div><h1 class="title">Projetos</h1><p class="sub">3 projetos nesta máquina</p></div>
           <button class="btn btn-primary" data-tip="Cria um projeto: um nome e a primeira pasta de código" tabindex="0"><i class="ic i-plus"></i>Novo projeto</button>
@@ -42,7 +42,7 @@
     <header class="vhead"><div><h2>Novo projeto</h2><p>O mesmo lista, com o diálogo aberto por cima.</p></div></header>
     <div class="screen">
       <div class="topbar"><a class="brand" href="#"><span class="logo"></span>Rastro</a><nav class="crumb"><b>Projetos</b></nav><span class="spacer"></span><span class="local" data-tip="O Rastro roda só neste computador. Nada é enviado para a internet" tabindex="0">127.0.0.1:8787</span></div>
-      <div class="page"><div class="explain" role="note"><span class="info">i</span><div>Cada projeto reúne pastas de código. O Rastro lê essas pastas neste computador e abre o relatório escolhido.</div></div>
+      <div class="page"><div class="explain" role="note"><span class="info">i</span><div>Cada projeto reúne pastas de código nesta máquina. A auditoria conjunta lê essas pastas e mostra a saúde do bloco: a regra que quebrou, o risco e por onde começar.</div></div>
         <div class="row between wrap">
           <div><h1 class="title">Projetos</h1><p class="sub">3 projetos nesta máquina</p></div>
           <button class="btn btn-primary" data-tip="Cria um projeto: um nome e a primeira pasta de código" tabindex="0"><i class="ic i-plus"></i>Novo projeto</button>
@@ -80,8 +80,8 @@
             <p class="sub" style="max-width:48ch">O Rastro lê pastas que já estão nesta máquina. Nada sai daqui.</p>
             <ol class="col" style="gap:10px; padding:0; margin:16px 0 0; list-style:none">
               <li class="row start"><span class="tag" style="width:32px;height:32px;font-size:19px">1</span><div><span class="strong">Dê um nome e aponte a primeira pasta</span></div></li>
-              <li class="row start"><span class="tag" style="width:32px;height:32px;font-size:19px;background:#a1a1aa">2</span><div class="muted">Escolha o relatório</div></li>
-              <li class="row start"><span class="tag" style="width:32px;height:32px;font-size:19px;background:#a1a1aa">3</span><div class="muted">Veja o resultado</div></li>
+              <li class="row start"><span class="tag" style="width:32px;height:32px;font-size:19px;background:#a1a1aa">2</span><div class="muted">Rode a auditoria conjunta</div></li>
+              <li class="row start"><span class="tag" style="width:32px;height:32px;font-size:19px;background:#a1a1aa">3</span><div class="muted">Veja a saúde e por onde começar</div></li>
             </ol>
           </div>
           <form class="card col" style="gap:14px" aria-label="Novo projeto">

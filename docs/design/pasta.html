@@ -9,16 +9,16 @@
 <body>
 <main class="sheet">
   <nav class="mocknav" aria-label="Telas">
-    <a href="index.html">Índice</a><a href="inicio.html">Início</a><a href="projeto.html">Projeto</a><a href="progresso.html">Progresso</a><a class="on" href="pasta.html">Pasta</a><a href="geral.html">Geral</a><a href="comparacao.html">Comparação</a><a href="graficos.html">Gráficos</a>
+    <a href="index.html">Índice</a><a href="inicio.html">Início</a><a href="projeto.html">Projeto</a><a href="progresso.html">Progresso</a><a class="on" href="pasta.html">Pasta</a><a href="geral.html">Geral</a><a href="comparacao.html">Comparação</a><a href="graficos.html">Gráficos</a><a href="modelos.html">Modelos</a>
   </nav>
   <h1>Pasta</h1>
-  <p class="lead">Achados da auditoria conjunta nesta pasta. Clicar na linha abre a regra, o risco e o lugar. Dados fictícios.</p>
+  <p class="lead">Achados da auditoria conjunta nesta pasta: a regra em uma frase, qual dos seis, o risco, o arquivo e a linha. Sem plano de correção. Dados fictícios.</p>
 
   <section class="variant">
-    <header class="vhead"><div><h2>loja-api</h2><p>Contagem por risco e a lista. A gaveta é o achado aberto.</p></div></header>
+    <header class="vhead"><div><h2>loja-api</h2><p>A contagem é desta pasta. A gaveta repete a regra, o risco, qual dos seis, o arquivo e a linha.</p></div></header>
     <div class="screen">
       <div class="topbar"><a class="brand" href="#"><span class="logo"></span>Rastro</a><nav class="crumb"><span>Projetos</span><i class="ic i-chev"></i><span>Loja Online</span><i class="ic i-chev"></i><b>loja-api</b></nav><span class="spacer"></span><span class="local" data-tip="O Rastro roda só neste computador. Nada é enviado para a internet" tabindex="0">127.0.0.1:8787</span></div>
-      <div class="page"><div class="explain" role="note"><span class="info">i</span><div>Cada linha é uma regra que esta pasta quebrou na auditoria conjunta. O risco diz o alcance. Clique na linha para ver o arquivo e a linha.</div></div>
+      <div class="page"><div class="explain" role="note"><span class="info">i</span><div>Cada linha é um achado desta pasta na auditoria conjunta. A regra é uma frase. O risco diz o alcance. O arquivo que não pôde ser lido entra com o caminho e o motivo, sem linha. Não há plano de correção.</div></div>
         <div class="row between wrap"><div><h1 class="title">loja-api</h1><p class="sub mono">/home/matheus/dev/loja-api</p></div><div class="row wrap"><button class="btn" data-tip="Compara esta análise com a anterior" tabindex="0"><i class="ic i-clock"></i>Comparação</button><button class="btn" data-tip="Mostra a contagem por risco e por relatório do bloco" tabindex="0"><i class="ic i-chart"></i>Gráficos</button></div></div>
         <div class="grid g4 k mt">
           <div class="card kpi" data-tip="Achados de risco alto" tabindex="0"><div class="n">2</div><div class="l">Alto</div></div>
@@ -32,17 +32,18 @@
           <table class="tbl">
             <thead><tr><th data-tip="Regra que o código quebrou" tabindex="0">Regra</th><th data-tip="Qual dos seis relatórios do bloco" tabindex="0">Relatório</th><th data-tip="Alto, médio ou baixo" tabindex="0">Risco</th><th data-tip="Arquivo e linha" tabindex="0">Onde está</th><th></th></tr></thead>
             <tbody>
-              <tr class="sel"><td class="name"><span class="strong">Preço calculado só no navegador</span></td><td>Nunca confie no cliente</td><td><span class="badge b-aberto" data-tip="Alto: o usuário consegue provocar o efeito" tabindex="0">Alto</span></td><td class="mono">src/checkout.ts:40</td><td class="num"><i class="ic i-chev"></i></td></tr>
-              <tr><td class="name"><span class="strong">Chave secreta em variável do front</span></td><td>Nunca confie no cliente</td><td><span class="badge b-aberto" data-tip="Alto: o usuário consegue provocar o efeito" tabindex="0">Alto</span></td><td class="mono">src/client.ts:8</td><td class="num"><i class="ic i-chev"></i></td></tr>
-              <tr><td class="name"><span class="strong">Estoque lê e só depois grava</span></td><td>Race condition</td><td><span class="badge b-falha" data-tip="Médio: o abuso depende de mais um passo" tabindex="0">Médio</span></td><td class="mono">src/estoque.ts:22</td><td class="num"><i class="ic i-chev"></i></td></tr>
-              <tr><td class="name"><span class="strong">Checkout sem teste na rota</span></td><td>Teste de integração</td><td><span class="badge b-aceito" data-tip="Baixo: alcance pequeno" tabindex="0">Baixo</span></td><td class="mono">src/checkout.ts:1</td><td class="num"><i class="ic i-chev"></i></td></tr>
+              <tr class="sel"><td class="name"><span class="strong">O preço é calculado no navegador e o servidor aceita o valor enviado.</span></td><td>Nunca confie no cliente</td><td><span class="badge b-aberto" data-tip="Alto: o usuário consegue provocar dado, permissão ou efeito" tabindex="0">Alto</span></td><td class="mono">src/checkout.ts:40</td><td class="num"><i class="ic i-chev"></i></td></tr>
+              <tr><td class="name"><span class="strong">Uma chave secreta vai para o navegador em variável do front.</span></td><td>Nunca confie no cliente</td><td><span class="badge b-aberto" data-tip="Alto: o usuário consegue provocar dado, permissão ou efeito" tabindex="0">Alto</span></td><td class="mono">src/client.ts:8</td><td class="num"><i class="ic i-chev"></i></td></tr>
+              <tr><td class="name"><span class="strong">O estoque lê a quantidade, decide e só depois grava.</span></td><td>Race condition</td><td><span class="badge b-falha" data-tip="Médio: a regra quebrada existe, e o abuso depende de mais um passo" tabindex="0">Médio</span></td><td class="mono">src/estoque.ts:22</td><td class="num"><i class="ic i-chev"></i></td></tr>
+              <tr><td class="name"><span class="strong">O nome da função não segue a convenção que o repositório já escreveu.</span></td><td>Padrão de código</td><td><span class="badge b-aceito" data-tip="Baixo: a regra quebrada está no código, com alcance pequeno" tabindex="0">Baixo</span></td><td class="mono">src/checkout.ts:12</td><td class="num"><i class="ic i-chev"></i></td></tr>
               <tr><td class="name"><span class="strong">legacy/pom.xml</span><div class="sub">XML malformado. A análise segue sem ele.</div></td><td class="muted">—</td><td><span class="badge b-falha" data-tip="O arquivo inteiro não pôde ser lido" tabindex="0">Não lido</span></td><td class="mono">legacy/pom.xml</td><td class="num"><i class="ic i-chev"></i></td></tr>
             </tbody>
           </table>
         </div>
         <aside class="drawer col" aria-label="Achado selecionado">
-          <div class="row between"><div><h3 style="font-size:21px">Preço calculado só no navegador</h3><span class="badge b-aberto" data-tip="Alto: o usuário consegue provocar o efeito" tabindex="0">Alto</span></div><button class="btn btn-sm" aria-label="Fechar gaveta" data-tip="Fecha a gaveta e volta para a lista" tabindex="0"><i class="ic i-x"></i></button></div>
+          <div class="row between"><div><h3 style="font-size:21px">O preço é calculado no navegador e o servidor aceita o valor enviado.</h3><span class="badge b-aberto" data-tip="Alto: o usuário consegue provocar dado, permissão ou efeito" tabindex="0">Alto</span></div><button class="btn btn-sm" aria-label="Fechar gaveta" data-tip="Fecha a gaveta e volta para a lista" tabindex="0"><i class="ic i-x"></i></button></div>
           <dl class="dl">
+            <dt>Regra</dt><dd>O preço é calculado no navegador e o servidor aceita o valor enviado.</dd>
             <dt>Relatório</dt><dd>Nunca confie no cliente</dd>
             <dt>Onde está</dt><dd class="mono">src/checkout.ts:40</dd>
             <dt>Pasta</dt><dd class="mono">loja-api</dd>

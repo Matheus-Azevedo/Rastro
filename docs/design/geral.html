@@ -9,18 +9,18 @@
 <body>
 <main class="sheet">
   <nav class="mocknav" aria-label="Telas">
-    <a href="index.html">Índice</a><a href="inicio.html">Início</a><a href="projeto.html">Projeto</a><a href="progresso.html">Progresso</a><a href="pasta.html">Pasta</a><a class="on" href="geral.html">Geral</a><a href="comparacao.html">Comparação</a><a href="graficos.html">Gráficos</a>
+    <a href="index.html">Índice</a><a href="inicio.html">Início</a><a href="projeto.html">Projeto</a><a href="progresso.html">Progresso</a><a href="pasta.html">Pasta</a><a class="on" href="geral.html">Geral</a><a href="comparacao.html">Comparação</a><a href="graficos.html">Gráficos</a><a href="modelos.html">Modelos</a>
   </nav>
   <h1>Geral</h1>
-  <p class="lead">Direção da auditoria conjunta e os achados das pastas. Dados fictícios.</p>
+  <p class="lead">A resposta da auditoria conjunta quando há mais de uma pasta: qual relatório olhar primeiro e os achados do projeto. Sem plano de correção. Dados fictícios.</p>
 
   <section class="variant" id="escolha">
-    <header class="vhead"><div><h2>Direção e achados</h2><p>O topo diz por onde começar. A tabela lista cada achado, com a pasta.</p></div></header>
+    <header class="vhead"><div><h2>Direção e achados</h2><p>O topo diz qual dos seis olhar primeiro. A tabela mostra achados da amostra, cada um com pasta, arquivo e linha.</p></div></header>
     <div class="screen">
       <div class="topbar"><a class="brand" href="#"><span class="logo"></span>Rastro</a><nav class="crumb"><span>Projetos</span><i class="ic i-chev"></i><span>Loja Online</span><i class="ic i-chev"></i><b>Geral</b></nav><span class="spacer"></span><span class="local" data-tip="O Rastro roda só neste computador. Nada é enviado para a internet" tabindex="0">127.0.0.1:8787</span></div>
-      <div class="page"><div class="explain" role="note"><span class="info">i</span><div>A auditoria percorreu os seis relatórios em todas as pastas. Comece pelo de maior risco. Cada linha é um achado, não um segundo item.</div></div>
+      <div class="page"><div class="explain" role="note"><span class="info">i</span><div>A auditoria conjunta percorreu os seis em todas as pastas e gravou a saúde. O topo diz qual relatório olhar primeiro. Cada linha é um achado já gravado na pasta: regra, risco, arquivo e linha. Não cria um segundo item e não traz plano de correção.</div></div>
         <div><h1 class="title">Geral · Loja Online</h1><p class="sub">4 pastas · auditoria de 19 nov, 14:32</p></div>
-        <div class="card mt"><h3>Por onde começar</h3><p class="sub" style="margin-top:6px">Nunca confie no cliente. Há 4 achados altos, dois deles com segredo ou preço decidido no navegador.</p></div>
+        <div class="card mt"><h3>Por onde começar</h3><p class="sub" style="margin-top:6px">Olhe primeiro Nunca confie no cliente. Há 4 achados altos. Dois são preço ou segredo que o navegador envia e o servidor aceita. Isto aponta o relatório, não escreve a correção.</p></div>
         <div class="grid g3 mt">
           <div class="card kpi" data-tip="Achados de risco alto" tabindex="0"><div class="n">4</div><div class="l">Alto</div></div>
           <div class="card kpi" data-tip="Achados de risco médio" tabindex="0"><div class="n">6</div><div class="l">Médio</div></div>
@@ -31,13 +31,13 @@
           <table class="tbl">
             <thead><tr><th data-tip="Regra que o código quebrou" tabindex="0">Regra</th><th data-tip="Qual dos seis" tabindex="0">Relatório</th><th data-tip="Pasta do projeto" tabindex="0">Pasta</th><th data-tip="Arquivo e linha" tabindex="0">Onde está</th><th data-tip="Alto, médio ou baixo" tabindex="0">Risco</th></tr></thead>
             <tbody>
-              <tr><td class="name"><span class="strong">Preço calculado só no navegador</span></td><td>Nunca confie no cliente</td><td>loja-api</td><td class="mono">src/checkout.ts:40</td><td><span class="badge b-aberto" data-tip="Alto" tabindex="0">Alto</span></td></tr>
-              <tr><td class="name"><span class="strong">Chave secreta em variável do front</span></td><td>Nunca confie no cliente</td><td>loja-web</td><td class="mono">src/lib/api.ts:3</td><td><span class="badge b-aberto" data-tip="Alto" tabindex="0">Alto</span></td></tr>
-              <tr><td class="name"><span class="strong">Webhook sem registro de id</span></td><td>Idempotência</td><td>loja-pagamentos</td><td class="mono">src/webhook.ts:18</td><td><span class="badge b-falha" data-tip="Médio" tabindex="0">Médio</span></td></tr>
+              <tr><td class="name"><span class="strong">O preço é calculado no navegador e o servidor aceita o valor enviado.</span></td><td>Nunca confie no cliente</td><td>loja-api</td><td class="mono">src/checkout.ts:40</td><td><span class="badge b-aberto" data-tip="Alto: o usuário consegue provocar o efeito" tabindex="0">Alto</span></td></tr>
+              <tr><td class="name"><span class="strong">Uma chave secreta vai para o navegador em variável do front.</span></td><td>Nunca confie no cliente</td><td>loja-web</td><td class="mono">src/lib/api.ts:3</td><td><span class="badge b-aberto" data-tip="Alto: o usuário consegue provocar o efeito" tabindex="0">Alto</span></td></tr>
+              <tr><td class="name"><span class="strong">O webhook não registra id único, e a repetição creditaria de novo.</span></td><td>Idempotência</td><td>loja-pagamentos</td><td class="mono">src/webhook.ts:18</td><td><span class="badge b-falha" data-tip="Médio: o abuso depende de mais um passo" tabindex="0">Médio</span></td></tr>
             </tbody>
           </table>
         </div>
-        <p class="sub mt">Não verificado: padrão de código em loja-ui. O repositório não tem documento de padrão. Nota da execução, não é achado.</p>
+        <p class="sub mt">Não verificado: padrão de código em loja-ui. O repositório não tem documento de padrão e o caso não está coberto. Nota da execução, com o motivo. Não é achado.</p>
       </div>
     </div>
   </section>

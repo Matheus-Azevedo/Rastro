@@ -9,17 +9,17 @@
 <body>
 <main class="sheet">
   <nav class="mocknav" aria-label="Telas">
-    <a href="index.html">Índice</a><a href="inicio.html">Início</a><a class="on" href="projeto.html">Projeto</a><a href="progresso.html">Progresso</a><a href="pasta.html">Pasta</a><a href="geral.html">Geral</a><a href="comparacao.html">Comparação</a><a href="graficos.html">Gráficos</a>
+    <a href="index.html">Índice</a><a href="inicio.html">Início</a><a class="on" href="projeto.html">Projeto</a><a href="progresso.html">Progresso</a><a href="pasta.html">Pasta</a><a href="geral.html">Geral</a><a href="comparacao.html">Comparação</a><a href="graficos.html">Gráficos</a><a href="modelos.html">Modelos</a>
   </nav>
   <h1>Projeto</h1>
-  <p class="lead">Pastas do projeto e a lista de análises. Os sete relatórios de revisão aparecem. Só um aceita o clique. Dados fictícios.</p>
+  <p class="lead">Pastas do projeto e o bloco Revisão de código. A auditoria conjunta é o único relatório que roda: lê as pastas, percorre os seis e aponta por onde começar. Dados fictícios.</p>
 
   <!-- ===== A ===== -->
   <section class="variant">
-    <header class="vhead"><div><h2>Loja Online</h2><p>As pastas ficam em cima. Embaixo, cada análise é um cartão com o que ela responde, o último resultado e o botão para rodar de novo.</p></div></header>
+    <header class="vhead"><div><h2>Loja Online</h2><p>Em cima, a saúde da última auditoria conjunta. No meio, as pastas. Embaixo, o bloco Revisão de código, com a lista numerada que abre e recolhe.</p></div></header>
     <div class="screen">
       <div class="topbar"><a class="brand" href="#"><span class="logo"></span>Rastro</a><nav class="crumb"><span>Projetos</span><i class="ic i-chev"></i><b>Loja Online</b></nav><span class="spacer"></span><span class="local" data-tip="O Rastro roda só neste computador. Nada é enviado para a internet" tabindex="0">127.0.0.1:8787</span></div>
-      <div class="page"><div class="explain" role="note"><span class="info">i</span><div>A lista mostra os relatórios deste bloco. Só a auditoria conjunta pode rodar. Os outros ficam visíveis até a vez deles. Só uma análise roda por vez.</div></div>
+      <div class="page"><div class="explain" role="note"><span class="info">i</span><div>A auditoria conjunta responde uma pergunta: qual é a saúde deste bloco e por onde começar. Ela lê todas as pastas e percorre os seis. Não escreve correção e não altera o repositório. Os outros seis ficam visíveis e desabilitados. Só uma análise roda por vez.</div></div>
         <div class="row between wrap"><h1 class="title">Loja Online</h1></div>
         <h3 class="mt" style="font-size:19px">Último resultado · Auditoria conjunta</h3>
         <div class="grid g4 k mt">
@@ -43,55 +43,73 @@
           <div class="list-row">
             <div>
               <span class="strong"><span class="rel-n">1</span>Auditoria conjunta</span>
-              <div class="sub" style="max-width:62ch;margin-top:4px">Saúde do bloco. Percorre os seis e aponta por onde começar.</div>
+              <div class="sub" style="max-width:62ch;margin-top:4px">Saúde do bloco. Percorre os seis, grava cada achado e aponta qual relatório olhar primeiro.</div>
             </div>
-            <button class="btn btn-sm btn-primary btn-analisar" data-tip="Lê as pastas ativas, aplica as regras dos seis e grava a direção" tabindex="0"><i class="ic i-play"></i>Analisar</button>
+            <div class="row" style="gap:8px"><button class="btn btn-sm btn-modelo" data-tip="Modelo deste relatório: Claude Sonnet, temperatura 0. A escolha não vale para os outros" tabindex="0"><i class="ic i-cog"></i>Modelo</button><button class="btn btn-sm btn-primary btn-analisar" data-tip="Lê todas as pastas, aplica as regras dos seis e grava a saúde e por onde começar. Não altera o repositório" tabindex="0"><i class="ic i-play"></i>Analisar</button></div>
           </div>
           <div class="list-row">
             <div>
               <span class="strong"><span class="rel-n">2</span>Nunca confie no cliente</span>
-              <div class="sub" style="max-width:62ch;margin-top:4px">Regra, permissão ou segredo que o navegador consegue mandar no lugar do servidor.</div>
+              <div class="sub" style="max-width:62ch;margin-top:4px">Preço, permissão ou segredo que o navegador envia e o servidor aceita.</div>
             </div>
-            <button class="btn btn-sm btn-analisar" disabled data-tip="Visível nesta lista. Ainda não pode ser executado" tabindex="0"><i class="ic i-play"></i>Analisar</button>
+            <div class="row" style="gap:8px"><button class="btn btn-sm btn-modelo" data-tip="Modelo deste relatório. A escolha não vale para os outros. A leitura funda ainda não roda" tabindex="0"><i class="ic i-cog"></i>Modelo</button><button class="btn btn-sm btn-analisar" disabled data-tip="Fica na lista para a leitura funda deste tipo. Essa leitura não entra agora" tabindex="0"><i class="ic i-play"></i>Analisar</button></div>
           </div>
           <div class="list-row">
             <div>
               <span class="strong"><span class="rel-n">3</span>Race condition</span>
-              <div class="sub" style="max-width:62ch;margin-top:4px">Trecho que lê, decide e só depois grava um recurso limitado.</div>
+              <div class="sub" style="max-width:62ch;margin-top:4px">Trecho que lê, decide e só depois grava um recurso limitado, como estoque, saldo ou vaga.</div>
             </div>
-            <button class="btn btn-sm btn-analisar" disabled data-tip="Visível nesta lista. Ainda não pode ser executado" tabindex="0"><i class="ic i-play"></i>Analisar</button>
+            <div class="row" style="gap:8px"><button class="btn btn-sm btn-modelo" data-tip="Modelo deste relatório. A escolha não vale para os outros. A leitura funda ainda não roda" tabindex="0"><i class="ic i-cog"></i>Modelo</button><button class="btn btn-sm btn-analisar" disabled data-tip="Fica na lista para a leitura funda deste tipo. Essa leitura não entra agora" tabindex="0"><i class="ic i-play"></i>Analisar</button></div>
           </div>
           <div class="list-row">
             <div>
               <span class="strong"><span class="rel-n">4</span>Idempotência</span>
-              <div class="sub" style="max-width:62ch;margin-top:4px">Webhook ou endpoint que repetido produziria o efeito de novo.</div>
+              <div class="sub" style="max-width:62ch;margin-top:4px">Webhook ou endpoint que, repetido, produziria de novo um efeito que não pode repetir.</div>
             </div>
-            <button class="btn btn-sm btn-analisar" disabled data-tip="Visível nesta lista. Ainda não pode ser executado" tabindex="0"><i class="ic i-play"></i>Analisar</button>
+            <div class="row" style="gap:8px"><button class="btn btn-sm btn-modelo" data-tip="Modelo deste relatório. A escolha não vale para os outros. A leitura funda ainda não roda" tabindex="0"><i class="ic i-cog"></i>Modelo</button><button class="btn btn-sm btn-analisar" disabled data-tip="Fica na lista para a leitura funda deste tipo. Essa leitura não entra agora" tabindex="0"><i class="ic i-play"></i>Analisar</button></div>
           </div>
           <div class="list-row">
             <div>
               <span class="strong"><span class="rel-n">5</span>Separação de responsabilidades</span>
-              <div class="sub" style="max-width:62ch;margin-top:4px">Arquivo que mistura tela, regra de negócio e acesso a dados.</div>
+              <div class="sub" style="max-width:62ch;margin-top:4px">Arquivo que mistura o que aparece na tela, a regra de negócio e o acesso a dados.</div>
             </div>
-            <button class="btn btn-sm btn-analisar" disabled data-tip="Visível nesta lista. Ainda não pode ser executado" tabindex="0"><i class="ic i-play"></i>Analisar</button>
+            <div class="row" style="gap:8px"><button class="btn btn-sm btn-modelo" data-tip="Modelo deste relatório. A escolha não vale para os outros. A leitura funda ainda não roda" tabindex="0"><i class="ic i-cog"></i>Modelo</button><button class="btn btn-sm btn-analisar" disabled data-tip="Fica na lista para a leitura funda deste tipo. Essa leitura não entra agora" tabindex="0"><i class="ic i-play"></i>Analisar</button></div>
           </div>
           <div class="list-row">
             <div>
               <span class="strong"><span class="rel-n">6</span>Teste de integração</span>
-              <div class="sub" style="max-width:62ch;margin-top:4px">Fluxo crítico sem teste que chama a rota de verdade.</div>
+              <div class="sub" style="max-width:62ch;margin-top:4px">Fluxo de conta, dinheiro ou permissão: teste na rota de verdade, só com mock, ou nenhum.</div>
             </div>
-            <button class="btn btn-sm btn-analisar" disabled data-tip="Visível nesta lista. Ainda não pode ser executado" tabindex="0"><i class="ic i-play"></i>Analisar</button>
+            <div class="row" style="gap:8px"><button class="btn btn-sm btn-modelo" data-tip="Modelo deste relatório. A escolha não vale para os outros. A leitura funda ainda não roda" tabindex="0"><i class="ic i-cog"></i>Modelo</button><button class="btn btn-sm btn-analisar" disabled data-tip="Fica na lista para a leitura funda deste tipo. Essa leitura não entra agora" tabindex="0"><i class="ic i-play"></i>Analisar</button></div>
           </div>
           <div class="list-row">
             <div>
               <span class="strong"><span class="rel-n">7</span>Padrão de código</span>
-              <div class="sub" style="max-width:62ch;margin-top:4px">Desvio do padrão que o próprio repositório já escreveu.</div>
+              <div class="sub" style="max-width:62ch;margin-top:4px">Desvio do padrão que o próprio repositório já escreveu. O que o padrão não cobre não vira achado.</div>
             </div>
-            <button class="btn btn-sm btn-analisar" disabled data-tip="Visível nesta lista. Ainda não pode ser executado" tabindex="0"><i class="ic i-play"></i>Analisar</button>
+            <div class="row" style="gap:8px"><button class="btn btn-sm btn-modelo" data-tip="Modelo deste relatório. A escolha não vale para os outros. A leitura funda ainda não roda" tabindex="0"><i class="ic i-cog"></i>Modelo</button><button class="btn btn-sm btn-analisar" disabled data-tip="Fica na lista para a leitura funda deste tipo. Essa leitura não entra agora" tabindex="0"><i class="ic i-play"></i>Analisar</button></div>
           </div>
           </div>
           </details>
         </section>
+      </div>
+    </div>
+  </section>
+
+  <section class="variant">
+    <header class="vhead"><div><h2>Modelo do relatório</h2><p>O botão Modelo abre a configuração deste relatório. A lista só oferece modelo já cadastrado. A chave se cadastra em outra tela.</p></div></header>
+    <div class="screen" style="min-height:640px">
+      <div class="topbar"><a class="brand" href="#"><span class="logo"></span>Rastro</a><nav class="crumb"><span>Projetos</span><i class="ic i-chev"></i><b>Loja Online</b></nav><span class="spacer"></span><span class="local" data-tip="O Rastro roda só neste computador. Nada é enviado para a internet" tabindex="0">127.0.0.1:8787</span></div>
+      <div class="page"><div class="explain" role="note"><span class="info">i</span><div>Cada relatório guarda o próprio modelo e a própria temperatura. O agent não escolhe. Trocar aqui não altera os outros seis.</div></div>
+        <div class="row between wrap"><h1 class="title">Loja Online</h1></div>
+      </div>
+      <div class="scrim">
+        <form class="dialog col" style="gap:14px" aria-label="Modelo da auditoria conjunta">
+          <div><h3>Modelo · Auditoria conjunta</h3><p class="sub">Escolha entre os modelos já cadastrados. A temperatura padrão desta extração é 0.</p></div>
+          <div class="field"><label for="modelo">Modelo</label><input id="modelo" class="input" value="Claude Sonnet"><div class="help">Também cadastrados: Gemini Flash. A lista não inclui modelo sem chave nem as LLMs do Cursor.</div></div>
+          <div class="field"><label for="temp">Temperatura</label><input id="temp" class="input" value="0"><div class="help">Fica registrada na execução. A comparação avisa quando o modelo ou a temperatura mudam.</div></div>
+          <div class="row between"><a class="btn btn-sm" href="modelos.html" data-tip="Abre o cadastro de chaves. Esta tela não guarda credencial" tabindex="0">Cadastrar modelo</a><span class="spacer"></span><button type="button" class="btn" data-tip="Fecha sem gravar a escolha" tabindex="0">Cancelar</button><button type="button" class="btn btn-primary" data-tip="Grava o modelo e a temperatura só deste relatório" tabindex="0">Salvar</button></div>
+        </form>
       </div>
     </div>
   </section>

@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Modelos — Rastro</title>
+<link rel="stylesheet" href="base.css">
+</head>
+<body>
+<main class="sheet">
+  <nav class="mocknav" aria-label="Telas">
+    <a href="index.html">Índice</a><a href="inicio.html">Início</a><a href="projeto.html">Projeto</a><a href="progresso.html">Progresso</a><a href="pasta.html">Pasta</a><a href="geral.html">Geral</a><a href="comparacao.html">Comparação</a><a href="graficos.html">Gráficos</a><a class="on" href="modelos.html">Modelos</a>
+  </nav>
+  <h1>Modelos</h1>
+  <p class="lead">Cadastro das chaves nesta máquina. O relatório não cria credencial: ele só escolhe um modelo que já está aqui. Dados fictícios.</p>
+
+  <section class="variant">
+    <header class="vhead"><div><h2>Cadastrados</h2><p>A chave não aparece de novo. A tela mostra o fornecedor e o nome do modelo.</p></div></header>
+    <div class="screen">
+      <div class="topbar"><a class="brand" href="#"><span class="logo"></span>Rastro</a><nav class="crumb"><b>Modelos</b></nav><span class="spacer"></span><span class="local" data-tip="O Rastro roda só neste computador. Nada é enviado para a internet" tabindex="0">127.0.0.1:8787</span></div>
+      <div class="page"><div class="explain" role="note"><span class="info">i</span><div>A chave fica neste computador, ao lado do quadro, fora do git. Não entra no log nem no prompt. O relatório só lista modelo que aceite chamada de ferramenta.</div></div>
+        <div class="row between wrap"><div><h1 class="title">Modelos</h1><p class="sub">2 cadastrados nesta máquina</p></div></div>
+        <div class="card flush mt">
+          <div class="list-row" style="grid-template-columns:1fr auto"><div><span class="strong">Claude Sonnet</span><div class="sub">Anthropic · chave salva</div></div><span class="badge" data-tip="A chave não é mostrada de novo" tabindex="0">Salva</span></div>
+          <div class="list-row" style="grid-template-columns:1fr auto"><div><span class="strong">Gemini Flash</span><div class="sub">Gemini API · chave salva</div></div><span class="badge" data-tip="A chave não é mostrada de novo" tabindex="0">Salva</span></div>
+        </div>
+        <form class="card col mt" style="gap:14px" aria-label="Cadastrar modelo">
+          <div><h3>Cadastrar modelo</h3><p class="sub">A credencial depende do fornecedor. Temperatura não entra aqui: ela fica na configuração de cada relatório.</p></div>
+          <div class="field"><label for="fornecedor">Fornecedor</label><input id="fornecedor" class="input" value="Anthropic"><div class="help">Gemini API, Vertex AI, OpenAI, Azure OpenAI ou modelo local. As LLMs do Cursor não entram.</div></div>
+          <div class="field"><label for="nome">Nome do modelo</label><input id="nome" class="input" value="Claude Sonnet"><div class="help">O nome que a porta do modelo vai chamar.</div></div>
+          <div class="field"><label for="chave">Chave</label><input id="chave" class="input" type="password" value="sk-exemplo"><div class="help">Fica no arquivo local. Depois de salvar, a tela não mostra a chave.</div></div>
+          <div class="row" style="justify-content:flex-end"><button type="button" class="btn btn-primary" data-tip="Grava fornecedor, nome e chave nesta máquina" tabindex="0">Salvar modelo</button></div>
+        </form>
+      </div>
+    </div>
+  </section>
+</main>
+</body>
+</html>
