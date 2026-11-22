@@ -1,0 +1,84 @@
+# Relatórios de desenvolvimento seguro
+
+**Data:** 2026-11-22  
+**Estado:** listado. Fora do primeiro corte. Nenhum relatório deste bloco executa.
+
+Este bloco tem sete relatórios. Seis olham um tipo de controle. A auditoria é o diagnóstico de saúde do bloco: num clique, percorre as regras dos seis e aponta por onde começar. Cada um será um agent quando o bloco for habilitado. O agent aplica as regras deste arquivo e grava o achado. Não altera o repositório analisado.
+
+O que entra é o controle que decide quem chama, o que a resposta devolve, o que sai para outro sistema e o que o browser executa. O que o browser mostra, esconde ou calcula não é controle.
+
+Na tela do projeto, os sete ficam numa sublista numerada do bloco Desenvolvimento seguro, sob Análises. Um clique no bloco abre ou recolhe a lista. A numeração segue a ordem da lista, com a auditoria em 1. Esse número não é a ordem da varredura. Nenhum relatório aceita o clique de analisar. Cada um aparece com a pergunta, o botão desabilitado e o motivo. Cada relatório tem o botão Modelo. A chave se cadastra na tela Modelos.
+
+Quando o bloco for habilitado, uma execução lê todas as pastas do projeto. O achado guarda a pasta, o arquivo e a linha, e a qual dos seis pertence. Etapa que não existe no produto fica como nota, "não se aplica". O que não deu para verificar fica "não verificado", com o motivo, e não vira item.
+
+## O que a saúde mostra
+
+Cada achado leva a regra que quebrou, o risco (alto, médio ou baixo), a pasta, o arquivo e a linha. Não leva plano de correção.
+
+## Depois da análise
+
+Ainda não. O mesmo registro do bloco de revisão de código vale aqui: no futuro, cada relatório gera um prompt completo para ser aplicado no sistema. O piloto deste bloco, quando existir, não gera esse prompt e não escreve correção.
+
+## 1. Autenticação no servidor
+
+Toda entrada que lê ou grava dado confere sessão ou token no servidor, antes de tocar o dado.
+
+A saúde aponta rota, server action, callable ou handler sem guarda, o ramo que segue quando a sessão expirou ou o token é inválido, e segredo em bundle, em variável que o browser recebe ou em log. O valor do segredo não entra no achado. Rota pública de propósito (login, health) fica em nota, com o motivo. Webhook sem assinatura não é rota pública: cai no relatório do que entra e do que sai.
+
+**Na lista:** visível, desabilitado. Na tela, é o 2.
+
+## 2. Autorização do objeto e da função
+
+Estar autenticado não basta. O servidor confere se esta conta pode este registro e esta ação.
+
+A saúde aponta onde a conta A lê ou grava recurso da conta B porque o id veio do browser, ação de outro papel (admin, billing, publicar script, apagar conta) sem guarda no servidor, e papel gravado no cliente ou enviado no corpo. Também diz onde a regra mora e se o cliente fala com o banco sem passar por ela.
+
+**Na lista:** visível, desabilitado. Na tela, é o 3.
+
+## 3. O que entra e o que sai na API
+
+A resposta devolve só o campo que este papel precisa. O servidor ignora campo privilegiado vindo do cliente e não manda dado a mais para fora.
+
+A saúde aponta campo de outro papel, segredo ou dado de outra conta na resposta; campo privilegiado aceito do cliente (papel, dono, preço, status de pagamento, corpo de script); e chamada de saída (modelo, webhook, e-mail, fila, HTTP) em que segredo ou dado que não devia sair vai no corpo ou no log. Webhook recebido sem assinatura no corpo bruto é achado. Sem webhook, a nota é "não se aplica".
+
+**Na lista:** visível, desabilitado. Na tela, é o 4.
+
+## 4. Modelo e ferramenta
+
+A ferramenta que o modelo dispara age só com a permissão da sessão que pediu. Dado que não pode sair é barrado antes da chamada.
+
+Se o produto não chama modelo, a nota é "não se aplica" e este relatório não produz item. A saúde aponta ferramenta com credencial ampla do servidor, modelo que escolhe conta, projeto ou papel, corte feito só depois da resposta, e chamada sem prompt, versão ou fonte rastreáveis.
+
+**Na lista:** visível, desabilitado. Na tela, é o 5.
+
+## 5. O que o browser executa
+
+Código que a página pede em runtime a outro domínio, e quem publica HTML ou script que o visitante executa.
+
+A saúde separa pacote que só entra no build de script de runtime. Para cada script de runtime aponta quem publica, se a URL é pinada e se corre na origem da página ou em iframe de outro domínio. Aponta quem grava HTML ou script (CMS, mensagem, campanha, configuração) e se o servidor autoriza essa escrita. Se o produto entrega um script para o site de outro, diz se há pin de versão e um interruptor para desligar sem esperar o fornecedor. Se não entregar script, "não se aplica" nesse ponto.
+
+**Na lista:** visível, desabilitado. Na tela, é o 6.
+
+## 6. Dependência que o app executa
+
+Dependência de produção com falha conhecida que o processo realmente carrega, e se o CI barra isso.
+
+A saúde lista o pacote do manifesto de produção, não o lockfile inteiro, com o identificador do aviso e o efeito. Se a base de avisos não puder ser consultada, a nota é "não verificado", com o motivo. Diz se o CI falha o build ou se o aviso só aparece na máquina de quem lembrou de rodar.
+
+**Na lista:** visível, desabilitado. Na tela, é o 7.
+
+## 7. Auditoria
+
+Será o piloto deste bloco, quando ele for habilitado. A pergunta é uma só: qual é a saúde deste bloco e por onde começar.
+
+O agent percorre as regras dos outros seis, nesta ordem: autenticação no servidor, autorização do objeto e da função, o que entra e o que sai na API, modelo e ferramenta, o que o browser executa, dependência que o app executa. Ao fim de cada um, grava os achados antes de passar ao próximo. Não espera que esses seis tenham sido executados sozinhos.
+
+Cada achado leva a regra que quebrou, o risco, a pasta, o arquivo e a linha, e a qual dos seis pertence. No topo, os de maior risco e qual relatório do bloco olhar primeiro. O que não deu para verificar fica como nota da execução, sem chute e sem virar item.
+
+**Na lista:** visível, desabilitado. Na tela, é o 1.
+
+## Referências
+
+- [01 — visão e escopo](01-visao-e-escopo.md)
+- [02 — requisitos](02-requisitos.md) (RF-004)
+- [06 — relatórios de revisão de código](06-relatorios-revisao-de-codigo.md) — o bloco que executa no primeiro corte
