@@ -33,7 +33,7 @@ Ao escolher o relatório habilitado, a execução lê todas as pastas daquele pr
 
 ### RF-006 — Progresso
 
-Durante a análise a tela mostra qual pasta está sendo lida. O geral só é calculado quando todas as pastas daquela execução terminaram.
+Durante a análise a tela mostra a etapa, as pastas que estão nela e a lista de arquivos que o agent está listando, lendo ou conferindo. O conteúdo do arquivo não aparece. Mais de uma pasta pode estar na mesma etapa. A etapa seguinte começa quando todas terminaram a atual. O geral só é calculado quando a execução termina.
 
 ### RF-007 — Cancelar
 

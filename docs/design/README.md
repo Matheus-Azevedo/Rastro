@@ -8,7 +8,7 @@ Como ver: abra [`index.html`](index.html) no navegador. Não precisa de servidor
 | --- | --- | --- |
 | Início | [inicio.html](inicio.html) | Lista em tabela, o diálogo de novo projeto e a tela vazia |
 | Projeto | [projeto.html](projeto.html) | Pastas e, sob Análises, quatro blocos. A lista numerada abre e recolhe no clique. Cada relatório tem o botão Modelo. Só a auditoria da revisão de código aceita Analisar |
-| Progresso | [progresso.html](progresso.html) | Uma linha por pasta, a confirmação de cancelar e o aviso de análise já em andamento |
+| Progresso | [progresso.html](progresso.html) | A etapa, as pastas que estão nela e a lista ao vivo dos arquivos. A confirmação de cancelar e o aviso de análise já em andamento |
 | Pasta | [pasta.html](pasta.html) | Achados da pasta, com risco, regra e gaveta |
 | Geral | [geral.html](geral.html) | Direção da auditoria e os achados do projeto |
 | Comparação | [comparacao.html](comparacao.html) | Entrou, saiu, permanece |
@@ -35,7 +35,7 @@ Decidida em 19 nov 2026. O HTML mostra só esta versão. As opções que ficaram
 | Início | A, lista em tabela | O diálogo de novo projeto (B) e a tela vazia com validação do caminho (C) são estados desta mesma tela. |
 | Projeto | C, resumo e pastas com estado | Quatro blocos recolhíveis. A lista de relatórios recua em relação ao nome do bloco. Em cada um, a auditoria é o 1. Só a auditoria da revisão de código aceita Analisar. Desenvolvimento seguro, banco de dados e acessibilidade aparecem inteiros e desabilitados. Os botões Analisar têm a mesma largura, e os botões Modelo também. O diálogo do modelo é um estado desta tela. Retirar e reativar pasta continuam no produto. Esta tela não desenha esses botões. |
 | Modelos | Cadastro da chave | Fornecedor, nome e chave. A temperatura fica no botão Modelo de cada relatório. |
-| Progresso | A, uma linha por pasta | O aviso de análise já em andamento e a confirmação de cancelar (C) são estados desta tela. |
+| Progresso | A, etapa e pastas | Na etapa atual mais de uma pasta pode estar lendo. A lista ao vivo traz a ferramenta, a pasta e o caminho, sem o conteúdo do arquivo. O aviso de análise já em andamento e a confirmação de cancelar são estados desta tela. |
 | Comparação | C, acordeão por pasta e geral | O que entrou e o que saiu aparece aberto. O que permanece fica recolhido. |
 | Pasta | Lista e gaveta | A gaveta traz a regra, o risco, qual dos seis, o arquivo e a linha. |
 | Geral | [Versão escolhida](geral.html#escolha) | Direção e achados. |

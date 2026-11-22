@@ -83,7 +83,7 @@ Acessibilidade, sete relatórios, todos desabilitados: 1 auditoria, 2 teclado e 
 
 ### Progresso
 
-Pasta atual e qual dos seis a auditoria está lendo. Cancelar descarta a execução. Um segundo início, em qualquer projeto, é recusado enquanto esta análise não termina.
+A etapa atual e as pastas que estão nela. Mais de uma pasta pode estar lendo ao mesmo tempo. A etapa seguinte começa quando todas terminaram a atual. A lista ao vivo mostra cada passo da sessão: listando, lendo ou conferindo, com a pasta e o caminho. O conteúdo do arquivo não aparece. Essa lista sai da memória da execução. A dashboard de achados continua na última execução terminada até a transação gravar. Cancelar descarta a sessão e a lista. Um segundo início, em qualquer projeto, é recusado enquanto esta análise não termina.
 
 ### Pasta
 

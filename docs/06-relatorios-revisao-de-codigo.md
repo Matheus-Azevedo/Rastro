@@ -73,7 +73,7 @@ A saúde lista o desvio com pasta, arquivo e linha: regra ou query no sítio err
 
 Piloto. É o único que roda. A pergunta dele é uma só: qual é a saúde deste bloco e por onde começar.
 
-O agent percorre as regras dos outros seis, nesta ordem: teste de integração, nunca confie no cliente, race condition, idempotência, separação de responsabilidades, padrão de código. Ao fim de cada um, grava os achados antes de passar ao próximo. Não espera que esses seis tenham sido executados sozinhos.
+O agent percorre as regras dos outros seis, nesta ordem: teste de integração, nunca confie no cliente, race condition, idempotência, separação de responsabilidades, padrão de código. Ao fim de cada um, anota os achados na sessão antes de passar ao próximo. O SQLite recebe todos juntos quando a análise termina. Não espera que esses seis tenham sido executados sozinhos.
 
 Cada achado leva a regra que quebrou, o risco (alto, médio ou baixo), a pasta, o arquivo e a linha, e a qual dos seis pertence. No topo, os de maior risco e qual relatório do bloco olhar primeiro. O que não deu para verificar fica como nota da execução, "não verificado", com o motivo, sem chute e sem virar item.
 

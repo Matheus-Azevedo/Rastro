@@ -77,7 +77,7 @@ A saúde diz o que existe, com que frequência roda, onde fica e até que ponto 
 
 Será o piloto deste bloco, quando ele for habilitado. A pergunta é uma só: qual é a saúde deste bloco e por onde começar.
 
-O agent percorre as regras dos outros sete, nesta ordem: porta aberta, backup que volta, conta do mês, transação, modelagem e constraints, migrations e ambientes, performance. Ao fim de cada um, grava os achados antes de passar ao próximo. Não espera que esses sete tenham sido executados sozinhos.
+O agent percorre as regras dos outros sete, nesta ordem: porta aberta, backup que volta, conta do mês, transação, modelagem e constraints, migrations e ambientes, performance. Ao fim de cada um, anota os achados na sessão antes de passar ao próximo. O SQLite recebe todos juntos quando a análise termina. Não espera que esses sete tenham sido executados sozinhos.
 
 Cada achado leva a regra que quebrou, o risco, a pasta, o arquivo e a linha, e a qual dos sete pertence. No topo, os de maior risco e qual relatório do bloco olhar primeiro.
 

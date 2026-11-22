@@ -71,7 +71,7 @@ A saúde aponta onde o produto injeta HTML, quem grava e se o servidor sanitiza;
 
 Será o piloto deste bloco, quando ele for habilitado. A pergunta é uma só: qual é a saúde deste bloco e por onde começar.
 
-O agent percorre as regras dos outros seis, nesta ordem: teclado e foco, nome, função e estado, leitor de tela, contraste, zoom e movimento, componente complexo, conteúdo publicado. Ao fim de cada um, grava os achados antes de passar ao próximo. Não espera que esses seis tenham sido executados sozinhos.
+O agent percorre as regras dos outros seis, nesta ordem: teclado e foco, nome, função e estado, leitor de tela, contraste, zoom e movimento, componente complexo, conteúdo publicado. Ao fim de cada um, anota os achados na sessão antes de passar ao próximo. O SQLite recebe todos juntos quando a análise termina. Não espera que esses seis tenham sido executados sozinhos.
 
 Cada achado leva a regra que quebrou, o risco, a pasta, o arquivo e a linha, e a qual dos seis pertence. No topo, o que impede teclado ou leitor de tela, e qual relatório do bloco olhar primeiro. O que depender de pixel sem tela observável fica "não verificado", com o motivo.
 

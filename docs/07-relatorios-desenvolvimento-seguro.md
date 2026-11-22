@@ -71,7 +71,7 @@ A saúde lista o pacote do manifesto de produção, não o lockfile inteiro, com
 
 Será o piloto deste bloco, quando ele for habilitado. A pergunta é uma só: qual é a saúde deste bloco e por onde começar.
 
-O agent percorre as regras dos outros seis, nesta ordem: autenticação no servidor, autorização do objeto e da função, o que entra e o que sai na API, modelo e ferramenta, o que o browser executa, dependência que o app executa. Ao fim de cada um, grava os achados antes de passar ao próximo. Não espera que esses seis tenham sido executados sozinhos.
+O agent percorre as regras dos outros seis, nesta ordem: autenticação no servidor, autorização do objeto e da função, o que entra e o que sai na API, modelo e ferramenta, o que o browser executa, dependência que o app executa. Ao fim de cada um, anota os achados na sessão antes de passar ao próximo. O SQLite recebe todos juntos quando a análise termina. Não espera que esses seis tenham sido executados sozinhos.
 
 Cada achado leva a regra que quebrou, o risco, a pasta, o arquivo e a linha, e a qual dos seis pertence. No topo, os de maior risco e qual relatório do bloco olhar primeiro. O que não deu para verificar fica como nota da execução, sem chute e sem virar item.
 
