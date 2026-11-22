@@ -7,7 +7,7 @@ Como ver: abra [`index.html`](index.html) no navegador. Não precisa de servidor
 | Tela | Arquivo | O que mostra |
 | --- | --- | --- |
 | Início | [inicio.html](inicio.html) | Lista em tabela, o diálogo de novo projeto e a tela vazia |
-| Projeto | [projeto.html](projeto.html) | Pastas e, sob Análises, o bloco Revisão de código. A lista numerada abre e recolhe no clique. Cada relatório tem o botão Modelo. Só a auditoria aceita Analisar |
+| Projeto | [projeto.html](projeto.html) | Pastas e, sob Análises, quatro blocos. A lista numerada abre e recolhe no clique. Cada relatório tem o botão Modelo. Só a auditoria da revisão de código aceita Analisar |
 | Progresso | [progresso.html](progresso.html) | Uma linha por pasta, a confirmação de cancelar e o aviso de análise já em andamento |
 | Pasta | [pasta.html](pasta.html) | Achados da pasta, com risco, regra e gaveta |
 | Geral | [geral.html](geral.html) | Direção da auditoria e os achados do projeto |
@@ -33,7 +33,7 @@ Decidida em 19 nov 2026. O HTML mostra só esta versão. As opções que ficaram
 | Tela | Opção | O que vem junto |
 | --- | --- | --- |
 | Início | A, lista em tabela | O diálogo de novo projeto (B) e a tela vazia com validação do caminho (C) são estados desta mesma tela. |
-| Projeto | C, resumo e pastas com estado | O bloco Revisão de código é recolhível. Os relatórios são numerados de 1 a 7, com a auditoria em 1. Os botões Analisar têm a mesma largura, e os botões Modelo também. O diálogo do modelo é um estado desta tela. Retirar e reativar pasta continuam no produto. Esta tela não desenha esses botões. |
+| Projeto | C, resumo e pastas com estado | Quatro blocos recolhíveis. Em cada um, a auditoria é o 1. Só a auditoria da revisão de código aceita Analisar. Desenvolvimento seguro, banco de dados e acessibilidade aparecem inteiros e desabilitados. Os botões Analisar têm a mesma largura, e os botões Modelo também. O diálogo do modelo é um estado desta tela. Retirar e reativar pasta continuam no produto. Esta tela não desenha esses botões. |
 | Modelos | Cadastro da chave | Fornecedor, nome e chave. A temperatura fica no botão Modelo de cada relatório. |
 | Progresso | A, uma linha por pasta | O aviso de análise já em andamento e a confirmação de cancelar (C) são estados desta tela. |
 | Comparação | C, acordeão por pasta e geral | O que entrou e o que saiu aparece aberto. O que permanece fica recolhido. |
