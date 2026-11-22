@@ -71,7 +71,7 @@ Lista dos projetos. Criar projeto pede nome e a primeira pasta.
 
 ### Projeto
 
-Pastas cadastradas e, sob Análises, quatro blocos. Um clique abre ou recolhe a lista de cada um. Cada relatório, habilitado ou não, tem o botão do próprio modelo: a pessoa escolhe um modelo já cadastrado e a temperatura. O agent não escolhe. O resumo é a contagem por risco da última execução da auditoria conjunta.
+Pastas cadastradas e, sob Análises, quatro blocos. Um clique abre ou recolhe a lista de cada um. Os relatórios recuam em relação ao nome do bloco. Cada relatório, habilitado ou não, tem o botão do próprio modelo: a pessoa escolhe um modelo já cadastrado e a temperatura. O agent não escolhe. O resumo é a contagem por risco da última execução da auditoria conjunta.
 
 Revisão de código, sete relatórios: 1 auditoria conjunta, 2 nunca confie no cliente, 3 race condition, 4 idempotência, 5 separação de responsabilidades, 6 teste de integração, 7 padrão de código. Esse número é o lugar na lista, não a ordem em que a auditoria percorre os seis. Só a auditoria conjunta aceita o clique de analisar.
 
