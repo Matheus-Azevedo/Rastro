@@ -23,7 +23,7 @@ O mesmo caminho pode entrar em outro projeto. Varrer um não altera o quadro do 
 
 Dentro do projeto, a pessoa vê a lista de relatórios sob Análises. Um clique no bloco abre ou recolhe a lista. Cada relatório tem a configuração do próprio modelo. O cadastro da chave fica noutra tela.
 
-No bloco de revisão de código são sete, numerados na ordem em que aparecem, com a auditoria conjunta em 1. Só a auditoria conjunta pode ser executada. Os outros aparecem desabilitados. Critério em [06](06-relatorios-revisao-de-codigo.md). Detalhe da LLM em [05](05-plataforma-de-agents.md).
+No bloco de revisão de código são sete, numerados na ordem em que aparecem, com a auditoria conjunta em 1. Só a auditoria conjunta pode ser executada. Os outros aparecem desabilitados. Critério em [06](06-relatorios-revisao-de-codigo.md). Cada relatório desse caderno, e dos três seguintes, guarda a leitura da saúde e as regras que o prompt de correção terá de respeitar. O piloto não gera esse prompt. Detalhe da LLM em [05](05-plataforma-de-agents.md).
 
 Desenvolvimento seguro (sete), banco de dados (oito) e acessibilidade (sete) aparecem na mesma lista. A auditoria de cada um fica em 1. Nenhum relatório desses blocos pode ser executado. Critério em [07](07-relatorios-desenvolvimento-seguro.md), [08](08-relatorios-banco-de-dados.md) e [09](09-relatorios-acessibilidade.md).
 

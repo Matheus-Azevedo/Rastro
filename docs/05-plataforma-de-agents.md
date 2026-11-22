@@ -15,7 +15,7 @@ Uma capacidade responde uma pergunta só. Ela declara o nome, a pergunta, as fer
 
 O clique em gerar relatório continua. Ele escolhe a capacidade e chama o agent raiz dela.
 
-O contrato gravado é o do quadro: projeto, pasta, execução e item, com risco e histórico. O dashboard de pasta, o geral e a comparação leem esse formato. O que mais a capacidade grava fica declarado nela. No bloco de revisão de código o agent aplica as regras do relatório e grava o risco. Não escreve correção e não altera o repositório analisado.
+O contrato gravado é o do quadro: projeto, pasta, execução e item, com risco e histórico. O dashboard de pasta, o geral e a comparação leem esse formato. O que mais a capacidade grava fica declarado nela. No bloco de revisão de código o agent aplica a leitura do relatório e grava o risco. Não escreve correção e não altera o repositório analisado. As regras da correção futura estão no mesmo caderno do relatório e não entram no achado.
 
 Cada item leva a citação (arquivo e linha) e qual sub-agent a extraiu. Um validador confere se a linha existe no disco antes de gravar. Item sem essa conferência não entra no quadro.
 

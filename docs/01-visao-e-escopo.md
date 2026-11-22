@@ -36,7 +36,7 @@ Uma pessoa, nesta máquina, sem conta. Ela cria um projeto, aponta as pastas que
 
 - Executar sozinho um dos seis relatórios do bloco de revisão de código. A leitura funda de um tipo só entra quando esse relatório for habilitado.
 - Executar qualquer relatório de desenvolvimento seguro, banco de dados ou acessibilidade. Os três blocos ficam na lista. A varredura deles entra quando cada um for habilitado.
-- Gerar, a partir de um relatório, o prompt completo para aplicar no sistema, e alterar o repositório analisado.
+- Gerar, a partir de um relatório, o prompt de aplicação, e alterar o repositório analisado. As regras que esse prompt respeita já estão em cada relatório de [06](06-relatorios-revisao-de-codigo.md) a [09](09-relatorios-acessibilidade.md).
 - Varredura de uma pasta só.
 - Login, papéis e quadro compartilhado.
 - API no ar, token de teste e prova de autorização entre dois usuários.
