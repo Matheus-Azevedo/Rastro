@@ -86,3 +86,6 @@ Os seis continuam na lista para a leitura funda de um tipo só. Essa leitura fun
 - [01 — visão e escopo](01-visao-e-escopo.md)
 - [02 — requisitos](02-requisitos.md) (RF-004, RF-005, RF-011)
 - [05 — plataforma de agents](05-plataforma-de-agents.md)
+- [07 — desenvolvimento seguro](07-relatorios-desenvolvimento-seguro.md) — listado, não executa
+- [08 — banco de dados](08-relatorios-banco-de-dados.md) — listado, não executa
+- [09 — acessibilidade](09-relatorios-acessibilidade.md) — listado, não executa

@@ -1,6 +1,6 @@
 # Visão e escopo
 
-**Data:** 2026-11-21  
+**Data:** 2026-11-22  
 **Estado:** aceite para o primeiro corte
 
 ## Por que o app existe
@@ -16,6 +16,7 @@ Uma pessoa, nesta máquina, sem conta. Ela cria um projeto, aponta as pastas que
 - Guarda projetos. Cada projeto tem nome único nesta máquina e uma ou mais pastas locais.
 - Oferece relatórios. Cada relatório é um agent, com a própria varredura, o próprio progresso e o próprio dashboard.
 - O primeiro bloco é a revisão de código: sete relatórios na lista. Só a auditoria conjunta pode ser executada. Os outros ficam visíveis e desabilitados. Cada relatório tem o próprio modelo e a própria temperatura. A chave se cadastra na tela Modelos, separada do relatório. Detalhe em [06](06-relatorios-revisao-de-codigo.md) e [05](05-plataforma-de-agents.md).
+- Mais três blocos aparecem na mesma lista, para o que vem depois: desenvolvimento seguro, banco de dados e acessibilidade. Nenhum relatório desses blocos executa, nem a auditoria de cada um. Critério em [07](07-relatorios-desenvolvimento-seguro.md), [08](08-relatorios-banco-de-dados.md) e [09](09-relatorios-acessibilidade.md).
 - Com uma pasta, abre os achados dela. Com duas ou mais, abre um dashboard por pasta e um geral.
 - O geral traz a direção (por onde começar no bloco) e a lista de achados. Não cria um segundo achado.
 
@@ -33,7 +34,8 @@ Uma pessoa, nesta máquina, sem conta. Ela cria um projeto, aponta as pastas que
 
 ## Fora do primeiro corte
 
-- Executar sozinho um dos seis relatórios do bloco. A leitura funda de um tipo só entra quando esse relatório for habilitado.
+- Executar sozinho um dos seis relatórios do bloco de revisão de código. A leitura funda de um tipo só entra quando esse relatório for habilitado.
+- Executar qualquer relatório de desenvolvimento seguro, banco de dados ou acessibilidade. Os três blocos ficam na lista. A varredura deles entra quando cada um for habilitado.
 - Gerar, a partir de um relatório, o prompt completo para aplicar no sistema, e alterar o repositório analisado.
 - Varredura de uma pasta só.
 - Login, papéis e quadro compartilhado.
@@ -52,7 +54,7 @@ Uma pessoa, nesta máquina, sem conta. Ela cria um projeto, aponta as pastas que
 | Projeto | Nome único nesta máquina e a lista de pastas analisadas juntas |
 | Pasta | Caminho local já existente. O Rastro não clona repositório |
 | Relatório | Um tipo de análise, executado por um agent. O primeiro bloco está em [06](06-relatorios-revisao-de-codigo.md) |
-| Bloco | Conjunto de relatórios da mesma origem. O primeiro é a revisão de código |
+| Bloco | Conjunto de relatórios da mesma origem. O primeiro é a revisão de código. Desenvolvimento seguro, banco de dados e acessibilidade estão na lista e ainda não executam |
 | Risco | Alto, médio ou baixo, no achado da revisão de código |
 | Quadro | Achados das pastas, com risco e histórico entre execuções |
 | Execução | Uma varredura terminada do projeto, num instante |

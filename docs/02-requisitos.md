@@ -1,6 +1,6 @@
 # Requisitos
 
-**Data:** 2026-11-21  
+**Data:** 2026-11-22  
 **Estado:** primeiro corte
 
 Os requisitos descrevem comportamento. Detalhe de tela está em [04 — modelo do quadro e dashboard](04-modelo-do-quadro-e-dashboard.md). Stack e camadas estão em [03 — arquitetura](03-arquitetura-e-stack.md).
@@ -21,7 +21,11 @@ O mesmo caminho pode entrar em outro projeto. Varrer um não altera o quadro do 
 
 ### RF-004 — Relatório
 
-Dentro do projeto, a pessoa vê a lista de relatórios sob Análises. No bloco de revisão de código são sete, numerados na ordem em que aparecem, com a auditoria conjunta em 1. Um clique no bloco abre ou recolhe a lista. Só a auditoria conjunta pode ser executada. Os outros aparecem desabilitados. Cada relatório tem a configuração do próprio modelo. O cadastro da chave fica noutra tela. Critério de cada um está em [06](06-relatorios-revisao-de-codigo.md). Detalhe da LLM em [05](05-plataforma-de-agents.md).
+Dentro do projeto, a pessoa vê a lista de relatórios sob Análises. Um clique no bloco abre ou recolhe a lista. Cada relatório tem a configuração do próprio modelo. O cadastro da chave fica noutra tela.
+
+No bloco de revisão de código são sete, numerados na ordem em que aparecem, com a auditoria conjunta em 1. Só a auditoria conjunta pode ser executada. Os outros aparecem desabilitados. Critério em [06](06-relatorios-revisao-de-codigo.md). Detalhe da LLM em [05](05-plataforma-de-agents.md).
+
+Desenvolvimento seguro (sete), banco de dados (oito) e acessibilidade (sete) aparecem na mesma lista. A auditoria de cada um fica em 1. Nenhum relatório desses blocos pode ser executado. Critério em [07](07-relatorios-desenvolvimento-seguro.md), [08](08-relatorios-banco-de-dados.md) e [09](09-relatorios-acessibilidade.md).
 
 ### RF-005 — Uma execução, todas as pastas
 

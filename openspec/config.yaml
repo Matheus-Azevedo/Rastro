@@ -4,6 +4,8 @@ context: |
   Projeto: Rastro. App local. Um projeto tem nome único e uma ou mais pastas.
   O primeiro bloco é a revisão de código (docs/06). Sete relatórios na lista.
   Só a auditoria conjunta executa. Cada relatório é um agent.
+  Desenvolvimento seguro (docs/07), banco de dados (docs/08) e acessibilidade
+  (docs/09) aparecem na lista e ficam fora do primeiro corte. Nenhum executa.
   Uma análise por vez. A execução que termina grava uma transação. O
   repositório analisado não sai da máquina.
 
@@ -19,7 +21,10 @@ context: |
     - docs/adr/ADR-004-camadas-testes-e-review.md
     - docs/01-visao-e-escopo.md, 02-requisitos.md, 03-arquitetura-e-stack.md,
       04-modelo-do-quadro-e-dashboard.md, 05-plataforma-de-agents.md,
-      06-relatorios-revisao-de-codigo.md
+      06-relatorios-revisao-de-codigo.md,
+      07-relatorios-desenvolvimento-seguro.md,
+      08-relatorios-banco-de-dados.md,
+      09-relatorios-acessibilidade.md
 
   Stack: Java 21, Spring Boot só em 127.0.0.1, SQLite, JUnit 5.
   Tela: Vite, React, TypeScript, Tailwind, shadcn/ui, Vitest.

@@ -1,6 +1,6 @@
 # Modelo do quadro e dashboard
 
-**Data:** 2026-11-21  
+**Data:** 2026-11-22  
 **Estado:** primeiro corte
 
 O quadro é um arquivo SQLite na máquina. Não vai para o git. Há um arquivo por máquina, com todos os projetos.
@@ -71,7 +71,15 @@ Lista dos projetos. Criar projeto pede nome e a primeira pasta.
 
 ### Projeto
 
-Pastas cadastradas e, sob Análises, o bloco Revisão de código. Um clique abre ou recolhe a lista. Os sete relatórios são numerados na ordem da lista: 1 auditoria conjunta, 2 nunca confie no cliente, 3 race condition, 4 idempotência, 5 separação de responsabilidades, 6 teste de integração, 7 padrão de código. Esse número é o lugar na lista, não a ordem em que a auditoria percorre os seis. Só a auditoria conjunta aceita o clique de analisar. Cada relatório, habilitado ou não, tem o botão do próprio modelo: a pessoa escolhe um modelo já cadastrado e a temperatura. O agent não escolhe. O resumo é a contagem por risco da última execução.
+Pastas cadastradas e, sob Análises, quatro blocos. Um clique abre ou recolhe a lista de cada um. Cada relatório, habilitado ou não, tem o botão do próprio modelo: a pessoa escolhe um modelo já cadastrado e a temperatura. O agent não escolhe. O resumo é a contagem por risco da última execução da auditoria conjunta.
+
+Revisão de código, sete relatórios: 1 auditoria conjunta, 2 nunca confie no cliente, 3 race condition, 4 idempotência, 5 separação de responsabilidades, 6 teste de integração, 7 padrão de código. Esse número é o lugar na lista, não a ordem em que a auditoria percorre os seis. Só a auditoria conjunta aceita o clique de analisar.
+
+Desenvolvimento seguro, sete relatórios, todos desabilitados: 1 auditoria, 2 autenticação no servidor, 3 autorização do objeto e da função, 4 o que entra e o que sai na API, 5 modelo e ferramenta, 6 o que o browser executa, 7 dependência que o app executa.
+
+Banco de dados, oito relatórios, todos desabilitados: 1 auditoria, 2 modelagem e constraints, 3 transação, 4 performance, 5 conta do mês, 6 porta aberta, 7 migrations e ambientes, 8 backup que volta.
+
+Acessibilidade, sete relatórios, todos desabilitados: 1 auditoria, 2 teclado e foco, 3 nome, função e estado, 4 leitor de tela e atualização ao vivo, 5 contraste, zoom e movimento, 6 componente complexo, 7 conteúdo publicado.
 
 ### Progresso
 

@@ -16,6 +16,9 @@ Este repositório está privado. O caderno de produto fica em [`docs/`](docs/REA
 | [Quadro e dashboard](docs/04-modelo-do-quadro-e-dashboard.md) | Itens, estados e o que a tela mostra |
 | [Plataforma de agents](docs/05-plataforma-de-agents.md) | Capacidades, o que sai da máquina, LLM, ADK e ferramentas |
 | [Revisão de código](docs/06-relatorios-revisao-de-codigo.md) | Os sete relatórios do bloco e o que fica para depois |
+| [Desenvolvimento seguro](docs/07-relatorios-desenvolvimento-seguro.md) | Sete relatórios listados; nenhum executa no primeiro corte |
+| [Banco de dados](docs/08-relatorios-banco-de-dados.md) | Oito relatórios listados; nenhum executa no primeiro corte |
+| [Acessibilidade](docs/09-relatorios-acessibilidade.md) | Sete relatórios listados; nenhum executa no primeiro corte |
 | [Convenções](docs/CONVENCOES-APP.md) | Regras já tomadas para quando o código começar |
 | [ADR-001](docs/adr/ADR-001-app-local-quadro-em-arquivo.md) | App na máquina e quadro em arquivo |
 | [ADR-002](docs/adr/ADR-002-dashboard-web-local.md) | Dashboard web servido pelo Java |

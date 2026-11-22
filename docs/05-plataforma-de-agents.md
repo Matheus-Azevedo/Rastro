@@ -1,7 +1,7 @@
 # Plataforma de agents
 
 **Data:** 2026-11-21  
-**Estado:** fechado nesta conversa. O bloco de revisão de código usa estas capacidades: [06](06-relatorios-revisao-de-codigo.md).
+**Estado:** fechado nesta conversa. O bloco de revisão de código usa estas capacidades: [06](06-relatorios-revisao-de-codigo.md). Desenvolvimento seguro, banco de dados e acessibilidade estão listados e ainda não são capacidade que roda: [07](07-relatorios-desenvolvimento-seguro.md), [08](08-relatorios-banco-de-dados.md), [09](09-relatorios-acessibilidade.md).
 
 ## O que o Rastro passa a ser
 
@@ -101,7 +101,9 @@ Arquivo gerado de build não entra na leitura. O que varia é o conteúdo do qua
 
 ## Ordem
 
-A primeira capacidade que roda é a auditoria conjunta. A pergunta dela é a saúde do bloco e por onde começar. No mesmo clique ela aplica as regras dos outros seis e grava o achado de cada um. Essas seis capacidades já estão na lista, desabilitadas, e atravessam o mesmo caminho quando forem habilitadas para a leitura funda de um tipo só.
+A primeira capacidade que roda é a auditoria conjunta da revisão de código. A pergunta dela é a saúde desse bloco e por onde começar. No mesmo clique ela aplica as regras dos outros seis e grava o achado de cada um. Essas seis capacidades já estão na lista, desabilitadas, e atravessam o mesmo caminho quando forem habilitadas para a leitura funda de um tipo só.
+
+Desenvolvimento seguro, banco de dados e acessibilidade também estão na lista, com a auditoria de cada bloco em primeiro lugar. Nenhuma dessas capacidades roda no primeiro corte. O critério de cada uma está no documento do bloco. Quando forem habilitadas, atravessam o mesmo caminho: o agent aplica as regras e grava o risco.
 
 ## Em aberto
 
@@ -114,4 +116,7 @@ A linguagem do processo que hospeda o ADK. O ADK existe em Python, TypeScript, G
 - [03 — arquitetura e stack](03-arquitetura-e-stack.md)
 - [04 — modelo do quadro e dashboard](04-modelo-do-quadro-e-dashboard.md)
 - [06 — relatórios de revisão de código](06-relatorios-revisao-de-codigo.md)
+- [07 — desenvolvimento seguro](07-relatorios-desenvolvimento-seguro.md)
+- [08 — banco de dados](08-relatorios-banco-de-dados.md)
+- [09 — acessibilidade](09-relatorios-acessibilidade.md)
 - [ADR-001 — app local e quadro em arquivo](adr/ADR-001-app-local-quadro-em-arquivo.md)

@@ -10,10 +10,13 @@ Ordem de leitura:
 4. [Modelo do quadro e dashboard](04-modelo-do-quadro-e-dashboard.md)
 5. [Plataforma de agents](05-plataforma-de-agents.md)
 6. [Relatórios de revisão de código](06-relatorios-revisao-de-codigo.md) — sete relatórios; só o piloto executa
-7. [Convenções da app](CONVENCOES-APP.md) — inclui o formato da spec, testes e review
-8. [Modelo da spec de código](TEMPLATE-CODE-SPEC.md)
-9. [ADR-001 — app local e quadro em arquivo](adr/ADR-001-app-local-quadro-em-arquivo.md)
-10. [ADR-002 — dashboard web local](adr/ADR-002-dashboard-web-local.md)
-11. [ADR-003 — SQLite e uma transação por execução](adr/ADR-003-sqlite-uma-transacao-por-execucao.md)
-12. [ADR-004 — camadas, testes e review](adr/ADR-004-camadas-testes-e-review.md)
-13. [Telas na versão escolhida](design/README.md)
+7. [Desenvolvimento seguro](07-relatorios-desenvolvimento-seguro.md) — sete relatórios listados; nenhum executa
+8. [Banco de dados](08-relatorios-banco-de-dados.md) — oito relatórios listados; nenhum executa
+9. [Acessibilidade](09-relatorios-acessibilidade.md) — sete relatórios listados; nenhum executa
+10. [Convenções da app](CONVENCOES-APP.md) — inclui o formato da spec, testes e review
+11. [Modelo da spec de código](TEMPLATE-CODE-SPEC.md)
+12. [ADR-001 — app local e quadro em arquivo](adr/ADR-001-app-local-quadro-em-arquivo.md)
+13. [ADR-002 — dashboard web local](adr/ADR-002-dashboard-web-local.md)
+14. [ADR-003 — SQLite e uma transação por execução](adr/ADR-003-sqlite-uma-transacao-por-execucao.md)
+15. [ADR-004 — camadas, testes e review](adr/ADR-004-camadas-testes-e-review.md)
+16. [Telas na versão escolhida](design/README.md)
