@@ -1,6 +1,6 @@
 # Plataforma de agents
 
-**Data:** 2026-11-21  
+**Data:** 2026-11-22  
 **Estado:** fechado nesta conversa. O bloco de revisão de código usa estas capacidades: [06](06-relatorios-revisao-de-codigo.md). Desenvolvimento seguro, banco de dados e acessibilidade estão listados e ainda não são capacidade que roda: [07](07-relatorios-desenvolvimento-seguro.md), [08](08-relatorios-banco-de-dados.md), [09](09-relatorios-acessibilidade.md).
 
 ## O que o Rastro passa a ser
@@ -41,21 +41,56 @@ Numa capacidade de extração, a indicação é um modelo forte em seguir instru
 
 ## Estrutura agentica
 
-O ADK é biblioteca dentro do processo local do Rastro. Agent Runtime, sessão gerenciada e o restante da hospedagem no GCP ficam de fora. Agents, prompts, ferramentas e o contrato de saída são código do Rastro.
+O runner é o ADK Java, dentro do processo Spring Boot. Decisão em [ADR-005](adr/ADR-005-adk-java-no-processo.md). Agent Runtime, sessão no GCP e a interface `AdkWebServer` ficam de fora. Agents, prompts, ferramentas e o contrato de saída são código do Rastro, registrados nas peças que o ADK já traz: `LlmAgent`, `FunctionTool` e `InMemoryRunner`.
 
 Peças da plataforma:
 
-| Peça | Função |
-| --- | --- |
-| Runner | Uma execução por vez. Cancelar descarta o que já foi lido e a sessão dessa execução |
-| Política de saída | Corta o trecho antes da chamada, conforme a lista da capacidade |
-| Ferramentas | Funções locais. O agent só vê as da própria capacidade |
-| Porta do modelo | Chama o fornecedor configurado com o trecho já filtrado |
-| Registro de capacidades | Nome, pergunta, ferramentas, saída, tela e o que pode sair |
+| Peça | Onde vive | Função |
+| --- | --- | --- |
+| Runner | `InMemoryRunner`, uma sessão por execução | Uma análise por vez. Cancelar descarta o que já foi lido e a sessão |
+| Política de saída | adaptador de arquivo, antes da ferramenta devolver | Corta o trecho conforme a lista da capacidade |
+| Ferramentas | três métodos em `rastro.adapter.file`, registrados com `FunctionTool.create` | Listar arquivos permitidos, ler trecho já filtrado, conferir arquivo e linha |
+| Porta do modelo | `rastro.adapter.agent` | Monta o cliente da execução com a credencial da tela Modelos e entrega ao runner. Passa por `google-adk-spring-ai` |
+| Registro de capacidades | código da capacidade | Nome, pergunta, ferramentas, saída, tela e o que pode sair |
 
-O agent raiz reparte as pastas e não lê arquivo. Os sub-agents da capacidade leem em paralelo. O código da plataforma grava uma transação.
+O agent raiz reparte as pastas e não lê arquivo. Na mesma etapa, as pastas são lidas em paralelo, pelas mesmas três ferramentas. A etapa seguinte começa quando todas as pastas terminaram a atual. A tela de progresso lista cada passo com a ferramenta, a pasta e o caminho, sem o conteúdo do arquivo. O código da plataforma grava uma transação só no fim.
 
 Sub-agent de um dos seis fica na capacidade da auditoria. Ler arquivo e validar citação ficam na plataforma.
+
+## Fluxo de uma varredura
+
+A change `execucao` é a primeira que instala o ADK e percorre este fluxo. A fundação sobe o processo e ainda não chama o runner.
+
+1. O clique escolhe a capacidade e o modelo já cadastrado.
+2. O caso de uso recusa um segundo início. Abre uma sessão no `InMemoryRunner`.
+3. Monta um `LlmAgent` com a instrução da capacidade, o modelo da porta e as três ferramentas.
+4. O runner chama o modelo. O modelo pede uma ferramenta. A função Java lê o disco, a política corta o trecho, e o resultado volta ao modelo.
+5. O modelo devolve a proposta de achado: regra, risco, arquivo e linha. A conferência no disco descarta citação que não existe.
+6. A execução que termina grava os achados numa transação. Cancelar descarta a sessão e não grava.
+
+## O que se instala
+
+Na change `execucao`, no `pom` de `server/`:
+
+| Artefato | Versão | Papel |
+| --- | --- | --- |
+| `com.google.adk:google-adk` | 1.15.0 | `LlmAgent`, `FunctionTool`, `InMemoryRunner` |
+| `com.google.adk:google-adk-spring-ai` | 1.15.0 | A mesma sessão fala com Gemini, Claude, OpenAI, Azure OpenAI e modelo local |
+
+O processo dessa change é Spring Boot 4. `google-adk-dev` não entra. A chave da execução não vai para `application.yml`: a porta do modelo monta o cliente na hora.
+
+## Pacotes
+
+Raiz `rastro`, em `server/src/main/java/rastro/`.
+
+| Pacote | Conteúdo |
+| --- | --- |
+| `rastro.domain` | Item, identidade, risco. Sem arquivo, sem SQL, sem ADK |
+| `rastro.application` | Casos de uso: criar projeto, varrer, cancelar |
+| `rastro.adapter.file` | As três ferramentas e a política de saída |
+| `rastro.adapter.agent` | Registro do `LlmAgent`, sessão do `InMemoryRunner`, porta do modelo |
+| `rastro.adapter.sqlite` | Uma transação ao terminar |
+| `rastro.adapter.http` | A API em `127.0.0.1` |
 
 ## Cadastro das chaves
 
@@ -105,10 +140,6 @@ A primeira capacidade que roda é a auditoria conjunta da revisão de código. A
 
 Desenvolvimento seguro, banco de dados e acessibilidade também estão na lista, com a auditoria de cada bloco em primeiro lugar. Nenhuma dessas capacidades roda no primeiro corte. O critério de cada uma está no documento do bloco. Quando forem habilitadas, atravessam o mesmo caminho: o agent aplica as regras e grava o risco.
 
-## Em aberto
-
-A linguagem do processo que hospeda o ADK. O ADK existe em Python, TypeScript, Go, Java e Kotlin. O caminho com deploy e exemplos do evento é Python. Isso não foi fechado.
-
 ## Referências
 
 - [01 — visão e escopo](01-visao-e-escopo.md)
@@ -120,3 +151,4 @@ A linguagem do processo que hospeda o ADK. O ADK existe em Python, TypeScript, G
 - [08 — banco de dados](08-relatorios-banco-de-dados.md)
 - [09 — acessibilidade](09-relatorios-acessibilidade.md)
 - [ADR-001 — app local e quadro em arquivo](adr/ADR-001-app-local-quadro-em-arquivo.md)
+- [ADR-005 — ADK Java no processo](adr/ADR-005-adk-java-no-processo.md)

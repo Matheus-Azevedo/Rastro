@@ -18,7 +18,8 @@ Fonte de produto: [visão](01-visao-e-escopo.md), [requisitos](02-requisitos.md)
 
 ## Stack
 
-- Java 21, Spring Boot em `127.0.0.1`, SQLite, JUnit 5.
+- Java 21, Spring Boot 4 em `127.0.0.1`, SQLite, JUnit 5.
+- O ciclo do agent é o ADK Java (`InMemoryRunner`, `LlmAgent`, `FunctionTool`). Coordenadas, pacotes e o que fica de fora estão no [ADR-005](adr/ADR-005-adk-java-no-processo.md). A dependência entra na change de execução.
 - Vite, React, TypeScript, Tailwind, shadcn/ui, Vitest.
 - Não instalar biblioteca por se.
 

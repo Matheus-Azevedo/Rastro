@@ -1,8 +1,8 @@
 # Arquitetura e stack
 
-**Data:** 2026-11-19  
+**Data:** 2026-11-22  
 **Estado:** aceite para o primeiro corte  
-**Decisões:** [ADR-001](adr/ADR-001-app-local-quadro-em-arquivo.md), [ADR-002](adr/ADR-002-dashboard-web-local.md), [ADR-003](adr/ADR-003-sqlite-uma-transacao-por-execucao.md), [ADR-004](adr/ADR-004-camadas-testes-e-review.md)
+**Decisões:** [ADR-001](adr/ADR-001-app-local-quadro-em-arquivo.md), [ADR-002](adr/ADR-002-dashboard-web-local.md), [ADR-003](adr/ADR-003-sqlite-uma-transacao-por-execucao.md), [ADR-004](adr/ADR-004-camadas-testes-e-review.md), [ADR-005](adr/ADR-005-adk-java-no-processo.md)
 
 ## Peças
 
@@ -10,7 +10,13 @@
 pastas do projeto
         │
         ▼
-agent da auditoria ──► domínio (função pura)
+adaptador de arquivo (listar, ler trecho, conferir linha)
+        │
+        ▼
+InMemoryRunner do ADK Java ── porta do modelo
+        │
+        ▼
+domínio (achado citado)
         │
         ▼
 caso de uso (varrer, cancelar)
@@ -33,7 +39,7 @@ O navegador não lê a pasta. Quem lê é o processo Java. A API só responde na
 | --- | --- |
 | Domínio | Item, identidade e a regra do relatório. Sem arquivo, sem SQL, sem HTTP |
 | Aplicação | Um caso de uso por ação: criar projeto, varrer, cancelar. Organiza o passo |
-| Adaptadores | Leitura de arquivo, SQLite e HTTP. O agent entrega o achado. O SQLite grava. O HTTP traduz o pedido |
+| Adaptadores | Leitura de arquivo, ADK (`LlmAgent`, `FunctionTool`, `InMemoryRunner`), porta do modelo, SQLite e HTTP. O agent entrega o achado. O SQLite grava. O HTTP traduz o pedido |
 
 O agent aplica as regras do relatório e grava o risco. O caso de uso não lê arquivo nem escreve SQL.
 
@@ -43,8 +49,9 @@ Os seis relatórios do bloco reusam projeto, pasta, execução e quadro. Não h�
 
 | Camada | Escolha |
 | --- | --- |
-| Linguagem da varredura | Java 21. Identificadores em inglês |
-| Processo local | Spring Boot, escuta em `127.0.0.1` |
+| Linguagem da varredura | Java 21. Identificadores em inglês. Pacote raiz `rastro` |
+| Processo local | Spring Boot 4, escuta em `127.0.0.1` |
+| Runner do agent | ADK Java 1.15.0: `google-adk` e `google-adk-spring-ai`. Entram na change de execução |
 | Quadro | SQLite, um arquivo por máquina. UUID, migração, chave estrangeira |
 | Tela | Vite, React, TypeScript, Tailwind, shadcn/ui |
 | Log | Arquivo ao lado do SQLite, com o id da execução |
@@ -61,8 +68,8 @@ Achado: relatório do bloco, regra, risco, arquivo e linha. O caso de uso grava 
 
 ## Internet
 
-A instalação pode baixar o JDK e as dependências do próprio Rastro. A varredura não consulta serviço externo e não envia arquivo, linha ou trecho.
+A instalação pode baixar o JDK e as dependências do próprio Rastro. Durante a varredura, a única saída de rede é o pedido ao modelo, com o trecho já filtrado. O restante do arquivo, o caminho absoluto, a chave e o quadro ficam na máquina.
 
 ## Onde o código mora
 
-O caderno fica em `docs/`. O código entra em `server/` e `web/`. Detalhe em [convenções](CONVENCOES-APP.md).
+O caderno fica em `docs/`. O código entra em `server/` e `web/`. O fluxo do agent e os pacotes estão em [05](05-plataforma-de-agents.md) e no [ADR-005](adr/ADR-005-adk-java-no-processo.md). Detalhe em [convenções](CONVENCOES-APP.md).

@@ -19,6 +19,7 @@ context: |
     - docs/adr/ADR-002-dashboard-web-local.md
     - docs/adr/ADR-003-sqlite-uma-transacao-por-execucao.md
     - docs/adr/ADR-004-camadas-testes-e-review.md
+    - docs/adr/ADR-005-adk-java-no-processo.md
     - docs/01-visao-e-escopo.md, 02-requisitos.md, 03-arquitetura-e-stack.md,
       04-modelo-do-quadro-e-dashboard.md, 05-plataforma-de-agents.md,
       06-relatorios-revisao-de-codigo.md,
@@ -26,7 +27,10 @@ context: |
       08-relatorios-banco-de-dados.md,
       09-relatorios-acessibilidade.md
 
-  Stack: Java 21, Spring Boot só em 127.0.0.1, SQLite, JUnit 5.
+  Stack: Java 21, Spring Boot 4 só em 127.0.0.1, SQLite, JUnit 5.
+  Runner do agent: ADK Java 1.15.0 (google-adk e google-adk-spring-ai),
+  InMemoryRunner e FunctionTool. Entra na change de execução. ADR-005.
+  Pacote raiz rastro. O domínio não vê ADK, arquivo nem SQL.
   Tela: Vite, React, TypeScript, Tailwind, shadcn/ui, Vitest.
   A citação, a transação e uma análise por vez moram em código, não no componente de tela.
   As regras da revisão são do agent da capacidade.

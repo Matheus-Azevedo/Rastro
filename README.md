@@ -24,3 +24,4 @@ Este repositório está privado. O caderno de produto fica em [`docs/`](docs/REA
 | [ADR-002](docs/adr/ADR-002-dashboard-web-local.md) | Dashboard web servido pelo Java |
 | [ADR-003](docs/adr/ADR-003-sqlite-uma-transacao-por-execucao.md) | Uma transação por execução e migração do SQLite |
 | [ADR-004](docs/adr/ADR-004-camadas-testes-e-review.md) | Camadas, testes e review |
+| [ADR-005](docs/adr/ADR-005-adk-java-no-processo.md) | ADK Java no processo Spring Boot: runner, ferramentas e pacotes |

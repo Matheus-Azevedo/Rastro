@@ -2,7 +2,7 @@
 
 Plataforma local de relatórios. Lê pastas de um projeto na máquina de quem analisa. O primeiro bloco é a revisão de código: sete relatórios na lista, e só a auditoria conjunta executa. Desenvolvimento seguro, banco de dados e acessibilidade também aparecem na lista, e nenhum relatório desses blocos executa. Cada relatório tem o próprio modelo. A chave fica na tela Modelos. Detalhe em `docs/06-relatorios-revisao-de-codigo.md`, `docs/07-relatorios-desenvolvimento-seguro.md`, `docs/08-relatorios-banco-de-dados.md` e `docs/09-relatorios-acessibilidade.md`.
 
-As decisões estão em `docs/CONVENCOES-APP.md`. Este arquivo não as repete.
+As decisões estão em `docs/CONVENCOES-APP.md` e nos ADR em `docs/adr/`. O runner do agent é o ADK Java no processo Spring Boot ([ADR-005](docs/adr/ADR-005-adk-java-no-processo.md)). Este arquivo não as repete.
 
 ## Antes de agir
 
