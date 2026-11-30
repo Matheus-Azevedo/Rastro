@@ -31,8 +31,9 @@ context: |
   Stack: Java 21, Spring Boot 4 só em 127.0.0.1, SQLite, JUnit 5.
   Runner do agent: ADK Java 1.15.0 (google-adk e google-adk-spring-ai).
   Linha: SequentialAgent, ParallelAgent, LlmAgent e InMemoryRunner.
-  Cada relatório orquestra coleta, processamento, resposta e conferência.
-  A auditoria chama os relatórios e escreve o diagnóstico da área.
+  Cada relatório, inclusive a auditoria, orquestra coleta, processamento,
+  resposta e conferência. A auditoria é uma passagem só e não chama
+  os outros relatórios.
   Coleta, processamento e conferência são Java, sem modelo.
   Entra na change de execução. ADR-005. Sem bot de fora.
   Pacote raiz rastro. O domínio não vê ADK, arquivo nem SQL.

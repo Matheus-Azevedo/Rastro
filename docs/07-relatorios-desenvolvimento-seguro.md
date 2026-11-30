@@ -3,7 +3,7 @@
 **Data:** 2026-11-22  
 **Estado:** listado. Fora do primeiro corte. Nenhum relatório deste bloco executa.
 
-Este bloco tem sete relatórios. Seis olham um tipo de controle. Cada um será um agent quando o bloco for habilitado: responde uma pergunta e orquestra coleta, processamento, resposta e conferência. A auditoria é o diagnóstico de saúde do bloco: num clique, chama os seis e aponta por onde começar. Não altera o repositório analisado.
+Este bloco tem sete relatórios. Seis olham um tipo de controle. Cada um será um agent quando o bloco for habilitado: responde uma pergunta e orquestra coleta, processamento, resposta e conferência. A auditoria é o diagnóstico inicial do bloco: num clique, uma passagem, e aponta por onde começar. Não chama os seis. Não altera o repositório analisado.
 
 O que entra é o controle que decide quem chama, o que a resposta devolve, o que sai para outro sistema e o que o browser executa. O que o browser mostra, esconde ou calcula não é controle.
 
@@ -83,7 +83,7 @@ Quando o prompt de correção existir, a correção mínima sobe a versão que o
 
 Será o piloto deste bloco, quando ele for habilitado. A pergunta é uma só: qual é a saúde deste bloco e por onde começar.
 
-O agent da auditoria chama o agent de cada relatório, nesta ordem: autenticação no servidor, autorização do objeto e da função, o que entra e o que sai na API, modelo e ferramenta, o que o browser executa, dependência que o app executa. Não reaplica a pergunta deles. As regras de correção de cada relatório ficam para o prompt futuro. Esta passagem só lê. Ao fim de cada um, anota os achados na sessão antes de passar ao próximo. No fim, escreve o diagnóstico. O SQLite recebe todos juntos quando a análise termina. Não espera que esses seis tenham sido executados sozinhos.
+O agent da auditoria faz uma passagem só. A resposta olha os seis temas, nesta ordem de atenção: autenticação no servidor, autorização do objeto e da função, o que entra e o que sai na API, modelo e ferramenta, o que o browser executa, dependência que o app executa. Não chama o agent de nenhum deles. As regras de correção ficam para o prompt futuro. Esta passagem só lê. Cada achado marca a qual dos seis pertence. O SQLite recebe todos juntos quando a análise termina. Não espera que esses seis tenham sido executados.
 
 Cada achado leva a regra que quebrou, o risco, a pasta, o arquivo e a linha, e a qual dos seis pertence. No topo, os de maior risco e qual relatório do bloco olhar primeiro. O que não deu para verificar fica como nota da execução, sem chute e sem virar item.
 

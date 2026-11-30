@@ -45,7 +45,7 @@ O navegador não lê a pasta. Quem lê é o processo Java. A API só responde na
 | --- | --- |
 | Domínio | Item, identidade e a regra do relatório. Sem arquivo, sem SQL, sem HTTP |
 | Aplicação | Um caso de uso por ação: criar projeto, varrer, cancelar. Organiza o passo |
-| Adaptadores | Coleta, processamento e conferência em Java. Cada relatório orquestra essa linha no ADK (`SequentialAgent`, `ParallelAgent`, `LlmAgent`, `InMemoryRunner`). A auditoria chama os relatórios. Porta do modelo, SQLite e HTTP. O modelo devolve o achado a partir do pacote. O SQLite grava. O HTTP traduz o pedido |
+| Adaptadores | Coleta, processamento e conferência em Java. Cada relatório, inclusive a auditoria, orquestra essa linha no ADK (`SequentialAgent`, `ParallelAgent`, `LlmAgent`, `InMemoryRunner`). A auditoria não chama os outros relatórios. Porta do modelo, SQLite e HTTP. O modelo devolve o achado a partir do pacote. O SQLite grava. O HTTP traduz o pedido |
 
 O agent aplica as regras do relatório e grava o risco. O caso de uso não lê arquivo nem escreve SQL.
 

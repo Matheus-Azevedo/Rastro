@@ -3,7 +3,7 @@
 **Data:** 2026-11-22  
 **Estado:** listado. Fora do primeiro corte. Nenhum relatório deste bloco executa.
 
-Este bloco tem oito relatórios. Sete olham um tipo de problema do banco. Cada um será um agent quando o bloco for habilitado: responde uma pergunta e orquestra coleta, processamento, resposta e conferência. A auditoria é o diagnóstico de saúde do bloco: num clique, chama os sete e aponta por onde começar. Não altera o repositório analisado, não escreve migration e não roda comando em produção.
+Este bloco tem oito relatórios. Sete olham um tipo de problema do banco. Cada um será um agent quando o bloco for habilitado: responde uma pergunta e orquestra coleta, processamento, resposta e conferência. A auditoria é o diagnóstico inicial do bloco: num clique, uma passagem, e aponta por onde começar. Não chama os sete. Não altera o repositório analisado, não escreve migration e não roda comando em produção.
 
 Na tela do projeto, os oito ficam numa sublista numerada do bloco Banco de dados, sob Análises. Um clique no bloco abre ou recolhe a lista. A numeração segue a ordem da lista, com a auditoria em 1. Esse número não é a ordem da varredura. Nenhum relatório aceita o clique de analisar. Cada um aparece com a pergunta, o botão desabilitado e o motivo. Cada relatório tem o botão Modelo. A chave se cadastra na tela Modelos.
 
@@ -91,7 +91,7 @@ Quando o prompt de correção existir, a cópia diária (`pg_dump` ou o equivale
 
 Será o piloto deste bloco, quando ele for habilitado. A pergunta é uma só: qual é a saúde deste bloco e por onde começar.
 
-O agent da auditoria chama o agent de cada relatório, nesta ordem: porta aberta, backup que volta, conta do mês, transação, modelagem e constraints, migrations e ambientes, performance. Não reaplica a pergunta deles. As regras de correção de cada relatório ficam para o prompt futuro. Esta passagem só lê. Ao fim de cada um, anota os achados na sessão antes de passar ao próximo. No fim, escreve o diagnóstico. O SQLite recebe todos juntos quando a análise termina. Não espera que esses sete tenham sido executados sozinhos.
+O agent da auditoria faz uma passagem só. A resposta olha os sete temas, nesta ordem de atenção: porta aberta, backup que volta, conta do mês, transação, modelagem e constraints, migrations e ambientes, performance. Não chama o agent de nenhum deles. As regras de correção ficam para o prompt futuro. Esta passagem só lê. Cada achado marca a qual dos sete pertence. O SQLite recebe todos juntos quando a análise termina. Não espera que esses sete tenham sido executados.
 
 Cada achado leva a regra que quebrou, o risco, a pasta, o arquivo e a linha, e a qual dos sete pertence. No topo, os de maior risco e qual relatório do bloco olhar primeiro.
 

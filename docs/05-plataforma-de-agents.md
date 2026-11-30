@@ -49,7 +49,7 @@ Peças da plataforma:
 | --- | --- | --- |
 | Runner | `InMemoryRunner`, uma sessão por execução | Uma análise por vez. O pacote passa pelo estado da sessão. Cancelar descarta o que já foi lido e a sessão |
 | Relatório | `SequentialAgent` | Orquestra os sub-agents da pergunta. Não escolhe o próximo passo |
-| Auditoria do bloco | `SequentialAgent` acima dos relatórios | Chama cada relatório na ordem da varredura e escreve o diagnóstico da área |
+| Auditoria do bloco | o mesmo `SequentialAgent` de um relatório | Diagnóstico inicial: uma passagem, um pacote, uma resposta. Não chama os outros relatórios |
 | Pastas | `ParallelAgent` | As pastas do mesmo relatório ao mesmo tempo. O relatório seguinte espera todas |
 | Coleta | agent Java, sem modelo | Lista o que aquele relatório declarou que pode ler |
 | Processamento | agent Java, sem modelo | Corta o trecho, tira build e segredo e guarda o pacote. Não emite achado |
@@ -60,7 +60,7 @@ Peças da plataforma:
 
 A tela de progresso lista cada passo com o verbo (listando, lendo ou conferindo), a pasta e o caminho, sem o conteúdo do arquivo. O código da plataforma grava uma transação só no fim.
 
-Cada relatório é um agent e responde uma pergunta. A auditoria não reaplica essa pergunta: chama o agent do relatório. Coleta, processamento e conferência ficam na plataforma. A lista do que a coleta pode ler e as regras da resposta ficam na capacidade. Não entra bot de fora.
+Cada relatório é um agent e responde uma pergunta. A auditoria também: a pergunta dela é a saúde da área e por onde começar. Ela não chama os outros agents do bloco. Coleta, processamento e conferência ficam na plataforma. A lista do que a coleta pode ler e as regras da resposta ficam na capacidade. Não entra bot de fora.
 
 ## Fluxo de uma varredura
 
@@ -68,10 +68,10 @@ A change `execucao` é a primeira que instala o ADK e percorre este fluxo. A fun
 
 1. O clique escolhe a capacidade e o modelo já cadastrado.
 2. O caso de uso recusa um segundo início. Abre uma sessão no `InMemoryRunner`.
-3. A auditoria monta um `SequentialAgent` dos relatórios, na ordem da varredura. Cada relatório monta os próprios sub-agents: coleta, processamento, resposta e conferência. As pastas do relatório seguem juntas.
+3. O relatório escolhido monta os próprios sub-agents: coleta, processamento, resposta e conferência. As pastas seguem juntas. No primeiro corte o relatório escolhido é a auditoria conjunta, e ela não monta os outros seis.
 4. A coleta lista o recorte daquele relatório. O processamento corta o trecho, tira build e segredo e guarda o pacote. O modelo não participa. Isso não é análise estática.
-5. O `LlmAgent` devolve a proposta de achado: regra, risco, arquivo e linha, só com as regras daquele relatório e só a partir desse pacote.
-6. A conferência descarta citação que não existe no disco. Ao fim de cada relatório, a auditoria anota os achados na sessão. No fim, escreve o diagnóstico da área. A execução que termina grava uma transação. Cancelar descarta a sessão e não grava.
+5. O `LlmAgent` devolve a proposta de achado: regra, risco, arquivo e linha, só com as regras daquele relatório e só a partir desse pacote. Na auditoria, a resposta também diz qual relatório do bloco olhar primeiro.
+6. A conferência descarta citação que não existe no disco. A execução que termina grava uma transação. Cancelar descarta a sessão e não grava.
 
 ## O que se instala
 
@@ -141,9 +141,9 @@ Arquivo gerado de build não entra na leitura. O que varia é o conteúdo do qua
 
 ## Ordem
 
-A primeira capacidade que roda é a auditoria conjunta da revisão de código. A pergunta dela é a saúde desse bloco e por onde começar. No mesmo clique ela chama o agent de cada um dos seis, na ordem da varredura, e grava o achado de cada um. No fim, escreve o diagnóstico. Essas seis capacidades já estão na lista, desabilitadas, e atravessam o mesmo caminho quando forem habilitadas para a leitura funda de um tipo só.
+A primeira capacidade que roda é a auditoria conjunta da revisão de código. A pergunta dela é a saúde desse bloco e por onde começar. Uma passagem, um pacote, uma resposta. O achado marca a qual dos seis pertence e o topo diz qual olhar primeiro. Essas seis capacidades já estão na lista, desabilitadas. Quando forem habilitadas, cada uma roda a própria linha, na leitura funda de um tipo só. A auditoria não as dispara.
 
-Desenvolvimento seguro, banco de dados e acessibilidade também estão na lista, com a auditoria de cada bloco em primeiro lugar. Nenhuma dessas capacidades roda no primeiro corte. O critério de cada uma está no documento do bloco. Quando forem habilitadas, a auditoria do bloco chama os relatórios e escreve o diagnóstico da área.
+Desenvolvimento seguro, banco de dados e acessibilidade também estão na lista, com a auditoria de cada bloco em primeiro lugar. Nenhuma dessas capacidades roda no primeiro corte. O critério de cada uma está no documento do bloco. Quando forem habilitadas, a auditoria do bloco faz o diagnóstico inicial. Os outros relatórios só rodam no próprio clique.
 
 ## Referências
 

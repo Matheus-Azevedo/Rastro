@@ -73,7 +73,7 @@ Lista dos projetos. Criar projeto pede nome e a primeira pasta.
 
 Pastas cadastradas e, sob Análises, quatro blocos. Um clique abre ou recolhe a lista de cada um. Os relatórios recuam em relação ao nome do bloco. Cada relatório, habilitado ou não, tem o botão do próprio modelo: a pessoa escolhe um modelo já cadastrado e a temperatura. O agent não escolhe. O resumo é a contagem por risco da última execução da auditoria conjunta.
 
-Revisão de código, sete relatórios: 1 auditoria conjunta, 2 nunca confie no cliente, 3 race condition, 4 idempotência, 5 separação de responsabilidades, 6 teste de integração, 7 padrão de código. Esse número é o lugar na lista, não a ordem em que a auditoria percorre os seis. Só a auditoria conjunta aceita o clique de analisar.
+Revisão de código, sete relatórios: 1 auditoria conjunta, 2 nunca confie no cliente, 3 race condition, 4 idempotência, 5 separação de responsabilidades, 6 teste de integração, 7 padrão de código. Esse número é o lugar na lista. A auditoria não percorre os seis. Só a auditoria conjunta aceita o clique de analisar.
 
 Desenvolvimento seguro, sete relatórios, todos desabilitados: 1 auditoria, 2 autenticação no servidor, 3 autorização do objeto e da função, 4 o que entra e o que sai na API, 5 modelo e ferramenta, 6 o que o browser executa, 7 dependência que o app executa.
 
@@ -83,7 +83,7 @@ Acessibilidade, sete relatórios, todos desabilitados: 1 auditoria, 2 teclado e 
 
 ### Progresso
 
-A etapa atual e as pastas que estão nela. Mais de uma pasta pode estar lendo ao mesmo tempo. A etapa seguinte começa quando todas terminaram a atual. A lista ao vivo mostra cada passo da sessão: listando, lendo ou conferindo, com a pasta e o caminho. O conteúdo do arquivo não aparece. Essa lista sai da memória da execução. A dashboard de achados continua na última execução terminada até a transação gravar. Cancelar descarta a sessão e a lista. Um segundo início, em qualquer projeto, é recusado enquanto esta análise não termina.
+A etapa atual é um sub-agent da linha: coleta, processamento, resposta ou conferência. Não é um dos seis relatórios. As pastas dessa etapa podem estar lendo ao mesmo tempo. A etapa seguinte começa quando todas terminaram a atual. A lista ao vivo mostra cada passo da sessão: listando, lendo ou conferindo, com a pasta e o caminho. O conteúdo do arquivo não aparece. Essa lista sai da memória da execução. A dashboard de achados continua na última execução terminada até a transação gravar. Cancelar descarta a sessão e a lista. Um segundo início, em qualquer projeto, é recusado enquanto esta análise não termina.
 
 ### Pasta
 
