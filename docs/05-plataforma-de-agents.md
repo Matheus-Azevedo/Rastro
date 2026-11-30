@@ -9,7 +9,7 @@ O Rastro é a plataforma. Cada diagnóstico é um agent com uma capacidade regis
 
 A plataforma guarda o projeto e as pastas, abre a execução no clique, mostra o progresso, cancela, grava o quadro no SQLite e serve o dashboard. Também é dela o que todo agent usa no disco: ler arquivo, citar arquivo e linha, validar se essa linha existe e gravar numa transação só.
 
-Uma capacidade responde uma pergunta só. Ela declara o nome, a pergunta, as ferramentas que pode usar, o que grava no quadro, a tela do resultado e o que pode sair da máquina. O agent do relatório não escolhe o modelo e não atravessa a política de saída.
+Uma capacidade responde uma pergunta só. Ela declara o nome, a pergunta, o que a coleta lê, o que grava no quadro, a tela do resultado e o que pode sair da máquina. O agent do relatório não escolhe o modelo e não atravessa a política de saída.
 
 ## O clique e o contrato do relatório
 
@@ -37,25 +37,29 @@ O padrão de temperatura numa capacidade de extração é 0. A pessoa pode alter
 
 As LLMs do Cursor não entram nessa lista. O Cursor não oferece a chamada crua do modelo (completions com ferramenta e temperatura) para um app de fora. O SDK e a CLI rodam o agent do Cursor, com o harness e as ferramentas dele. A assinatura do Cursor não vira chave da porta de modelo do Rastro.
 
-Numa capacidade de extração, a indicação é um modelo forte em seguir instrução e em chamada de ferramenta: Claude Sonnet no uso corrente, Claude Opus quando o conjunto de arquivos é confuso, Gemini Pro no mesmo papel e Gemini Flash quando o custo pesa mais que o recall. DeepSeek e outro modelo aberto entram pela mesma porta, em API ou local. O resultado não é o mesmo: modelo mais fraco erra o achado, deixa item de fora ou cita linha que o validador descarta. O que o validador descarta não volta. O que o modelo não extraiu não aparece no quadro. Por isso duas execuções com modelos diferentes não contam a mesma história, mesmo com o mesmo trecho enviado.
+Numa capacidade de extração, a indicação é um modelo forte em seguir a instrução e em devolver o achado no formato pedido: Claude Sonnet no uso corrente, Claude Opus quando o conjunto de arquivos é confuso, Gemini Pro no mesmo papel e Gemini Flash quando o custo pesa mais que o recall. DeepSeek e outro modelo aberto entram pela mesma porta, em API ou local. O resultado não é o mesmo: modelo mais fraco erra o achado, deixa item de fora ou cita linha que o validador descarta. O que o validador descarta não volta. O que o modelo não extraiu não aparece no quadro. Por isso duas execuções com modelos diferentes não contam a mesma história, mesmo com o mesmo trecho enviado.
 
 ## Estrutura agentica
 
-O runner é o ADK Java, dentro do processo Spring Boot. Decisão em [ADR-005](adr/ADR-005-adk-java-no-processo.md). Agent Runtime, sessão no GCP e a interface `AdkWebServer` ficam de fora. Agents, prompts, ferramentas e o contrato de saída são código do Rastro, registrados nas peças que o ADK já traz: `LlmAgent`, `FunctionTool` e `InMemoryRunner`.
+O runner é o ADK Java, dentro do processo Spring Boot. Decisão em [ADR-005](adr/ADR-005-adk-java-no-processo.md). Agent Runtime, sessão no GCP e a interface `AdkWebServer` ficam de fora. A ordem, a instrução e o contrato de saída são código do Rastro, registrados nas peças que o ADK já traz: `SequentialAgent`, `ParallelAgent`, `LlmAgent` e `InMemoryRunner`. O modelo não chama ferramenta.
 
 Peças da plataforma:
 
 | Peça | Onde vive | Função |
 | --- | --- | --- |
-| Runner | `InMemoryRunner`, uma sessão por execução | Uma análise por vez. Cancelar descarta o que já foi lido e a sessão |
-| Política de saída | adaptador de arquivo, antes da ferramenta devolver | Corta o trecho conforme a lista da capacidade |
-| Ferramentas | três métodos em `rastro.adapter.file`, registrados com `FunctionTool.create` | Listar arquivos permitidos, ler trecho já filtrado, conferir arquivo e linha |
-| Porta do modelo | `rastro.adapter.agent` | Monta o cliente da execução com a credencial da tela Modelos e entrega ao runner. Passa por `google-adk-spring-ai` |
-| Registro de capacidades | código da capacidade | Nome, pergunta, ferramentas, saída, tela e o que pode sair |
+| Runner | `InMemoryRunner`, uma sessão por execução | Uma análise por vez. O pacote passa pelo estado da sessão. Cancelar descarta o que já foi lido e a sessão |
+| Linha | `SequentialAgent` na raiz | Uma etapa do relatório, depois a próxima. O agent de fluxo não pede modelo |
+| Pastas da etapa | `ParallelAgent` | As pastas da mesma etapa ao mesmo tempo. A etapa seguinte espera todas |
+| Coleta | agent Java, sem modelo | Lista os arquivos permitidos, lê o trecho já filtrado e guarda o pacote na sessão |
+| Resposta | `LlmAgent` | Recebe só o pacote e devolve regra, risco, arquivo e linha |
+| Conferência | agent Java, sem modelo | Descarta citação que não existe no disco, antes de gravar |
+| Política de saída | adaptador de arquivo, na coleta | Corta o trecho conforme a lista da capacidade |
+| Porta do modelo | `rastro.adapter.agent` | Monta o cliente da execução com a credencial da tela Modelos e entrega só ao `LlmAgent`. Passa por `google-adk-spring-ai` |
+| Registro de capacidades | código da capacidade | Nome, pergunta, o que a coleta lê, saída, tela e o que pode sair |
 
-O agent raiz reparte as pastas e não lê arquivo. Na mesma etapa, as pastas são lidas em paralelo, pelas mesmas três ferramentas. A etapa seguinte começa quando todas as pastas terminaram a atual. A tela de progresso lista cada passo com a ferramenta, a pasta e o caminho, sem o conteúdo do arquivo. O código da plataforma grava uma transação só no fim.
+A tela de progresso lista cada passo com o verbo (listando, lendo ou conferindo), a pasta e o caminho, sem o conteúdo do arquivo. O código da plataforma grava uma transação só no fim.
 
-Sub-agent de um dos seis fica na capacidade da auditoria. Ler arquivo e validar citação ficam na plataforma.
+Cada um dos seis da auditoria é uma etapa do `SequentialAgent`. Coleta, resposta e conferência dessa etapa ficam na capacidade. Ler arquivo e validar citação ficam na plataforma.
 
 ## Fluxo de uma varredura
 
@@ -63,10 +67,10 @@ A change `execucao` é a primeira que instala o ADK e percorre este fluxo. A fun
 
 1. O clique escolhe a capacidade e o modelo já cadastrado.
 2. O caso de uso recusa um segundo início. Abre uma sessão no `InMemoryRunner`.
-3. Monta um `LlmAgent` com a instrução da capacidade, o modelo da porta e as três ferramentas.
-4. O runner chama o modelo. O modelo pede uma ferramenta. A função Java lê o disco, a política corta o trecho, e o resultado volta ao modelo.
-5. O modelo devolve a proposta de achado: regra, risco, arquivo e linha. A conferência no disco descarta citação que não existe.
-6. A execução que termina grava os achados numa transação. Cancelar descarta a sessão e não grava.
+3. Monta a linha: `SequentialAgent` das etapas, e em cada etapa um `ParallelAgent` das pastas. Em cada pasta, coleta, resposta e conferência.
+4. A coleta lista e lê. A política corta o trecho. O pacote fica na sessão. O modelo não participa.
+5. O `LlmAgent` devolve a proposta de achado: regra, risco, arquivo e linha, só a partir desse pacote.
+6. A conferência descarta citação que não existe no disco. A execução que termina grava os achados numa transação. Cancelar descarta a sessão e não grava.
 
 ## O que se instala
 
@@ -74,7 +78,7 @@ Na change `execucao`, no `pom` de `server/`:
 
 | Artefato | Versão | Papel |
 | --- | --- | --- |
-| `com.google.adk:google-adk` | 1.15.0 | `LlmAgent`, `FunctionTool`, `InMemoryRunner` |
+| `com.google.adk:google-adk` | 1.15.0 | `SequentialAgent`, `ParallelAgent`, `LlmAgent`, `InMemoryRunner` |
 | `com.google.adk:google-adk-spring-ai` | 1.15.0 | A mesma sessão fala com Gemini, Claude, OpenAI, Azure OpenAI e modelo local |
 
 O processo dessa change é Spring Boot 4. `google-adk-dev` não entra. A chave da execução não vai para `application.yml`: a porta do modelo monta o cliente na hora.
@@ -87,14 +91,14 @@ Raiz `rastro`, em `server/src/main/java/rastro/`.
 | --- | --- |
 | `rastro.domain` | Item, identidade, risco. Sem arquivo, sem SQL, sem ADK |
 | `rastro.application` | Casos de uso: criar projeto, varrer, cancelar |
-| `rastro.adapter.file` | As três ferramentas e a política de saída |
-| `rastro.adapter.agent` | Registro do `LlmAgent`, sessão do `InMemoryRunner`, porta do modelo |
+| `rastro.adapter.file` | Coleta, conferência e a política de saída |
+| `rastro.adapter.agent` | Registro da linha, sessão do `InMemoryRunner`, porta do modelo |
 | `rastro.adapter.sqlite` | Uma transação ao terminar |
 | `rastro.adapter.http` | A API em `127.0.0.1` |
 
 ## Cadastro das chaves
 
-A pessoa cadastra chaves e credenciais na tela Modelos. Ela é separada do botão Modelo do relatório. O relatório só escolhe entre modelos cuja credencial já está salva e que aceitem chamada de ferramenta e resposta no formato da capacidade. A temperatura não entra nessa tela.
+A pessoa cadastra chaves e credenciais na tela Modelos. Ela é separada do botão Modelo do relatório. O relatório só escolhe entre modelos cuja credencial já está salva e que aceitem devolver o achado no formato da capacidade. A temperatura não entra nessa tela.
 
 ## Troca de LLM
 
@@ -108,21 +112,21 @@ Dentro da configuração do relatório, trocar entre modelos já cadastrados é 
 | Azure OpenAI | Endpoint, nome do deployment e chave |
 | Modelo local (Ollama e equivalentes) | URL |
 
-A lista do clique só oferece modelo que aceite chamada de ferramenta e resposta no formato da capacidade.
+A lista do clique só oferece modelo que aceite devolver o achado no formato da capacidade.
 
 A chave e a credencial ficam em arquivo local, ao lado do SQLite, fora do git do Rastro e fora da pasta analisada. Não entram no log nem no prompt.
 
 ## Onde o agent roda
 
-A estrutura agentica é local. O ADK, a sessão da execução, as ferramentas e o quadro ficam no processo, em `127.0.0.1`. A única rede é o pedido ao modelo, com o trecho já filtrado.
+A estrutura agentica é local. O ADK, a sessão da execução, a coleta, a conferência e o quadro ficam no processo, em `127.0.0.1`. A única rede é o pedido ao modelo, com o trecho já filtrado.
 
-## Ferramentas
+## Passos da linha
 
-Cada agent tem um conjunto fechado, registrado na capacidade. Ele escolhe dentro desse conjunto, conforme o que encontrou na pasta. Não instala ferramenta, não abre rede por conta própria e não usa ferramenta de outra capacidade.
+A ordem é fechada na capacidade. O modelo não escolhe o próximo passo. Não instala passo, não abre rede por conta própria e não usa a leitura de outra capacidade.
 
-O conjunto local mínimo é: listar arquivos permitidos, ler trecho já filtrado e validar se arquivo e linha existem no disco. A capacidade acrescenta as ferramentas da própria pergunta.
+O mínimo local, em cada pasta, é listar arquivos permitidos, ler trecho já filtrado e conferir se arquivo e linha existem no disco. A capacidade declara o que essa coleta lê.
 
-Ferramenta externa, quando for especificada, entra nessa lista com o próprio limite do que pode sair. Consultar uma base de vulnerabilidade mandaria nome e versão do pacote, e não o arquivo. Até lá, o agent só usa ferramenta local.
+Um passo externo, quando for especificado, entra na linha com o próprio limite do que pode sair. Consultar uma base de vulnerabilidade mandaria nome e versão do pacote, e não o arquivo. Até lá, a linha só lê disco local.
 
 ## O que muda de um repositório para outro
 

@@ -10,10 +10,13 @@
 pastas do projeto
         │
         ▼
-adaptador de arquivo (listar, ler trecho, conferir linha)
+coleta Java (listar, ler trecho) em paralelo por pasta
         │
         ▼
-InMemoryRunner do ADK Java ── porta do modelo
+LlmAgent, só com o pacote filtrado
+        │
+        ▼
+conferência Java (arquivo e linha)
         │
         ▼
 domínio (achado citado)
@@ -39,7 +42,7 @@ O navegador não lê a pasta. Quem lê é o processo Java. A API só responde na
 | --- | --- |
 | Domínio | Item, identidade e a regra do relatório. Sem arquivo, sem SQL, sem HTTP |
 | Aplicação | Um caso de uso por ação: criar projeto, varrer, cancelar. Organiza o passo |
-| Adaptadores | Leitura de arquivo, ADK (`LlmAgent`, `FunctionTool`, `InMemoryRunner`), porta do modelo, SQLite e HTTP. O agent entrega o achado. O SQLite grava. O HTTP traduz o pedido |
+| Adaptadores | Coleta e conferência em Java, linha do ADK (`SequentialAgent`, `ParallelAgent`, `LlmAgent`, `InMemoryRunner`), porta do modelo, SQLite e HTTP. O modelo devolve o achado a partir do pacote. O SQLite grava. O HTTP traduz o pedido |
 
 O agent aplica as regras do relatório e grava o risco. O caso de uso não lê arquivo nem escreve SQL.
 
