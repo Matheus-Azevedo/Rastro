@@ -19,7 +19,7 @@ Fonte de produto: [visão](01-visao-e-escopo.md), [requisitos](02-requisitos.md)
 ## Stack
 
 - Java 21, Spring Boot 4 em `127.0.0.1`, SQLite, JUnit 5.
-- A linha do agent é o ADK Java (`SequentialAgent`, `ParallelAgent`, `LlmAgent`, `InMemoryRunner`). A coleta e a conferência não chamam modelo. Coordenadas, pacotes e o que fica de fora estão no [ADR-005](adr/ADR-005-adk-java-no-processo.md). A dependência entra na change de execução.
+- A linha do agent é o ADK Java (`SequentialAgent`, `ParallelAgent`, `LlmAgent`, `InMemoryRunner`). Cada relatório orquestra coleta, processamento, resposta e conferência. A auditoria do bloco orquestra os relatórios e escreve o diagnóstico. Coleta, processamento e conferência não chamam modelo. Coordenadas e o que fica de fora estão no [ADR-005](adr/ADR-005-adk-java-no-processo.md). A dependência entra na change de execução.
 - Angular 21, a linha de suporte longo, com a CLI 21 e o TypeScript 5.9. A aparência está em `docs/design/`. Decisão no [ADR-006](adr/ADR-006-tela-angular-21.md).
 - Na tela, Prettier formata e ESLint confere. O Husky roda os dois no pre-commit e recusa a mensagem que fuja do Conventional Commits. Os três entram na change `fundacao`. Detalhe no [ADR-004](adr/ADR-004-camadas-testes-e-review.md).
 - Não instalar biblioteca por se.

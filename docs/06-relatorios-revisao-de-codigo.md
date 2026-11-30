@@ -3,7 +3,7 @@
 **Data:** 2026-11-21  
 **Estado:** aceite para este bloco
 
-Este bloco tem sete relatórios. Seis olham um tipo de problema. A auditoria conjunta é o diagnóstico de saúde do bloco: num clique, percorre as regras dos seis e aponta por onde começar. Cada um é um agent. A plataforma chama o agent raiz da capacidade. O agent aplica as regras deste arquivo e grava o achado. Não altera o repositório analisado.
+Este bloco tem sete relatórios. Seis olham um tipo de problema. Cada um é um agent, responde uma pergunta e orquestra os sub-agents: coleta, processamento, resposta e conferência. A auditoria conjunta é o diagnóstico de saúde do bloco: num clique, chama os seis e aponta por onde começar. Não altera o repositório analisado.
 
 Na tela do projeto, os sete ficam numa sublista numerada do bloco Revisão de código, sob Análises. Um clique no bloco abre ou recolhe a lista. A numeração segue a ordem da lista, com a auditoria conjunta em 1. Esse número não é a ordem da varredura. Só a **auditoria conjunta** aceita o clique de analisar. Os outros aparecem com a pergunta, o botão desabilitado e o motivo. Cada relatório tem o botão Modelo. A chave se cadastra na tela Modelos.
 
@@ -84,7 +84,7 @@ Quando o prompt de correção existir, cada desvio aponta o vizinho que já segu
 
 Piloto. É o único que roda. A pergunta dele é uma só: qual é a saúde deste bloco e por onde começar.
 
-O agent percorre a leitura dos outros seis, nesta ordem: teste de integração, nunca confie no cliente, race condition, idempotência, separação de responsabilidades, padrão de código. As regras de correção de cada relatório ficam para o prompt futuro. Esta passagem só lê. Ao fim de cada um, anota os achados na sessão antes de passar ao próximo. O SQLite recebe todos juntos quando a análise termina. Não espera que esses seis tenham sido executados sozinhos.
+O agent da auditoria chama o agent de cada relatório, nesta ordem: teste de integração, nunca confie no cliente, race condition, idempotência, separação de responsabilidades, padrão de código. Não reaplica a pergunta deles. As regras de correção de cada relatório ficam para o prompt futuro. Esta passagem só lê. Ao fim de cada um, anota os achados na sessão antes de passar ao próximo. No fim, escreve o diagnóstico. O SQLite recebe todos juntos quando a análise termina. Não espera que esses seis tenham sido executados sozinhos.
 
 Cada achado leva a regra que quebrou, o risco (alto, médio ou baixo), a pasta, o arquivo e a linha, e a qual dos seis pertence. No topo, os de maior risco e qual relatório do bloco olhar primeiro. O que não deu para verificar fica como nota da execução, "não verificado", com o motivo, sem chute e sem virar item.
 

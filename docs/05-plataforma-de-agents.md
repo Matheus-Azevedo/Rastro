@@ -48,18 +48,19 @@ Peças da plataforma:
 | Peça | Onde vive | Função |
 | --- | --- | --- |
 | Runner | `InMemoryRunner`, uma sessão por execução | Uma análise por vez. O pacote passa pelo estado da sessão. Cancelar descarta o que já foi lido e a sessão |
-| Linha | `SequentialAgent` na raiz | Uma etapa do relatório, depois a próxima. O agent de fluxo não pede modelo |
-| Pastas da etapa | `ParallelAgent` | As pastas da mesma etapa ao mesmo tempo. A etapa seguinte espera todas |
-| Coleta | agent Java, sem modelo | Lista os arquivos permitidos, lê o trecho já filtrado e guarda o pacote na sessão |
-| Resposta | `LlmAgent` | Recebe só o pacote e devolve regra, risco, arquivo e linha |
-| Conferência | agent Java, sem modelo | Descarta citação que não existe no disco, antes de gravar |
-| Política de saída | adaptador de arquivo, na coleta | Corta o trecho conforme a lista da capacidade |
+| Relatório | `SequentialAgent` | Orquestra os sub-agents da pergunta. Não escolhe o próximo passo |
+| Auditoria do bloco | `SequentialAgent` acima dos relatórios | Chama cada relatório na ordem da varredura e escreve o diagnóstico da área |
+| Pastas | `ParallelAgent` | As pastas do mesmo relatório ao mesmo tempo. O relatório seguinte espera todas |
+| Coleta | agent Java, sem modelo | Lista o que aquele relatório declarou que pode ler |
+| Processamento | agent Java, sem modelo | Corta o trecho, tira build e segredo e guarda o pacote. Não emite achado |
+| Resposta | `LlmAgent` | Aplica só as regras daquele relatório e devolve regra, risco, arquivo e linha |
+| Conferência | agent Java, sem modelo | Entra quando o relatório cita arquivo e linha. Descarta citação que não existe, antes de gravar |
 | Porta do modelo | `rastro.adapter.agent` | Monta o cliente da execução com a credencial da tela Modelos e entrega só ao `LlmAgent`. Passa por `google-adk-spring-ai` |
 | Registro de capacidades | código da capacidade | Nome, pergunta, o que a coleta lê, saída, tela e o que pode sair |
 
 A tela de progresso lista cada passo com o verbo (listando, lendo ou conferindo), a pasta e o caminho, sem o conteúdo do arquivo. O código da plataforma grava uma transação só no fim.
 
-Cada um dos seis da auditoria é uma etapa do `SequentialAgent`. Coleta, resposta e conferência dessa etapa ficam na capacidade. Ler arquivo e validar citação ficam na plataforma.
+Cada relatório é um agent e responde uma pergunta. A auditoria não reaplica essa pergunta: chama o agent do relatório. Coleta, processamento e conferência ficam na plataforma. A lista do que a coleta pode ler e as regras da resposta ficam na capacidade. Não entra bot de fora.
 
 ## Fluxo de uma varredura
 
@@ -67,10 +68,10 @@ A change `execucao` é a primeira que instala o ADK e percorre este fluxo. A fun
 
 1. O clique escolhe a capacidade e o modelo já cadastrado.
 2. O caso de uso recusa um segundo início. Abre uma sessão no `InMemoryRunner`.
-3. Monta a linha: `SequentialAgent` das etapas, e em cada etapa um `ParallelAgent` das pastas. Em cada pasta, coleta, resposta e conferência.
-4. A coleta lista e lê. A política corta o trecho. O pacote fica na sessão. O modelo não participa.
-5. O `LlmAgent` devolve a proposta de achado: regra, risco, arquivo e linha, só a partir desse pacote.
-6. A conferência descarta citação que não existe no disco. A execução que termina grava os achados numa transação. Cancelar descarta a sessão e não grava.
+3. A auditoria monta um `SequentialAgent` dos relatórios, na ordem da varredura. Cada relatório monta os próprios sub-agents: coleta, processamento, resposta e conferência. As pastas do relatório seguem juntas.
+4. A coleta lista o recorte daquele relatório. O processamento corta o trecho, tira build e segredo e guarda o pacote. O modelo não participa. Isso não é análise estática.
+5. O `LlmAgent` devolve a proposta de achado: regra, risco, arquivo e linha, só com as regras daquele relatório e só a partir desse pacote.
+6. A conferência descarta citação que não existe no disco. Ao fim de cada relatório, a auditoria anota os achados na sessão. No fim, escreve o diagnóstico da área. A execução que termina grava uma transação. Cancelar descarta a sessão e não grava.
 
 ## O que se instala
 
@@ -91,7 +92,7 @@ Raiz `rastro`, em `server/src/main/java/rastro/`.
 | --- | --- |
 | `rastro.domain` | Item, identidade, risco. Sem arquivo, sem SQL, sem ADK |
 | `rastro.application` | Casos de uso: criar projeto, varrer, cancelar |
-| `rastro.adapter.file` | Coleta, conferência e a política de saída |
+| `rastro.adapter.file` | Coleta, processamento, conferência e a política de saída |
 | `rastro.adapter.agent` | Registro da linha, sessão do `InMemoryRunner`, porta do modelo |
 | `rastro.adapter.sqlite` | Uma transação ao terminar |
 | `rastro.adapter.http` | A API em `127.0.0.1` |
@@ -118,13 +119,13 @@ A chave e a credencial ficam em arquivo local, ao lado do SQLite, fora do git do
 
 ## Onde o agent roda
 
-A estrutura agentica é local. O ADK, a sessão da execução, a coleta, a conferência e o quadro ficam no processo, em `127.0.0.1`. A única rede é o pedido ao modelo, com o trecho já filtrado.
+A estrutura agentica é local. O ADK, a sessão da execução, a coleta, o processamento, a conferência e o quadro ficam no processo, em `127.0.0.1`. A única rede é o pedido ao modelo, com o trecho já filtrado. Não entra bot de fora.
 
 ## Passos da linha
 
-A ordem é fechada na capacidade. O modelo não escolhe o próximo passo. Não instala passo, não abre rede por conta própria e não usa a leitura de outra capacidade.
+O relatório fecha a ordem dos próprios sub-agents. O modelo não escolhe o próximo passo. Não instala passo, não abre rede por conta própria e não usa a leitura de outro relatório.
 
-O mínimo local, em cada pasta, é listar arquivos permitidos, ler trecho já filtrado e conferir se arquivo e linha existem no disco. A capacidade declara o que essa coleta lê.
+O mínimo local, em cada pasta, é listar o que o relatório declarou, cortar o trecho e conferir se arquivo e linha existem no disco. O código que lê a pasta é um só. Muda a lista do relatório.
 
 Um passo externo, quando for especificado, entra na linha com o próprio limite do que pode sair. Consultar uma base de vulnerabilidade mandaria nome e versão do pacote, e não o arquivo. Até lá, a linha só lê disco local.
 
@@ -140,9 +141,9 @@ Arquivo gerado de build não entra na leitura. O que varia é o conteúdo do qua
 
 ## Ordem
 
-A primeira capacidade que roda é a auditoria conjunta da revisão de código. A pergunta dela é a saúde desse bloco e por onde começar. No mesmo clique ela aplica as regras dos outros seis e grava o achado de cada um. Essas seis capacidades já estão na lista, desabilitadas, e atravessam o mesmo caminho quando forem habilitadas para a leitura funda de um tipo só.
+A primeira capacidade que roda é a auditoria conjunta da revisão de código. A pergunta dela é a saúde desse bloco e por onde começar. No mesmo clique ela chama o agent de cada um dos seis, na ordem da varredura, e grava o achado de cada um. No fim, escreve o diagnóstico. Essas seis capacidades já estão na lista, desabilitadas, e atravessam o mesmo caminho quando forem habilitadas para a leitura funda de um tipo só.
 
-Desenvolvimento seguro, banco de dados e acessibilidade também estão na lista, com a auditoria de cada bloco em primeiro lugar. Nenhuma dessas capacidades roda no primeiro corte. O critério de cada uma está no documento do bloco. Quando forem habilitadas, atravessam o mesmo caminho: o agent aplica as regras e grava o risco.
+Desenvolvimento seguro, banco de dados e acessibilidade também estão na lista, com a auditoria de cada bloco em primeiro lugar. Nenhuma dessas capacidades roda no primeiro corte. O critério de cada uma está no documento do bloco. Quando forem habilitadas, a auditoria do bloco chama os relatórios e escreve o diagnóstico da área.
 
 ## Referências
 

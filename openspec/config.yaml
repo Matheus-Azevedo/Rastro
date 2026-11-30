@@ -31,8 +31,10 @@ context: |
   Stack: Java 21, Spring Boot 4 só em 127.0.0.1, SQLite, JUnit 5.
   Runner do agent: ADK Java 1.15.0 (google-adk e google-adk-spring-ai).
   Linha: SequentialAgent, ParallelAgent, LlmAgent e InMemoryRunner.
-  Coleta e conferência são Java, sem modelo. O LlmAgent só responde
-  sobre o pacote já filtrado. Entra na change de execução. ADR-005.
+  Cada relatório orquestra coleta, processamento, resposta e conferência.
+  A auditoria chama os relatórios e escreve o diagnóstico da área.
+  Coleta, processamento e conferência são Java, sem modelo.
+  Entra na change de execução. ADR-005. Sem bot de fora.
   Pacote raiz rastro. O domínio não vê ADK, arquivo nem SQL.
   Tela: Angular 21 (LTS), CLI 21, TypeScript 5.9, Vitest via ng test. ADR-006.
   A aparência está em docs/design/. Sem React, Tailwind, shadcn/ui nem biblioteca de componentes.

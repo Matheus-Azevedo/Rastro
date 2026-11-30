@@ -10,10 +10,13 @@
 pastas do projeto
         │
         ▼
-coleta Java (listar, ler trecho) em paralelo por pasta
+coleta Java, o recorte daquele relatório, em paralelo por pasta
         │
         ▼
-LlmAgent, só com o pacote filtrado
+processamento Java (corte, sem build nem segredo)
+        │
+        ▼
+LlmAgent, só com as regras daquele relatório
         │
         ▼
 conferência Java (arquivo e linha)
@@ -42,7 +45,7 @@ O navegador não lê a pasta. Quem lê é o processo Java. A API só responde na
 | --- | --- |
 | Domínio | Item, identidade e a regra do relatório. Sem arquivo, sem SQL, sem HTTP |
 | Aplicação | Um caso de uso por ação: criar projeto, varrer, cancelar. Organiza o passo |
-| Adaptadores | Coleta e conferência em Java, linha do ADK (`SequentialAgent`, `ParallelAgent`, `LlmAgent`, `InMemoryRunner`), porta do modelo, SQLite e HTTP. O modelo devolve o achado a partir do pacote. O SQLite grava. O HTTP traduz o pedido |
+| Adaptadores | Coleta, processamento e conferência em Java. Cada relatório orquestra essa linha no ADK (`SequentialAgent`, `ParallelAgent`, `LlmAgent`, `InMemoryRunner`). A auditoria chama os relatórios. Porta do modelo, SQLite e HTTP. O modelo devolve o achado a partir do pacote. O SQLite grava. O HTTP traduz o pedido |
 
 O agent aplica as regras do relatório e grava o risco. O caso de uso não lê arquivo nem escreve SQL.
 

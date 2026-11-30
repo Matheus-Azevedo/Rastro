@@ -3,7 +3,7 @@
 **Data:** 2026-11-22  
 **Estado:** listado. Fora do primeiro corte. Nenhum relatório deste bloco executa.
 
-Este bloco tem sete relatórios. Seis olham um tipo de barreira. A auditoria é o diagnóstico de saúde do bloco: num clique, percorre as regras dos seis e aponta por onde começar. A barra é WCAG 2.2 nível AA: o fluxo principal se cumpre só com teclado, o leitor de tela ouve o nome e o estado, o texto a 200% continua legível, o contraste do texto normal fica em pelo menos 4,5:1 e o de texto grande e componente fica em pelo menos 3:1.
+Este bloco tem sete relatórios. Seis olham um tipo de barreira. Cada um será um agent quando o bloco for habilitado: responde uma pergunta e orquestra coleta, processamento, resposta e conferência. A auditoria é o diagnóstico de saúde do bloco: num clique, chama os seis e aponta por onde começar. A barra é WCAG 2.2 nível AA: o fluxo principal se cumpre só com teclado, o leitor de tela ouve o nome e o estado, o texto a 200% continua legível, o contraste do texto normal fica em pelo menos 4,5:1 e o de texto grande e componente fica em pelo menos 3:1.
 
 Cada relatório será um agent quando o bloco for habilitado. O agent aplica as regras deste arquivo e grava o achado. Não altera o repositório analisado, não redesenha a marca e não troca a biblioteca de interface.
 
@@ -83,7 +83,7 @@ Quando o prompt de correção existir, o aviso no formulário de tema vem antes 
 
 Será o piloto deste bloco, quando ele for habilitado. A pergunta é uma só: qual é a saúde deste bloco e por onde começar.
 
-O agent percorre a leitura dos outros seis, nesta ordem: teclado e foco, nome, função e estado, leitor de tela, contraste, zoom e movimento, componente complexo, conteúdo publicado. As regras de correção de cada relatório ficam para o prompt futuro. Esta passagem só lê. Ao fim de cada um, anota os achados na sessão antes de passar ao próximo. O SQLite recebe todos juntos quando a análise termina. Não espera que esses seis tenham sido executados sozinhos.
+O agent da auditoria chama o agent de cada relatório, nesta ordem: teclado e foco, nome, função e estado, leitor de tela, contraste, zoom e movimento, componente complexo, conteúdo publicado. Não reaplica a pergunta deles. As regras de correção de cada relatório ficam para o prompt futuro. Esta passagem só lê. Ao fim de cada um, anota os achados na sessão antes de passar ao próximo. No fim, escreve o diagnóstico. O SQLite recebe todos juntos quando a análise termina. Não espera que esses seis tenham sido executados sozinhos.
 
 Cada achado leva a regra que quebrou, o risco, a pasta, o arquivo e a linha, e a qual dos seis pertence. No topo, o que impede teclado ou leitor de tela, e qual relatório do bloco olhar primeiro. O que depender de pixel sem tela observável fica "não verificado", com o motivo.
 
