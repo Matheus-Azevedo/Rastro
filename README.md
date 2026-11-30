@@ -25,3 +25,4 @@ Este repositório está privado. O caderno de produto fica em [`docs/`](docs/REA
 | [ADR-003](docs/adr/ADR-003-sqlite-uma-transacao-por-execucao.md) | Uma transação por execução e migração do SQLite |
 | [ADR-004](docs/adr/ADR-004-camadas-testes-e-review.md) | Camadas, testes e review |
 | [ADR-005](docs/adr/ADR-005-adk-java-no-processo.md) | ADK Java no processo Spring Boot: runner, ferramentas e pacotes |
+| [ADR-006](docs/adr/ADR-006-tela-angular-21.md) | Tela em Angular 21, a linha de suporte longo |

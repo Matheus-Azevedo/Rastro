@@ -20,6 +20,7 @@ context: |
     - docs/adr/ADR-003-sqlite-uma-transacao-por-execucao.md
     - docs/adr/ADR-004-camadas-testes-e-review.md
     - docs/adr/ADR-005-adk-java-no-processo.md
+    - docs/adr/ADR-006-tela-angular-21.md
     - docs/01-visao-e-escopo.md, 02-requisitos.md, 03-arquitetura-e-stack.md,
       04-modelo-do-quadro-e-dashboard.md, 05-plataforma-de-agents.md,
       06-relatorios-revisao-de-codigo.md,
@@ -31,12 +32,15 @@ context: |
   Runner do agent: ADK Java 1.15.0 (google-adk e google-adk-spring-ai),
   InMemoryRunner e FunctionTool. Entra na change de execução. ADR-005.
   Pacote raiz rastro. O domínio não vê ADK, arquivo nem SQL.
-  Tela: Vite, React, TypeScript, Tailwind, shadcn/ui, Vitest.
+  Tela: Angular 21 (LTS), CLI 21, TypeScript 5.9, Vitest via ng test. ADR-006.
+  A aparência está em docs/design/. Sem React, Tailwind, shadcn/ui nem biblioteca de componentes.
   A citação, a transação e uma análise por vez moram em código, não no componente de tela.
   As regras da revisão são do agent da capacidade.
   Quadro de teste em memória. O arquivo SQLite do quadro não entra no git.
   Idioma dos artifacts e da UI: português.
   Commits: Conventional Commits, em português. Push só se o usuário pedir.
+  Na fundacao: Prettier e ESLint na tela; Husky no pre-commit (Prettier e ESLint)
+  e no gancho que recusa mensagem fora desse padrão. ADR-004.
   Uma change por vez. Não abrir o produto inteiro numa única change.
   Não instalar biblioteca por se.
 
@@ -70,7 +74,7 @@ rules:
     - Apply não começa enquanto houver TBD que bloqueie arquivo ou teste
     - Cada cenário WHEN/THEN tem um teste nomeado aqui
   design:
-    - Respeitar ADR-001, ADR-002, ADR-003 e ADR-004. Desvio pede outro ADR
+    - Respeitar ADR-001, ADR-002, ADR-003, ADR-004, ADR-005 e ADR-006. Desvio pede outro ADR
     - Domínio sem arquivo, sem SQL e sem HTTP. O agent entrega o achado citado
   tasks:
     - Tarefas pequenas e em sequência

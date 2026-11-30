@@ -9,7 +9,7 @@ O quadro precisa de uma tela interativa: lista, filtros e comparação entre var
 
 ## Decisão
 
-1. A interface é uma aplicação web (Vite, React, TypeScript, Tailwind, shadcn/ui).
+1. A interface é uma aplicação web. A stack da tela é Angular 21, a linha de suporte longo ([ADR-006](ADR-006-tela-angular-21.md)). O item original, Vite e React, fica substituído.
 2. O Spring Boot entrega a tela e a API, ambas em `127.0.0.1`.
 3. Ao abrir o Rastro, o processo sobe e mostra a tela numa janela só dele, sem barra de endereço e sem abas. O motor é o navegador já instalado nesta máquina, em modo aplicativo, na origem `127.0.0.1`.
 4. Os gráficos leem o quadro. Não há um segundo armazenamento para a tela.
@@ -23,4 +23,5 @@ O quadro precisa de uma tela interativa: lista, filtros e comparação entre var
 ## Referências
 
 - [ADR-001](ADR-001-app-local-quadro-em-arquivo.md)
+- [ADR-006 — tela em Angular 21](ADR-006-tela-angular-21.md)
 - [04 — modelo do quadro e dashboard](../04-modelo-do-quadro-e-dashboard.md)

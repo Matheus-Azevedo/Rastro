@@ -2,7 +2,7 @@
 
 **Data:** 2026-11-22  
 **Estado:** aceite para o primeiro corte  
-**Decisões:** [ADR-001](adr/ADR-001-app-local-quadro-em-arquivo.md), [ADR-002](adr/ADR-002-dashboard-web-local.md), [ADR-003](adr/ADR-003-sqlite-uma-transacao-por-execucao.md), [ADR-004](adr/ADR-004-camadas-testes-e-review.md), [ADR-005](adr/ADR-005-adk-java-no-processo.md)
+**Decisões:** [ADR-001](adr/ADR-001-app-local-quadro-em-arquivo.md), [ADR-002](adr/ADR-002-dashboard-web-local.md), [ADR-003](adr/ADR-003-sqlite-uma-transacao-por-execucao.md), [ADR-004](adr/ADR-004-camadas-testes-e-review.md), [ADR-005](adr/ADR-005-adk-java-no-processo.md), [ADR-006](adr/ADR-006-tela-angular-21.md)
 
 ## Peças
 
@@ -28,7 +28,7 @@ adaptador SQLite (uma transação ao terminar)
 API local (Spring Boot, 127.0.0.1)
         │
         ▼
-dashboard (Vite, React, TypeScript)
+dashboard (Angular 21, TypeScript)
 ```
 
 O navegador não lê a pasta. Quem lê é o processo Java. A API só responde na própria máquina. Uma análise corre por vez. Ao abrir, a tela aparece numa janela sem barra de endereço e sem abas. O motor continua sendo o navegador, em modo aplicativo.
@@ -53,14 +53,15 @@ Os seis relatórios do bloco reusam projeto, pasta, execução e quadro. Não h�
 | Processo local | Spring Boot 4, escuta em `127.0.0.1` |
 | Runner do agent | ADK Java 1.15.0: `google-adk` e `google-adk-spring-ai`. Entram na change de execução |
 | Quadro | SQLite, um arquivo por máquina. UUID, migração, chave estrangeira |
-| Tela | Vite, React, TypeScript, Tailwind, shadcn/ui |
+| Tela | Angular 21 (LTS), CLI 21, TypeScript 5.9. Aparência em `docs/design/` |
 | Log | Arquivo ao lado do SQLite, com o id da execução |
 | Teste de domínio e parser | JUnit 5, pasta fixture, sem banco |
 | Teste de integração | Caso de uso, SQLite temporário, pasta fixture. Sem porta e sem navegador |
-| Teste da tela | Vitest e Testing Library. Vazio, progresso, erro, dashboard |
-| Formato | Um formatador Java e outro na tela, na change que criar o código. Rodam com os testes |
+| Teste da tela | Vitest, pelo `ng test` do Angular 21. Vazio, progresso, erro, dashboard |
+| Formato e conferência da tela | Prettier e ESLint, na change `fundacao`. Rodam com os testes e no pre-commit |
+| Commits | Husky na `fundacao`: pre-commit com Prettier e ESLint; mensagem no Conventional Commits, em português |
 
-Biblioteca nova só entra na change que tiver um requisito para ela. Checkstyle, SpotBugs e analisador extra ficam fora do primeiro corte. Teste de ponta a ponta também.
+Biblioteca nova só entra na change que tiver um requisito para ela. Checkstyle, SpotBugs e analisador extra do Java ficam fora do primeiro corte. Teste de ponta a ponta também. O formatador Java entra na `fundacao`, junto com Prettier, ESLint e Husky.
 
 ## O que o parser entrega
 

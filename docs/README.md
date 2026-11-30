@@ -20,4 +20,5 @@ Ordem de leitura:
 14. [ADR-003 — SQLite e uma transação por execução](adr/ADR-003-sqlite-uma-transacao-por-execucao.md)
 15. [ADR-004 — camadas, testes e review](adr/ADR-004-camadas-testes-e-review.md)
 16. [ADR-005 — ADK Java no processo](adr/ADR-005-adk-java-no-processo.md)
-17. [Telas na versão escolhida](design/README.md)
+17. [ADR-006 — tela em Angular 21](adr/ADR-006-tela-angular-21.md)
+18. [Telas na versão escolhida](design/README.md)

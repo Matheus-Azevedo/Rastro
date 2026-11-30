@@ -20,7 +20,8 @@ Fonte de produto: [visão](01-visao-e-escopo.md), [requisitos](02-requisitos.md)
 
 - Java 21, Spring Boot 4 em `127.0.0.1`, SQLite, JUnit 5.
 - O ciclo do agent é o ADK Java (`InMemoryRunner`, `LlmAgent`, `FunctionTool`). Coordenadas, pacotes e o que fica de fora estão no [ADR-005](adr/ADR-005-adk-java-no-processo.md). A dependência entra na change de execução.
-- Vite, React, TypeScript, Tailwind, shadcn/ui, Vitest.
+- Angular 21, a linha de suporte longo, com a CLI 21 e o TypeScript 5.9. A aparência está em `docs/design/`. Decisão no [ADR-006](adr/ADR-006-tela-angular-21.md).
+- Na tela, Prettier formata e ESLint confere. O Husky roda os dois no pre-commit e recusa a mensagem que fuja do Conventional Commits. Os três entram na change `fundacao`. Detalhe no [ADR-004](adr/ADR-004-camadas-testes-e-review.md).
 - Não instalar biblioteca por se.
 
 ## Specs
@@ -66,7 +67,7 @@ Falha do `gh` não bloqueia o comando. Trabalho sem change (caderno, decisão) n
 
 - Domínio e parser: JUnit 5, pasta fixture, sem banco.
 - Integração: o caso de uso com SQLite temporário e pasta fixture. Sem porta e sem navegador.
-- Tela: Vitest e Testing Library. Vazio, progresso, erro, dashboard.
+- Tela: Vitest, pelo `ng test` do Angular 21. Vazio, progresso, erro, dashboard.
 - Cada cenário WHEN/THEN da spec tem um teste nomeado no `code-spec.md`. Sem percentual mínimo de cobertura.
 - Sem teste de ponta a ponta no primeiro corte.
 
@@ -86,8 +87,8 @@ Falha do `gh` não bloqueia o comando. Trabalho sem change (caderno, decisão) n
 
 ## Formato
 
-- Um formatador Java e outro na tela entram na change que criar `server/` e `web/`. Rodam com os testes.
-- Checkstyle, SpotBugs e analisador extra ficam fora do primeiro corte.
+- O formatador Java, o Prettier, o ESLint e o Husky entram na change `fundacao`, que cria `server/` e `web/`. Prettier e ESLint rodam com os testes e, pelo Husky, no pre-commit. O outro gancho do Husky recusa mensagem fora do Conventional Commits, em português.
+- Checkstyle, SpotBugs e analisador extra do Java ficam fora do primeiro corte.
 
 ## Interface
 
